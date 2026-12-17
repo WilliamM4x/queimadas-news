@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Queimadas &amp; Fogo News — Edição #01</title>
+  <link rel="alternate" type="application/rss+xml" title="Queimadas &amp; Fogo News RSS" href="../feed.xml" />
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --surface-2: #1f242e;
+      --border: #2c3342;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #f97316;
+      --accent-soft: rgba(249, 115, 22, 0.14);
+      --teal: #2dd4bf;
+      --blue: #60a5fa;
+      --purple: #c084fc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 24px 18px 56px; }
+    .hero {
+      background: linear-gradient(135deg, #431407 0%, #9a3412 52%, #ea580c 100%);
+      border-radius: 16px;
+      padding: 26px 28px;
+      border: 1px solid rgba(255,255,255,0.12);
+      margin-bottom: 20px;
+    }
+    .eyebrow { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #ffedd5; font-weight: 700; }
+    h1 { margin: 6px 0 6px; font-size: clamp(24px, 4vw, 32px); line-height: 1.15; }
+    .subtitle { color: #ffedd5; font-size: 14px; max-width: 780px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; font-size: 12px; }
+    .hero-badge { background: rgba(0,0,0,0.28); padding: 4px 10px; border-radius: 999px; color: #fff; text-decoration: none; }
+    .editorial {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); font-weight: 700; }
+    .kpi-value { font-size: 22px; font-weight: 800; margin: 4px 0 2px; }
+    .kpi-detail { font-size: 12px; color: var(--muted); }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .search-input {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      min-width: 240px;
+      font-size: 13px;
+    }
+    .section-header {
+      margin: 26px 0 12px;
+      padding-left: 12px;
+      border-left: 4px solid var(--accent);
+    }
+    .section-header h2 { margin: 0; font-size: 19px; }
+    .section-header p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-meta { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .card-meta strong { color: #fdba74; }
+    .card-title { font-size: 15px; font-weight: 700; margin: 0 0 6px; line-height: 1.35; }
+    .card-title a { color: var(--text); text-decoration: none; }
+    .card-title a:hover { color: var(--accent); text-decoration: underline; }
+    .card-authors { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .card-summary { font-size: 13px; color: #d1d5db; margin: 0 0 12px; }
+    .card-links { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; margin-bottom: 10px; }
+    .card-links a { font-weight: 600; text-decoration: none; }
+    .lnk-orig { color: var(--accent); }
+    .lnk-doi { color: var(--teal); }
+    .lnk-pdf { color: var(--blue); }
+    .lnk-code { color: var(--purple); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .groups-box {
+      margin-top: 34px;
+      padding: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .groups-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 12px; }
+    .group-card {
+      display: block;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .group-card:hover { border-color: var(--accent); }
+    .group-name { font-size: 13px; font-weight: 700; color: #fdba74; margin-bottom: 4px; }
+    .group-focus { font-size: 12px; color: var(--muted); }
+    .archive { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
+    .archive-pill {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .archive-pill.active { border-color: var(--accent); color: #fdba74; }
+    footer { margin-top: 32px; font-size: 12px; color: var(--muted); text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="eyebrow">EDIÇÃO #01 · 17/12/2026 · Terças e sextas-feiras às 08:00 (BRT)</div>
+      <h1>Queimadas &amp; Fogo News</h1>
+      <div class="subtitle">Radar técnico-científico de modelagem, sensoriamento remoto, softwares e políticas de manejo do fogo</div>
+      <div class="hero-meta">
+        <span class="hero-badge">🎯 Pesquisadores e desenvolvedores — Programa Queimadas / INPE</span>
+        <span class="hero-badge">📚 37 itens curados</span>
+        <a class="hero-badge" href="../feed.xml">📡 Feed RSS</a>
+        <a class="hero-badge" href="../editions/edicao-01-email.html">✉️ Versão E-mail</a>
+      </div>
+    </header>
+
+    <div class="editorial">
+      <strong>Nota Editorial:</strong> Seleção automática de 37 destaques recentes em ciência do fogo, modelagem, softwares open-source, sensoriamento remoto, ocorrências no Brasil, MIF e agenda de eventos.
+    </div>
+
+    <section id="kpis" class="kpi-grid"></section>
+
+    <div class="toolbar">
+      <div class="tabs" id="categoryTabs"></div>
+      <input id="searchBox" class="search-input" type="search" placeholder="Filtrar por Elsevier, VIIRS, LASA, CENSIPAM, MIF..." />
+    </div>
+
+    <main id="content"></main>
+
+    <section class="groups-box">
+      <h3 style="margin:0 0 4px;font-size:16px;">🇧🇷 Radares & Grupos Brasileiros Monitorados</h3>
+      <div style="font-size:12px;color:var(--muted);">Acesso rápido aos portais de referência em monitoramento e pesquisa do fogo no Brasil</div>
+      <div class="groups-grid">
+        <a href="https://terrabrasilis.dpi.inpe.br/" target="_blank" rel="noopener" class="group-card">
+          <div class="group-name">TerraBrasilis — DETER, PRODES &amp; Queimadas (INPE / BiomasBR) ↗</div>
+          <div class="group-focus">BDQueimadas (GOES-19), Cicatrizes AQ1km, alertas DETER (desmatamento/degradação/cicatriz), taxas PRODES, TerraClass e SINAVEG nos 6 biomas</div>
+        </a>
+        
+        <a href="https://data.inpe.br/queimadas/ciman/" target="_blank" rel="noopener" class="group-card">
+          <div class="group-name">CIMAN Federal / CIMAN Virtual (INPE / IBAMA / Sala de Situação) ↗</div>
+          <div class="group-focus">Centro Integrado Multiagências de Coordenação Operacional Nacional — boletins da Sala de Situação, briefing meteorológico e coordenação de combate</div>
+        </a>
+        
+        <a href="https://www.researchgate.net/lab/TREES-TRopical-Ecosystems-and-Environmental-Sciences-lab-Luiz-E-O-C-Aragao" target="_blank" rel="noopener" class="group-card">
+          <div class="group-name">TREES Lab (INPE) ↗</div>
+          <div class="group-focus">Degradação florestal por fogo, emissões de carbono, extremos climáticos Amazônia e Cerrado (Luiz Aragão, Liana Anderson, Guilherme Mataveli)</div>
+        </a>
+        
+        <a href="https://alarmes.lasa.ufrj.br/" target="_blank" rel="noopener" class="group-card">
+          <div class="group-name">LASA / UFRJ — Plataforma ALARMES ↗</div>
+          <div class="group-focus">Monitoramento quase tempo real de áreas queimadas no Brasil, Pantanal, Cerrado e Amazônia (Renata Libonati e equipe)</div>
+        </a>
+        
+        <a href="https://panorama.sipam.gov.br/painel-do-fogo" target="_blank" rel="noopener" class="group-card">
+          <div class="group-name">CENSIPAM — Painel do Fogo 5.0 ↗</div>
+          <div class="group-focus">Eventos de fogo em tempo próximo ao real, API OpenAPI/WFS, recepção direta VIIRS (Suomi-NPP/NOAA-20/21) via CSPP/JPSS (~30 min)</div>
+        </a>
+        
+        <a href="https://csr.ufmg.br/fipcerrado/o-projeto/" target="_blank" rel="noopener" class="group-card">
+          <div class="group-name">CSR / UFMG — FISC Brasil ↗</div>
+          <div class="group-focus">Modelo de ignição, propagação e carbono (FISC Brasil) rodando no supercomputador Soberano: 4 atualizações/dia em resolução de 0,1 ha</div>
+        </a>
+        
+        <a href="https://brasil.mapbiomas.org/iniciativas-e-produtos/fogo/mapeamento-anual/mensal/" target="_blank" rel="noopener" class="group-card">
+          <div class="group-name">MapBiomas Fogo (MapFogo / Monitor do Fogo) ↗</div>
+          <div class="group-focus">Mapeamento mensal (Monitor do Fogo) e histórico anual (1985–2025, Coleção 5.1) de cicatrizes de fogo e severidade em todos os biomas</div>
+        </a>
+        
+        <a href="https://www.gov.br/mma/pt-br/composicao/secd/comite-nacional-de-manejo-integrado-do-fogo-comif" target="_blank" rel="noopener" class="group-card">
+          <div class="group-name">Ministério do Meio Ambiente (MMA / COMIF) ↗</div>
+          <div class="group-focus">Comitê Nacional de Manejo Integrado do Fogo (COMIF), Boletim do Fogo Brasil, PNMIF, SINAVEG e Fundo Amazônia</div>
+        </a>
+        
+        <a href="https://www.gov.br/ibama/pt-br/acesso-a-informacao/editais-e-convites/editais-de-contratacao-de-brigadas-federais-de-incendio" target="_blank" rel="noopener" class="group-card">
+          <div class="group-name">IBAMA / Prevfogo (Sisfogo) ↗</div>
+          <div class="group-focus">Centro Nacional de Prevenção e Combate aos Incêndios Florestais (Prevfogo), Sisfogo, brigadas federais e I CONFogo</div>
+        </a>
+        
+        <a href="https://www.gov.br/icmbio/pt-br/centrais-de-conteudo/publicacoes/publicacoes-diversas/manejo-integrado-do-fogo" target="_blank" rel="noopener" class="group-card">
+          <div class="group-name">ICMBio — CEMIF (Manejo Integrado do Fogo em UCs) ↗</div>
+          <div class="group-focus">Centro Especializado em Manejo Integrado do Fogo (CEMIF), Planos de Manejo Integrado do Fogo (PMIF), queimas prescritas e brigadas em UCs federais</div>
+        </a>
+        
+        <a href="https://ipam.org.br/biblioteca/videos/" target="_blank" rel="noopener" class="group-card">
+          <div class="group-name">IPAM &amp; Rede Fogo ↗</div>
+          <div class="group-focus">Ciência do fogo na Amazônia/Cerrado, diagnósticos Sisfogo, PNMIF, I CONFogo e série de webinários Rede Fogo no YouTube</div>
+        </a>
+        
+        <a href="https://www.fao.org/partnerships/fire-hub/en" target="_blank" rel="noopener" class="group-card">
+          <div class="group-name">Global Fire Management Hub (FAO) &amp; FireHub ↗</div>
+          <div class="group-focus">Hub global de MIF (FAO/COP31, cursos de alerta precoce) + app FireHub (NASA FIRMS + reportes de campo por brigadistas)</div>
+        </a>
+        </div>
+      <div class="archive">
+        <span style="font-size:12px;color:var(--muted);font-weight:600;">Arquivo de edições:</span>
+        <a class="archive-pill active" href="../editions/edicao-01.html">#01 · 17/12/2026</a><a class="archive-pill" href="../editions/edicao-00.html">#00 · 17/12/2026</a>
+      </div>
+    </section>
+
+    <footer>
+      Queimadas &amp; Fogo News · Automação 2x/semana (OpenAlex, Crossref, Semantic Scholar, arXiv, Elsevier, Nature, MDPI, SciELO, IJWF, GMD, GitHub, NASA FIRMS, GWIS, FireSat, INPE/TerraBrasilis, TREES, LASA, CENSIPAM, IPAM e Mídia BR)
+    </footer>
+  </div>
+
+  <script>
+    const EDITION = {"number": 1, "date": "2026-12-17", "slug": "edicao-01", "title": "Queimadas & Fogo News", "subtitle": "Radar técnico-científico de modelagem, sensoriamento remoto, softwares e políticas de manejo do fogo", "editorial_note": "Seleção automática de 37 destaques recentes em ciência do fogo, modelagem, softwares open-source, sensoriamento remoto, ocorrências no Brasil, MIF e agenda de eventos.", "highlights": [{"label": "Itens Curados", "value": "37", "detail": "Deduplicados vs. edições anteriores"}, {"label": "Ciência & Preprints", "value": "8", "detail": "Elsevier, Nature, MDPI, SciELO, IJWF, arXiv"}, {"label": "Software & Satélites", "value": "13", "detail": "Modelos GitHub, sensores e grupos BR"}, {"label": "Brasil, MIF & Eventos", "value": "16", "detail": "Ocorrências, política e agenda geo/dev"}], "sources_checked": ["OpenAlex (Elsevier, Nature, MDPI, SciELO, IJWF, GMD, Grupos BR)", "Crossref", "Semantic Scholar", "arXiv", "Feeds RSS (MDPI, Nature, Elsevier, SciELO, IJWF, GMD, LASA, IPAM, CSR/UFMG, Rede Fogo, NASA, Mídia BR)", "GitHub (WRF-SFIRE, ELMFIRE, Cell2Fire, ForeFire, TerraBrasilis)", "Google Scholar Alerts (se configurado via IMAP)"], "generated_at": "2026-12-17T14:26:59.820457+00:00", "items": [{"title": "Incêndios florestais em Roraima-Brasil: perspectivas e geoestratégias para o uso do fogo", "url": "https://doi.org/10.14195/1647-7723_33-extra1_20", "category": "science", "source": "Territorium", "publisher": "Coimbra University Press", "published_at": "2026-12-15", "authors": "Richard Anderson Silva Lopes, Antônio Carlos Ribeiro Araújo Júnior, Cristiano Poleto", "summary": "Roraima localiza-se no extremo norte da Amazônia brasileira, faz fronteira com a Venezuela e a Guiana e possui 223.644,5 km². Sua cobertura vegetal forma um mosaico de florestas ombrófilas, campinaranas e savanas amazônicas (Lavrado), estas concentradas...", "raw_snippet": "Roraima localiza-se no extremo norte da Amazônia brasileira, faz fronteira com a Venezuela e a Guiana e possui 223.644,5 km². Sua cobertura vegetal forma um mosaico de florestas ombrófilas, campinaranas e savanas amazônicas (Lavrado), estas concentradas sobretudo no centro-nordeste e historicamente manejadas com fogo. Partindo dessa área, o estudo analisa, entre 2000 e 2025, o desmatamento, os focos de calor, as áreas queimadas e as autorizações de queima controlada, relacionando-os às políticas públicas e às geoestratégias de manejo do fogo. Foram integrados dados secundários do INPE/PRODES e Programa Queimadas, MapBiomas Fogo, IBGE, FEMARH-RR e documentos estaduais, mediante estatística descritiva, comparação temporal e análise municipal. Focos de calor representam detecções orbitais de anomalias térmicas, enquanto áreas queimadas correspondem a cicatrizes efetivamente", "tags": ["Coimbra University Press"], "doi": "10.14195/1647-7723_33-extra1_20", "pdf_url": "https://impactum-journals.uc.pt/territorium/article/download/17747/13373", "code_url": "", "event_date": "", "update_reason": "", "score": 35.6, "uid": "7b481a165910f027"}, {"title": "Fire Danger and Intensity Response to Vegetation Properties and Weather Conditions in Eastern Asia Using Multilayer Perceptron", "url": "https://doi.org/10.1109/JSTARS.2026.3700818", "category": "science", "source": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing", "publisher": "Semantic Scholar", "published_at": "2026-12-17", "authors": "Qing-Yang Liu, Rui Li, Ji-Heng Hu, Dong Li et al.", "summary": "While climate change has intensified wildfire danger, traditional prediction models primarily depend on weather-based indices and empirical thresholds, often neglecting the influence of time-varying fuel moisture—an essential factor in determining wildfire...", "raw_snippet": "While climate change has intensified wildfire danger, traditional prediction models primarily depend on weather-based indices and empirical thresholds, often neglecting the influence of time-varying fuel moisture—an essential factor in determining wildfire initiation and propagation. This limitation hinders a comprehensive understanding of fire-driving factors, particularly vegetation properties and their interactions with fire danger and intensity. Satellite-derived microwave emissivity differe", "tags": ["Semantic Scholar"], "doi": "10.1109/JSTARS.2026.3700818", "pdf_url": "https://doi.org/10.1109/jstars.2026.3700818", "code_url": "", "event_date": "", "update_reason": "", "score": 24.5, "uid": "48eb43a0a7768d96"}, {"title": "Increased deforestation and forest degradation counteract Brazil’s REDD+ results in 2022", "url": "https://doi.org/10.1038/s41467-026-81135-x", "category": "science", "source": "Nature Communications", "publisher": "Nature Portfolio", "published_at": "2026-12-14", "authors": "Celso H. L. Silva, Edriano A. B. de Souza, Ane A. C. Alencar, Camila V. J. Silva et al.", "summary": "Deforestation and forest fires increased across Brazil in 2022 and 2023, but official emissions for these years will only be reported in the next Biennial Update Report. Here we independently replicate Brazil’s National Forest Reference Emission Level...", "raw_snippet": "Deforestation and forest fires increased across Brazil in 2022 and 2023, but official emissions for these years will only be reported in the next Biennial Update Report. Here we independently replicate Brazil’s National Forest Reference Emission Level (FREL) and combine this accounting-based assessment with probabilistic inference, based on bootstrap resampling and Bayesian structural time series, to evaluate REDD+ performance before official reporting. Emissions exceeded the FREL by 246 million tons of CO 2 eq (37%) in 2022, reversing the reductions reported since 2006, and exceeded the range expected from 2017–2021 dynamics. In 2023, emissions fell 17 million tons of CO 2 eq below the FREL, about 23 times less than Brazil’s 2006–2020 average result. Simulating a modified FREL that includes", "tags": ["Nature Portfolio"], "doi": "10.1038/s41467-026-81135-x", "pdf_url": "https://www.nature.com/articles/s41467-026-81135-x_reference.pdf", "code_url": "", "event_date": "", "update_reason": "", "score": 23.9, "uid": "aafeab06022e85ac"}, {"title": "Three years after an extreme wildfire, ecosystem type outweighs fire severity in the recovery of soil functionality across Mediterranean forests", "url": "https://www.sciencedirect.com/science/article/pii/S0378112726009734?dgcid=rss_sd_all", "category": "science", "source": "Elsevier Forest Ecology and Management", "publisher": "Elsevier", "published_at": "2026-12-17", "authors": "", "summary": "Publication date: 15 February 2027 Source: Forest Ecology and Management, Volume 626 Author(s): David Beltrán-Marcos, José Manuel Fernández-Guisuraga, Rayo Pinto, Elena Marcos, Iván Prieto, Leonor Calvo", "raw_snippet": "Publication date: 15 February 2027 Source: Forest Ecology and Management, Volume 626 Author(s): David Beltrán-Marcos, José Manuel Fernández-Guisuraga, Rayo Pinto, Elena Marcos, Iván Prieto, Leonor Calvo", "tags": ["Elsevier"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 19.5, "uid": "e342cf2807be00db"}, {"title": "Forest persistence after repeated wildfire is compromised by first-entry moderate-severity fire", "url": "https://www.sciencedirect.com/science/article/pii/S0378112726009722?dgcid=rss_sd_all", "category": "science", "source": "Elsevier Forest Ecology and Management", "publisher": "Elsevier", "published_at": "2026-12-17", "authors": "", "summary": "Publication date: 15 February 2027 Source: Forest Ecology and Management, Volume 626 Author(s): Sean A. Parks, Jonathan D. Coop, Michelle Coppoletta, Zachary L. Steel, Camille S. Stevens-Rumann", "raw_snippet": "Publication date: 15 February 2027 Source: Forest Ecology and Management, Volume 626 Author(s): Sean A. Parks, Jonathan D. Coop, Michelle Coppoletta, Zachary L. Steel, Camille S. Stevens-Rumann", "tags": ["Elsevier"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 19.5, "uid": "c762379760da0cf0"}, {"title": "Predicting Next-Year Wildfire Burn Probability Across Canada from Real-world Observations", "url": "http://arxiv.org/abs/2612.25373v1", "category": "science", "source": "arXiv", "publisher": "arXiv", "published_at": "2026-12-15", "authors": "Francisco Emiliano Lopez, Toluwaleke Olutayo, Gaétan Marceau Caron, Hager Radi Abdelwahed", "summary": "Canadian wildfires pose a growing threat to ecosystems, communities, and infrastructure, highlighting the need for reliable spatial predictions of wildfire risk. While process-based simulators (such as BurnP3/BurnP3+) are widely used for long-term hazard...", "raw_snippet": "Canadian wildfires pose a growing threat to ecosystems, communities, and infrastructure, highlighting the need for reliable spatial predictions of wildfire risk. While process-based simulators (such as BurnP3/BurnP3+) are widely used for long-term hazard assessment, they are not designed to forecast interannual variations in observed fire activity. In this work, we develop a national-scale, 100~m resolution data-driven AI model, trained on observed burned areas rather than simulator outputs, that predicts next-year wildfire burn probability fro", "tags": ["arXiv", "Preprint"], "doi": "", "pdf_url": "http://arxiv.org/pdf/2612.25373v1", "code_url": "", "event_date": "", "update_reason": "", "score": 19.1, "uid": "721f35c81b0213a7"}, {"title": "Operational UAV Wildfire Monitoring System over Cellular Networks: Deployment, Evaluation, and Evolution", "url": "http://arxiv.org/abs/2612.22019v1", "category": "science", "source": "arXiv", "publisher": "arXiv", "published_at": "2026-12-14", "authors": "Panagiotis Kontopoulos, Ilias Psychogios", "summary": "Wildfire monitoring for public protection and disaster relief (PPDR) combines aerial sensing, wireless transport, artificial intelligence (AI), event geolocation, and operator interaction in a single operational workflow. Advances in unmanned aerial...", "raw_snippet": "Wildfire monitoring for public protection and disaster relief (PPDR) combines aerial sensing, wireless transport, artificial intelligence (AI), event geolocation, and operator interaction in a single operational workflow. Advances in unmanned aerial vehicles (UAVs), computer vision, and cellular communications have enabled wide-area services that complement fixed cameras and ground teams. This paper presents TwinLogic's operational, cloud-centric UAV wildfire-monitoring solution and its planned evolution toward distributed processing through AI", "tags": ["arXiv", "Preprint"], "doi": "", "pdf_url": "http://arxiv.org/pdf/2612.22019v1", "code_url": "", "event_date": "", "update_reason": "", "score": 18.4, "uid": "c6625ae11c203a80"}, {"title": "PyroSTEF: Spatiotemporal Fusion of Multispectral Satellite Observations and Environmental Context for Wildfire Progression Forecasting", "url": "http://arxiv.org/abs/2612.21543v1", "category": "science", "source": "arXiv", "publisher": "arXiv", "published_at": "2026-12-14", "authors": "Md Abdullah Al Mazid, Malek Adjouadi, Naphtali Rishe", "summary": "Accurate forecasting of wildfire progression is critical for proactive disaster management, effective resource allocation, and mitigating the adverse impacts of wildfires on human communities and ecosystems. Forecasting wildfire progression from satellite...", "raw_snippet": "Accurate forecasting of wildfire progression is critical for proactive disaster management, effective resource allocation, and mitigating the adverse impacts of wildfires on human communities and ecosystems. Forecasting wildfire progression from satellite image time series requires distinguishing predictive evidence from historical observations that may no longer reflect the evolving fire front. Increasing the observation history alone does not guarantee improved forecasting. We introduce PyroSTEF, a spatiotemporal fusion framework that jointly", "tags": ["arXiv", "Preprint"], "doi": "", "pdf_url": "http://arxiv.org/pdf/2612.21543v1", "code_url": "", "event_date": "", "update_reason": "", "score": 18.4, "uid": "0a9f280309262c25"}, {"title": "[Org terrabrasilis] terrabrasilis/docker-stacks", "url": "https://github.com/terrabrasilis/docker-stacks", "category": "software", "source": "GitHub Orgs", "publisher": "terrabrasilis", "published_at": "2026-12-15", "authors": "", "summary": "The set of docker stacks for use directly on portainer. (Linguagem: Shell, ⭐ 5)", "raw_snippet": "The set of docker stacks for use directly on portainer. (Linguagem: Shell, ⭐ 5)", "tags": ["GitHub", "terrabrasilis"], "doi": "", "pdf_url": "", "code_url": "https://github.com/terrabrasilis/docker-stacks", "event_date": "", "update_reason": "", "score": 30.6, "uid": "1c4d052dfc47433c"}, {"title": "Orion-AI-Lab/WildFireSpread: Code and Dataset for \"Wildfire Spread Forecast with Deep Learning\" paper", "url": "https://github.com/Orion-AI-Lab/WildFireSpread", "category": "software", "source": "GitHub Search", "publisher": "Orion-AI-Lab", "published_at": "2026-12-13", "authors": "", "summary": "Code and Dataset for \"Wildfire Spread Forecast with Deep Learning\" paper (Linguagem: Python | ⭐ 6)", "raw_snippet": "Code and Dataset for \"Wildfire Spread Forecast with Deep Learning\" paper (Linguagem: Python | ⭐ 6)", "tags": ["GitHub", "Open-Source"], "doi": "", "pdf_url": "", "code_url": "https://github.com/Orion-AI-Lab/WildFireSpread", "event_date": "", "update_reason": "", "score": 18.2, "uid": "aa8f8f128f6dc8c1"}, {"title": "[Org fire2a] fire2a/C2F-W", "url": "https://github.com/fire2a/C2F-W", "category": "software", "source": "GitHub Orgs", "publisher": "fire2a", "published_at": "2026-12-12", "authors": "", "summary": "Joint version of Cell2Fire, beta version with S&B and Kitral (Linguagem: AGS Script, ⭐ 13)", "raw_snippet": "Joint version of Cell2Fire, beta version with S&B and Kitral (Linguagem: AGS Script, ⭐ 13)", "tags": ["GitHub", "fire2a"], "doi": "", "pdf_url": "", "code_url": "https://github.com/fire2a/C2F-W", "event_date": "", "update_reason": "", "score": 17.5, "uid": "25d74285c20dfa49"}, {"title": "sanadhamadd/firefront-hpc: Parallel wildfire spread simulator: cellular automaton in C with MPI + OpenMP, a GPU port,", "url": "https://github.com/sanadhamadd/firefront-hpc", "category": "software", "source": "GitHub Search", "publisher": "sanadhamadd", "published_at": "2026-12-15", "authors": "", "summary": "Parallel wildfire spread simulator: cellular automaton in C with MPI + OpenMP, a GPU port, and Slurm-driven scaling studies on an HPC cluster. (Linguagem: Python | ⭐ 2)", "raw_snippet": "Parallel wildfire spread simulator: cellular automaton in C with MPI + OpenMP, a GPU port, and Slurm-driven scaling studies on an HPC cluster. (Linguagem: Python | ⭐ 2)", "tags": ["GitHub", "Open-Source"], "doi": "", "pdf_url": "", "code_url": "https://github.com/sanadhamadd/firefront-hpc", "event_date": "", "update_reason": "", "score": 17.1, "uid": "a88e4d1bf453aa86"}, {"title": "PredictiveEcology/scfm: Steve Cumming Fire Model (wildfire ignition, escape, and spread)", "url": "https://github.com/PredictiveEcology/scfm", "category": "software", "source": "GitHub Search", "publisher": "PredictiveEcology", "published_at": "2026-12-11", "authors": "", "summary": "Steve Cumming Fire Model (wildfire ignition, escape, and spread) (Linguagem: HTML | ⭐ 3)", "raw_snippet": "Steve Cumming Fire Model (wildfire ignition, escape, and spread) (Linguagem: HTML | ⭐ 3)", "tags": ["GitHub", "Open-Source"], "doi": "", "pdf_url": "", "code_url": "https://github.com/PredictiveEcology/scfm", "event_date": "", "update_reason": "", "score": 14.3, "uid": "fd5e0cb790b6d6b0"}, {"title": "Pará tem recorde de área queimada em novembro: 1,19 milhão de hectares - Agência Brasil", "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPN1R4TlVyQ3VjRTM5MnlXaWRfaS0xTmFFb05TU0xsWTVpTWlJOWY2ZEVJWFlCYXhVT1UwR05aQ3VMM3haYWZqZjJfdDgybGd6MlliOGhvcjNYZFNHRHZ6d2tkWkZ5TFAtZFVHbk1CSVE5SS1WQXh4ZC1wMnI4dzZsQ2xJeVc5NVVXRDhvWkhTbXRSZDd0cWdGZUs4VFBLMjB3dThjcDJsNzlCQmRHd1hjaXgxRWN1SG1FVFJQMnlBM1IwdmtQUklZVGY2QQ?oc=5", "category": "remote_sensing", "source": "Google News BR — MapBiomas Fogo (MapFogo / Monitor do Fogo)", "publisher": "MapBiomas Fogo", "published_at": "2026-12-11", "authors": "", "summary": "Pará tem recorde de área queimada em novembro: 1,19 milhão de hectares Agência Brasil", "raw_snippet": "Pará tem recorde de área queimada em novembro: 1,19 milhão de hectares Agência Brasil", "tags": ["MapBiomas Fogo"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 35.3, "uid": "313a8bec66798aee"}, {"title": "Why Europe’s protected areas are increasingly at risk of wildfire - The Guardian", "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQdW9vaGQ4RFRVTllZUEdnRlgxbFRXdFZsTzJLdmMzMFFPOXRPZ3N6c2twMk9jeXdITGJWcHQweUowY2FOcnhid0Q2ZmdpYlYwQ0IzMUZDdDVLekEzNnVyNzNIbDFGWnc2aXVqLXBia092SVB3d3FxNGY0Mm5ZNmZnWGhvNElDMC1Sblg2YUhCQV9YV3p1NXljeVl0Yw?oc=5", "category": "remote_sensing", "source": "Google News — Sensores Térmicos, NASA FIRMS, GWIS, FireSat & MTG", "publisher": "Sensoriamento Remoto", "published_at": "2026-12-16", "authors": "", "summary": "Why Europe’s protected areas are increasingly at risk of wildfire The Guardian", "raw_snippet": "Why Europe’s protected areas are increasingly at risk of wildfire The Guardian", "tags": ["Sensoriamento Remoto"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 34.8, "uid": "b31c6d948ab06111"}, {"title": "Pará concentra metade da área queimada no Brasil em novembro e bate recorde histórico - Pará Web News", "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNS3paT0VSbFc2d0o1ZFVsdGsyMzNPNjRRVDk4T005QVRIbnpaTkRJQnlCSnRKbzBMNzRSbURCaEFhaHBOdXpFS01lbGtSakNEOUhNU28zSXBZQ2J4d1F3QmlTQlh5d2oyVC01MXJ2dEdfOUFCMkk5YmZpSVFFQjFsWVhCVVFsRnlpV3AwSk80U3BxYlpBVzN4Vm8tVDg5T2Z0Z2EtTm5jZTBMOFpoNExN?oc=5", "category": "remote_sensing", "source": "Google News BR — MapBiomas Fogo (MapFogo / Monitor do Fogo)", "publisher": "MapBiomas Fogo", "published_at": "2026-12-11", "authors": "", "summary": "Pará concentra metade da área queimada no Brasil em novembro e bate recorde histórico Pará Web News", "raw_snippet": "Pará concentra metade da área queimada no Brasil em novembro e bate recorde histórico Pará Web News", "tags": ["MapBiomas Fogo"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 32.3, "uid": "cc215c6838f22886"}, {"title": "Do Pokémon GO ao georreferenciamento na Amazônia: inteligência artificial, cartografia colaborativa e proteção de dados", "url": "https://doi.org/10.5281/zenodo.25219373", "category": "remote_sensing", "source": "Zenodo (CERN European Organization for Nuclear Research)", "publisher": "European Organization for Nuclear Research", "published_at": "2026-12-15", "authors": "Hamilton Gomes de Santana Neto, Tais Batista Fernandes, Jonathan Andrade Moreira", "summary": "O georreferenciamento de imóveis concretiza a especialidade objetiva registral e é instrumento central do combate à grilagem na Amazônia Legal, mas sua produção na região é onerosa. Paralelamente, bases privadas formadas por jogos locativos, como o Pokémon...", "raw_snippet": "O georreferenciamento de imóveis concretiza a especialidade objetiva registral e é instrumento central do combate à grilagem na Amazônia Legal, mas sua produção na região é onerosa. Paralelamente, bases privadas formadas por jogos locativos, como o Pokémon GO, passaram a treinar sistemas de inteligência artificial espacial. Investiga-se em que medida essas bases podem apoiar o georreferenciamento e a gestão fundiária amazônica sem comprometer a segurança jurídica registral, a proteção de dados pessoais e a governança territorial. Adota-se o método dedutivo, com abordagem qualitativa e caráter exploratório, mediante revisão bibliográfica e análise documental, tomando o Pokémon GO como caso paradigmático. Conclui-se que essas bases, compostas por varreduras terrestres urbanas, têm adicionalidade restrita em relação ao PRODES, ao DETER e ao MapBiomas,", "tags": ["European Organization for Nuclear Research", "Grupos BR"], "doi": "10.5281/zenodo.25219373", "pdf_url": "https://zenodo.org/records/25219374/files/07_e225_PRONTO.docx.pdf", "code_url": "", "event_date": "", "update_reason": "", "score": 30.6, "uid": "33f4cdd3f0754bfb"}, {"title": "ECOANDO AS CHAMAS: O PAPEL DO JORNALISMO AMBIENTAL NA PERCEPÇÃO SOCIAL DAS QUEIMADAS NA AMAZÔNIA", "url": "https://doi.org/10.23900/artefactum.v25i16.349", "category": "remote_sensing", "source": "Artefactum", "publisher": "Rafrom Comércio e Representações Ltda", "published_at": "2026-12-15", "authors": "Maria Clara Pereira Ferreira, Tássia Patrícia Silva do Nascimento", "summary": "Este artigo discute o papel do jornalismo ambiental na construção da percepção social sobre as queimadas na Amazônia, considerando a necessidade de contextualizar dados científicos, explicar causas e consequências e investigar responsabilidades. O estudo...", "raw_snippet": "Este artigo discute o papel do jornalismo ambiental na construção da percepção social sobre as queimadas na Amazônia, considerando a necessidade de contextualizar dados científicos, explicar causas e consequências e investigar responsabilidades. O estudo parte do projeto de pesquisa “Ecoando as Chamas” e articula contribuições teóricas sobre jornalismo ambiental, agenda-setting e framing com documentos institucionais produzidos pelo Instituto Nacional de Pesquisas Espaciais (INPE), pelo Instituto de Pesquisa Ambiental da Amazônia (IPAM) e pelo MapBiomas, além de reflexões sobre a cobertura jornalística da crise da fumaça no Amazonas. Metodologicamente, caracteriza-se como pesquisa qualitativa, exploratória e descritiva, desenvolvida por meio de pesquisa bibliográfica e documental. A análise evidencia que os indicadores de focos ativos, área queimada e qualidade do ar medem dimensões", "tags": ["Rafrom Comércio e Representações Ltda", "Grupos BR"], "doi": "10.23900/artefactum.v25i16.349", "pdf_url": "https://doi.org/10.23900/artefactum.v25i16.349", "code_url": "", "event_date": "", "update_reason": "", "score": 30.6, "uid": "47c8a16cdaf59422"}, {"title": "Pará registra recorde de 1,19 milhão de hectares queimados em novembro - Canal Rural", "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQNXY2bWNPSWlxZ0VURkpUbjd0YVB5TnNodkFnQUZSQ2NCaXVHdTZxQ1BqOTVDLTNPVVR3MnY2aUx6Smg2cDdDR0NfNk1VUndzaWd1SjZwcG9NMHJmQUY2OWdjMHRJYTlMSkRjc2pWbmhzOVhmOXI4RjU0YnIzaWQyOEotMk45YkRrdklfRldQZXRWU0ozN0R4bzlKRXlnd0FEcWNmbGdxWV9jaFU5Ymc?oc=5", "category": "remote_sensing", "source": "Google News BR — MapBiomas Fogo (MapFogo / Monitor do Fogo)", "publisher": "MapBiomas Fogo", "published_at": "2026-12-11", "authors": "", "summary": "Pará registra recorde de 1,19 milhão de hectares queimados em novembro Canal Rural", "raw_snippet": "Pará registra recorde de 1,19 milhão de hectares queimados em novembro Canal Rural", "tags": ["MapBiomas Fogo"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 29.8, "uid": "0ced160f307271fd"}, {"title": "Área queimada no Pará em novembro é maior para o mês de série histórica iniciada em 2019; estado concentra metade do fogo no Brasil", "url": "https://brasil.mapbiomas.org/area-queimada-no-para-em-novembro-e-maior-para-o-mes-de-serie-historica-iniciada-em-2019-estado-concentra-metade-do-fogo-no-brasil/", "category": "remote_sensing", "source": "MapBiomas Brasil — Notícias e Monitor do Fogo", "publisher": "MapBiomas Fogo", "published_at": "2026-12-11", "authors": "Juliano", "summary": "Monitor do Fogo do MapBiomas aponta 2,36 milhões de hectares queimados no país em novembro, mais que o triplo do registrado no mesmo mês de 2025. De janeiro a novembro, […]", "raw_snippet": "Monitor do Fogo do MapBiomas aponta 2,36 milhões de hectares queimados no país em novembro, mais que o triplo do registrado no mesmo mês de 2025. De janeiro a novembro, […]", "tags": ["MapBiomas Fogo"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 29.8, "uid": "3db026293a813967"}, {"title": "Counting wildfires across the globe - ESA", "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOenQxa3IwLXJ6RHQxUHdWYm5kbEFRU2FMdlloWlRKUmxEb2NWS01SNmdmbnpTRmpCZ2J0T1RvTHJnem1RT2RVcTdkYVB0WGtHbXFuWkVfelhtUWZLdkNxOENFTllxb0tPemZWeDRwRGlNSlpaaE9JeFpIUzMxZ0YtOEFNcEtYWHIzTWVra09kSXJDZlU3V2Nobi11YUJVb0ZlelZjNlZySVdtMHRSYzY4RDFDQ0FKdFVMenI5bWNXQkdQTkN4TWNLa19KRlU5NmtPVjh4UW52UQ?oc=5", "category": "remote_sensing", "source": "Google News — Sensores Térmicos, NASA FIRMS, GWIS, FireSat & MTG", "publisher": "Sensoriamento Remoto", "published_at": "2026-12-12", "authors": "", "summary": "Counting wildfires across the globe ESA", "raw_snippet": "Counting wildfires across the globe ESA", "tags": ["Sensoriamento Remoto"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 29.0, "uid": "8d1a2e2469f6c135"}, {"title": "Comunidades de fé formam coalizão para socorrer famílias atingidas por queimadas na Amazônia - Coletivo Bereia", "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxObm9FUTJCbW1YRWlwOTloVGZTYzQzYkpmYUl5WGttbkNFd3V0b2JnNnhxQXllMTZPeGVlZ0RmZ1pKVV91VjVYbjdlbm55Q21pZWRyZjIyaFVzZnhqV3BRVVRLU1g0RFlCRUl2TVc4Z20wRTF3elViZEowNnJ4aWFTczdKUEQ1eC1xZ0lvcUV2dV8wbUZrQldyZEJ1dENaam5fVkVXMDBYNFVoTWhrQ1g3NG10WTY?oc=5", "category": "brazil_news", "source": "Google News BR — Queimadas e Incêndios Florestais", "publisher": "Mídia Brasil", "published_at": "2026-12-16", "authors": "", "summary": "Comunidades de fé formam coalizão para socorrer famílias atingidas por queimadas na Amazônia Coletivo Bereia", "raw_snippet": "Comunidades de fé formam coalizão para socorrer famílias atingidas por queimadas na Amazônia Coletivo Bereia", "tags": ["Mídia Brasil"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 25.8, "uid": "abf6766c40df6807"}, {"title": "Como a Igreja atua diante das queimadas na Amazônia - Portal A12", "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPekJpQ1lqaTdPRlJFWWpVX0tlaEpyWHd3VG93WFgxYV9QMzZRUGxxWlJkZXYzTGJZc0VFcUNwYmNpOUJfUzdCVDdHNlJ0djZucTNFMVpSX3psUENaZVFRZnRTWkJPZ2NrNmlGVzJ5OXppUDZhQzI2V2lFOXdaT05BREZUdEM3amtzR3ExWG1qVFA3VnM?oc=5", "category": "brazil_news", "source": "Google News BR — Queimadas e Incêndios Florestais", "publisher": "Mídia Brasil", "published_at": "2026-12-14", "authors": "", "summary": "Como a Igreja atua diante das queimadas na Amazônia Portal A12", "raw_snippet": "Como a Igreja atua diante das queimadas na Amazônia Portal A12", "tags": ["Mídia Brasil"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 24.4, "uid": "759321e925b4ba6b"}, {"title": "Áreas queimadas na Amazônia serão bloqueadas para impedir exploração e grilagem de terras - Brasil Fora da Caverna", "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNZURyLUNxSlpMZmhvM2pwLS1VX0N6RFYyMFVJOVUxQ29XVjV4ZktVNWZIVUZ2eERsNXZHUDM5eExRZUZQTHc1eUpLNzg1SVVsczkzTzQxVFRiWHI3dlEyaVVkMGhtMDN6SFg5S3h6Q19ocWt3T3NocXl1NGE0eTNtbFRkNDJwSHpYdkN3TG5yVHhjWXROclJWYUcwVVF6Z1Z6ck9sV2ZyZ1VzdGFqQWtlNGhwNTdRQ1BWZ0Ztd0E0dFJyN1k?oc=5", "category": "brazil_news", "source": "Google News BR — Queimadas e Incêndios Florestais", "publisher": "Mídia Brasil", "published_at": "2026-12-14", "authors": "", "summary": "Áreas queimadas na Amazônia serão bloqueadas para impedir exploração e grilagem de terras Brasil Fora da Caverna", "raw_snippet": "Áreas queimadas na Amazônia serão bloqueadas para impedir exploração e grilagem de terras Brasil Fora da Caverna", "tags": ["Mídia Brasil"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 24.4, "uid": "cb623658757de7b1"}, {"title": "Amazônia em chamas: Pará registra recorde de queimadas e brigadistas fazem alerta dramático - Brasil Fora da Caverna", "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPa0tjTnI2SWUycHNsOElzVFBjVTlvalhCME1aV3ZidU1Sbk9ZSGMyS0RpTk04Q3pMMW8tMHZDM2FDVDIta2JwbWpjVWc4T3dXNUxoVmsxbW1YaDdLTGNybmhGTDhVeDVrUVBfLTRDRHBrMTNqeFVOTm1QX1FLMUZLRjh4aVFxVXp5NWZhUHdJUlE3MFRMMjBPRmo2NDRPcWRYd3luSUNmRG9JbW1EeDBDRWI3WmRyaHpwbU80bEJMLXVjXzlH?oc=5", "category": "brazil_news", "source": "Google News BR — Queimadas e Incêndios Florestais", "publisher": "Mídia Brasil", "published_at": "2026-12-17", "authors": "", "summary": "Amazônia em chamas: Pará registra recorde de queimadas e brigadistas fazem alerta dramático Brasil Fora da Caverna", "raw_snippet": "Amazônia em chamas: Pará registra recorde de queimadas e brigadistas fazem alerta dramático Brasil Fora da Caverna", "tags": ["Mídia Brasil"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 23.5, "uid": "5b66b041b741d23f"}, {"title": "Queimadas forçam escolas da Amazônia a reviver as dificuldades do ensino remoto - PORVIR", "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE82R281R2ZYM1B5Nnd5Q3JidnRpb2I2QTBhTGFNcWh4bnpYbzhhTnhtc1lKVWQ0M2haalpacmFZMk5KZ1B1Nnh3RXZ2VHlpZmFvcWtRZmNnckZ1YjB4a3o5QlNTOV9UeUNiVUhFZUtpem4?oc=5", "category": "brazil_news", "source": "Google News BR — Queimadas e Incêndios Florestais", "publisher": "Mídia Brasil", "published_at": "2026-12-17", "authors": "", "summary": "Queimadas forçam escolas da Amazônia a reviver as dificuldades do ensino remoto PORVIR", "raw_snippet": "Queimadas forçam escolas da Amazônia a reviver as dificuldades do ensino remoto PORVIR", "tags": ["Mídia Brasil"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 23.5, "uid": "74357366307720f7"}, {"title": "Governo Federal combate incêndios florestais na Amazônia com recursos do Fundo Nacional de Segurança Pública - Governo Federal", "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPLU5nYngtd0ZMVmx6bGJ5SlVld1djQ3Y3Y0dZMHNmbnVBTl82YWgzWkVFRjZqNUs5TURKRmd6c3BYRVFhM0g3XzVtM1NTVGg2MWhMaHBvel9YdTRoV1JTenpISk82aVVRUDBhQVA2TEdZcXFMUVhUbnB1MDh3bTlma3lJcDl5bFJhOGVpb09TdmZrZ05sOXF1RlllTXIyRjRBUFFvMV9tRTdqOXRFMkhQTjdpakxOM25pRkhYajlQdWxxbUZMYXUyeDRlYkp5OVBXVTRVcXVTZXc2amNOQ2R4eEdTZEZmdS05OUE?oc=5", "category": "brazil_news", "source": "Google News BR — Queimadas e Incêndios Florestais", "publisher": "Mídia Brasil", "published_at": "2026-12-16", "authors": "", "summary": "Governo Federal combate incêndios florestais na Amazônia com recursos do Fundo Nacional de Segurança Pública Governo Federal", "raw_snippet": "Governo Federal combate incêndios florestais na Amazônia com recursos do Fundo Nacional de Segurança Pública Governo Federal", "tags": ["Mídia Brasil"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 22.8, "uid": "096852ceed67c293"}, {"title": "Cinco pessoas e uma empresa respondem por quase metade das multas por queimadas na Amazônia - ICL Notícias", "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPRFZhbE1PNmYwcTUzbVRMM0lhWUlzMzdxMFBxdGo3WDJGTmRJVTFfTmVsTUZmaTl4MlFQMzNiVWNVOUpmeHczSzhrM1F5N1F5eEx3cF9LQWx3bVJqUUxlemtXN0Z4WFg3MkZOR010U1Zpd2ZlUEdydG56eHRia3JCTw?oc=5", "category": "brazil_news", "source": "Google News BR — Queimadas e Incêndios Florestais", "publisher": "Mídia Brasil", "published_at": "2026-12-16", "authors": "", "summary": "Cinco pessoas e uma empresa respondem por quase metade das multas por queimadas na Amazônia ICL Notícias", "raw_snippet": "Cinco pessoas e uma empresa respondem por quase metade das multas por queimadas na Amazônia ICL Notícias", "tags": ["Mídia Brasil"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 22.8, "uid": "20d8ce8274567c70"}, {"title": "Ufopa desenvolve plataforma gratuita para monitorar e denunciar queimadas na Amazônia - URB News", "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNaEtuR3ZBVnh3VW45ZjkwTHlrN1VEOXlQTDhLR0NvbmhhRTlIcUVFcjNoMy1GUnl3OFd5djA3Q1c1Q3ZXU1lLV3djQ1R2ODFUeS1nZUNRenVHOXlfYW04bllSQmtXY1BJalBqZkhNcmtMbWdoNEh5cUFGR29ZTjdkMzVZM25NRXBZMm9uQzk2Q3FweGFIWmlwOUtBSXJxRDJ1cTJOZVRkNkxMU19OZWtDclRSLWdyeEtyazJ5bg?oc=5", "category": "brazil_news", "source": "Google News BR — Queimadas e Incêndios Florestais", "publisher": "Mídia Brasil", "published_at": "2026-12-16", "authors": "", "summary": "Ufopa desenvolve plataforma gratuita para monitorar e denunciar queimadas na Amazônia URB News", "raw_snippet": "Ufopa desenvolve plataforma gratuita para monitorar e denunciar queimadas na Amazônia URB News", "tags": ["Mídia Brasil"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 22.8, "uid": "1dc14a965f7d685b"}, {"title": "REDUÇÃO EXPRESSIVA: Rondônia se transforma em estado mais resiliente a extremos climáticos na Amazônia - ro.gov.br", "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQclJmX3lHM2FEbVFrVHZwb2RwODdqRldPdnl5cC1ETnZTQTBJek1zTm05bU9BajZMLUVPTFhLY2M1S0ZGTkJwM2QyR3hfaGFaVUVvb1hkYVlqVmxBQktoY2ZnNnQyUjI3Z1REQVEydGVqNHQtLVlZNnVVQ1pwZHhrVk1fTW5CMmpkUG5hdTV4RW1NVkpvMWl4RnJlb0NIMnoydldqZHRUNFFVYVpkemg0ZHZ6djlVd3pscXVvVUFuTkIzZndWWmtabg?oc=5", "category": "policy_mif", "source": "Google News BR — IBAMA / Prevfogo / Sisfogo", "publisher": "IBAMA / Prevfogo", "published_at": "2026-12-16", "authors": "", "summary": "REDUÇÃO EXPRESSIVA: Rondônia se transforma em estado mais resiliente a extremos climáticos na Amazônia ro.gov.br", "raw_snippet": "REDUÇÃO EXPRESSIVA: Rondônia se transforma em estado mais resiliente a extremos climáticos na Amazônia ro.gov.br", "tags": ["IBAMA / Prevfogo"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 38.8, "uid": "1a4a415edb314cbd"}, {"title": "RESOLUÇÃO COMIF Nº 5, DE 2 DE JUNHO DE 2026 - Imprensa Nacional - GOV.BR", "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQeTdkcXFlblBqd0ZLMXNIbjk4cUFlajZtb3RCb2dtV2s1SWdhek5iVlJRNTdLMkpRQ2hLY1V5QlRSdXBGOV9YRUtNclotOFllYXJ6bVF3TUFzc0hHVmd3WUN4Z192NmZfUE1La0ZUQlpSYk9heGpVcTV3eXlEU1FVc25Cdl9oc2tOUXVV?oc=5", "category": "policy_mif", "source": "Google News BR — IBAMA / Prevfogo / Sisfogo", "publisher": "IBAMA / Prevfogo", "published_at": "2026-12-17", "authors": "", "summary": "RESOLUÇÃO COMIF Nº 5, DE 2 DE JUNHO DE 2026 - Imprensa Nacional GOV.BR", "raw_snippet": "RESOLUÇÃO COMIF Nº 5, DE 2 DE JUNHO DE 2026 - Imprensa Nacional GOV.BR", "tags": ["IBAMA / Prevfogo"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 37.0, "uid": "06eb257f38e39304"}, {"title": "Câmara aprova projeto que cria e regulamenta profissão de brigadista de combate a incêndio florestal - Jornal de Brasília", "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQcmxWUkhXNGNEaXRzd3FRY1ZVQlp0d1BGWHJ4MWZnTXhWSWdLWnFMRGx0a1VGRm14YXEyTkNNMkdaSkI0V0pTY3oxMkZDcFlaTGRYSnAtSlJzbWVtQXNTN2hERHM1eTltbkd4NDhLUlJkakJKTzBxWEJoV1NzWWQ1NEJET1pfSUFIWDBHd3o3enl0MTNrdThhQ1diVGRfTWFOZWh4QnFIcGtIRVpqY2RyX0RxWFdfX3FtZ0EzZDRyckNCbEN0ay1ELWpqb0wtSzN5S1J0NWJJeU0yZXRUaUxtMVNQOA?oc=5", "category": "policy_mif", "source": "Google News BR — Política e Manejo Integrado do Fogo (MIF / ICMBio / IBAMA)", "publisher": "Política & MIF", "published_at": "2026-12-17", "authors": "", "summary": "Câmara aprova projeto que cria e regulamenta profissão de brigadista de combate a incêndio florestal Jornal de Brasília", "raw_snippet": "Câmara aprova projeto que cria e regulamenta profissão de brigadista de combate a incêndio florestal Jornal de Brasília", "tags": ["Política & MIF"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 34.5, "uid": "fe3b3aa42c36ac3e"}, {"title": "Câmara dos Deputados aprova proposta de regulamentação da profissão de brigadista florestal - Vanity Brasil", "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOd21ZUHg4aUFwN1pabW1hT0ZWaG9tUm50b0NPZ0habjVOdktEMlJWYnRJd2dtSDU3SjJRcy1wY3ZjdVV2djgteVdvZXlMZWV3VE40UWdCbkprZnZIRzBGY19lQ3loVTV3VmhpQ1BxTWFxM2JJTk5vRlRXZlVxeTVVTEhNOFNZd3duMDZrT3dKcFFnYl9QQjBEei1rUGp4UHNXaVl2bjBRcmwzeWF5NTlRcnBmdVNKVWxGTm5CWQ?oc=5", "category": "policy_mif", "source": "Google News BR — Política e Manejo Integrado do Fogo (MIF / ICMBio / IBAMA)", "publisher": "Política & MIF", "published_at": "2026-12-17", "authors": "", "summary": "Câmara dos Deputados aprova proposta de regulamentação da profissão de brigadista florestal Vanity Brasil", "raw_snippet": "Câmara dos Deputados aprova proposta de regulamentação da profissão de brigadista florestal Vanity Brasil", "tags": ["Política & MIF"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 34.5, "uid": "4006b1c34de920fd"}, {"title": "Brigadistas florestais cobram na Câmara reconhecimento profissional - BNC Amazonas", "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE0yS3NDdkRBYXF2RktwN25pandfUndEQWZDWGRuVmt2ak1DRlF5YXk5bFlISmhKcHpvelZWRFVVZGxnMm1HRFl1LTlxTU5JcXBoWUlwWmR5YkNFSW1zWlNfMzV3?oc=5", "category": "policy_mif", "source": "Google News BR — Política e Manejo Integrado do Fogo (MIF / ICMBio / IBAMA)", "publisher": "Política & MIF", "published_at": "2026-12-16", "authors": "", "summary": "Brigadistas florestais cobram na Câmara reconhecimento profissional BNC Amazonas", "raw_snippet": "Brigadistas florestais cobram na Câmara reconhecimento profissional BNC Amazonas", "tags": ["Política & MIF"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 33.8, "uid": "2308bc9d4f21f3d8"}, {"title": "Tratamento de Dados Pessoais — Ibama - www.gov.br", "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPaVpRUk84MEt0ZzVLNFJYelBqN2NaajF5blNhZW1GalQ3Sy1BSUdPX2dBYWxoVkhfWW1UMGxGaUQ5bXM1Y3QySkJXQVg4M3ljVmVhTzJXcVMtek9xUlY3THIzVy1qbk5nT2ZTU3FCejlCVDIyN21RUXRRTkhZdGlFTU1fcGFrZw?oc=5", "category": "policy_mif", "source": "Google News BR — IBAMA / Prevfogo / Sisfogo", "publisher": "IBAMA / Prevfogo", "published_at": "2026-12-16", "authors": "", "summary": "Tratamento de Dados Pessoais — Ibama www.gov.br", "raw_snippet": "Tratamento de Dados Pessoais — Ibama www.gov.br", "tags": ["IBAMA / Prevfogo"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 33.8, "uid": "95ed7156d9920ea1"}, {"title": "Normas do Ibama para o cumprimento da LGPD - www.gov.br", "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQMWh3UkpFdDUwMTJqQ3hYTllyNmRVWU9PZ1piVFExN2VocHNiNFpSTkNScnRKYVAyaW52N1pDNE9NazE5OXlQTEdRc1h6UzA4WFVjajAwRmlLZ1ZFRzA1VTlfeVRkYzBBdWtKZkFzT1RfUjdqN3lmek94ekFsWFBCdmo0MDNpa3NLd2tpakdCQjYxUzNNWjhCU2hSY0VoRGhNbHVIMU1ZZE00OV9DWHdWNGNRZExpbDdYNmlhWkJZcw?oc=5", "category": "policy_mif", "source": "Google News BR — IBAMA / Prevfogo / Sisfogo", "publisher": "IBAMA / Prevfogo", "published_at": "2026-12-16", "authors": "", "summary": "Normas do Ibama para o cumprimento da LGPD www.gov.br", "raw_snippet": "Normas do Ibama para o cumprimento da LGPD www.gov.br", "tags": ["IBAMA / Prevfogo"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 33.8, "uid": "bdf5f8c6a8cab63a"}, {"title": "Ibama inutiliza 100 escavadeiras usadas em garimpo ilegal na divisa do Amapá com o Pará - www.gov.br", "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOeGx4dWYwLWhUd21nc0x6TjBqVVpmSUVMYWU3ZzM3c21PSUJ6ZFAzcWdCQ2s3QUJUVEFTeWdFZWpQeUktQ3hETTM0Wm9nSVRvMXNSNVhxUzZJZmJTRVVYalczdFRaSWdxSWJOSlN5ajFTazk1djNJREtvcHdXaHVPNlRCaDFtYVIteV90bVkxcnlFTlFvaW1pbHdTbE9YNm0xeWRrQzN5YlBKMXRjUFV3cGlRVzlkWjAzejV0R050NkVCdmlZZ0NDV2pzZ2UxZFBzQ0Jla2gzSDl4Z3pFeXc?oc=5", "category": "policy_mif", "source": "Google News BR — IBAMA / Prevfogo / Sisfogo", "publisher": "IBAMA / Prevfogo", "published_at": "2026-12-16", "authors": "", "summary": "Ibama inutiliza 100 escavadeiras usadas em garimpo ilegal na divisa do Amapá com o Pará www.gov.br", "raw_snippet": "Ibama inutiliza 100 escavadeiras usadas em garimpo ilegal na divisa do Amapá com o Pará www.gov.br", "tags": ["IBAMA / Prevfogo"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 33.8, "uid": "22c3fa40471d2af4"}]};
+    const CATEGORIES = {"science": {"title": "Artigos Científicos & Preprints", "subtitle": "OpenAlex, Crossref, Semantic Scholar, arXiv — Elsevier, Nature, MDPI, SciELO, IJWF e GMD", "badge": "Ciência & Modelagem"}, "software": {"title": "Modelos, Softwares & Código Aberto", "subtitle": "WRF-SFIRE, ELMFIRE, FARSITE/FlamMap, Cell2Fire, Spark, ForeFire, TerraBrasilis e datasets", "badge": "Software & Código"}, "remote_sensing": {"title": "Sensoriamento Remoto, Satélites & Grupos BR", "subtitle": "NASA FIRMS, GWIS/EFFIS, NOAA, USFS, VIIRS/GOES-19/MTG/FireSat + TerraBrasilis, TREES/INPE, LASA/UFRJ, CENSIPAM, IPAM, CSR/UFMG (FISC), ICMBio (CEMIF) e Fire Hub", "badge": "Satélites & Grupos BR"}, "brazil_news": {"title": "Ocorrências de Fogo & Mídia no Brasil", "subtitle": "Cobertura da imprensa e balanços na Amazônia, Cerrado, Pantanal e demais biomas", "badge": "Brasil & Mídia"}, "policy_mif": {"title": "Política Pública & Manejo Integrado do Fogo (MIF)", "subtitle": "PNMIF (Lei 14.944/2024), IBAMA/Prevfogo, ICMBio/CEMIF (PMIFs em UCs), Sisfogo, brigadas florestais e governança", "badge": "Política & MIF"}, "events": {"title": "Eventos, Webinários & Agenda Geo/Dev", "subtitle": "Rede Fogo (YouTube/IPAM), I CONFogo, GEOINFO, SBSR, FOSS4G, MundoGEO e conferências de software & geotecnologias", "badge": "Eventos & Vídeos"}};
+    let activeCategory = "all";
+    let searchTerm = "";
+
+    function esc(s) {
+      return (s || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[m]);
+    }
+    function fmtDate(d) {
+      if (!d || d.length < 10) return d || "";
+      const [y, m, day] = d.slice(0, 10).split("-");
+      return `${day}/${m}/${y}`;
+    }
+
+    function renderKpis() {
+      const el = document.getElementById("kpis");
+      el.innerHTML = (EDITION.highlights || []).map(h => `
+        <div class="kpi">
+          <div class="kpi-label">${esc(h.label)}</div>
+          <div class="kpi-value">${esc(h.value)}</div>
+          <div class="kpi-detail">${esc(h.detail)}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderTabs() {
+      const counts = { all: EDITION.items.length };
+      for (const k of Object.keys(CATEGORIES)) counts[k] = 0;
+      for (const item of EDITION.items) counts[item.category] = (counts[item.category] || 0) + 1;
+      const tabsEl = document.getElementById("categoryTabs");
+      const allBtn = `<button class="tab ${activeCategory==='all'?'active':''}" data-cat="all">Todas (${counts.all})</button>`;
+      const catBtns = Object.entries(CATEGORIES).map(([k, m]) =>
+        `<button class="tab ${activeCategory===k?'active':''}" data-cat="${k}">${esc(m.badge)} (${counts[k]||0})</button>`
+      ).join("");
+      tabsEl.innerHTML = allBtn + catBtns;
+      tabsEl.querySelectorAll(".tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderTabs();
+          renderContent();
+        });
+      });
+    }
+
+    function renderContent() {
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = EDITION.items.filter(it => {
+        if (activeCategory !== "all" && it.category !== activeCategory) return false;
+        if (!q) return true;
+        const hay = `${it.title} ${it.summary} ${it.raw_snippet} ${it.source} ${it.publisher} ${it.authors} ${(it.tags||[]).join(" ")}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      const container = document.getElementById("content");
+      if (!filtered.length) {
+        container.innerHTML = `<div class="editorial">Nenhum item encontrado para o filtro atual.</div>`;
+        return;
+      }
+
+      const sections = [];
+      for (const [catKey, meta] of Object.entries(CATEGORIES)) {
+        const list = filtered.filter(i => i.category === catKey);
+        if (!list.length) continue;
+        const cards = list.map(it => {
+          const links = [`<a class="lnk-orig" href="${esc(it.url)}" target="_blank" rel="noopener">Abrir fonte ↗</a>`];
+          if (it.doi) {
+            const href = it.doi.startsWith("http") ? it.doi : `https://doi.org/${it.doi}`;
+            links.push(`<a class="lnk-doi" href="${esc(href)}" target="_blank" rel="noopener">DOI</a>`);
+          }
+          if (it.pdf_url) links.push(`<a class="lnk-pdf" href="${esc(it.pdf_url)}" target="_blank" rel="noopener">PDF</a>`);
+          if (it.code_url) links.push(`<a class="lnk-code" href="${esc(it.code_url)}" target="_blank" rel="noopener">Código</a>`);
+          const tags = (it.tags || []).slice(0, 5).map(t => `<span class="tag">${esc(t)}</span>`).join("");
+          const eventLine = it.event_date ? `<div style="font-size:12px;color:var(--teal);font-weight:700;margin-bottom:6px;">📅 Data / Prazo: ${fmtDate(it.event_date)}</div>` : "";
+          const updateLine = it.update_reason ? `<div style="font-size:11px;color:#fdba74;background:var(--accent-soft);border:1px solid rgba(249,115,22,0.35);border-radius:8px;padding:6px 8px;margin-bottom:8px;">🔄 <strong>Atualização na semana:</strong> ${esc(it.update_reason)}</div>` : "";
+          return `
+            <article class="card">
+              <div>
+                <div class="card-meta"><strong>${esc(it.source)}</strong>${it.publisher && it.publisher !== it.source ? " · " + esc(it.publisher) : ""} · ${fmtDate(it.published_at)}</div>
+                <h3 class="card-title"><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a></h3>
+                ${it.authors ? `<div class="card-authors">${esc(it.authors)}</div>` : ""}
+                ${eventLine}
+                ${updateLine}
+                <p class="card-summary">${esc(it.summary || it.raw_snippet)}</p>
+              </div>
+              <div>
+                <div class="card-links">${links.join("")}</div>
+                <div class="tags">${tags}</div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        sections.push(`
+          <section>
+            <div class="section-header">
+              <h2>${esc(meta.title)}</h2>
+              <p>${esc(meta.subtitle)}</p>
+            </div>
+            <div class="cards">${cards}</div>
+          </section>
+        `);
+      }
+      container.innerHTML = sections.join("");
+    }
+
+    document.getElementById("searchBox").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderContent();
+    });
+
+    renderKpis();
+    renderTabs();
+    renderContent();
+  </script>
+</body>
+</html>

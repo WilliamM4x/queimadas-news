@@ -1,5 +1,13 @@
 [
   {
+    "number": 1,
+    "slug": "edicao-01",
+    "date": "2026-12-17",
+    "title": "Queimadas & Fogo News",
+    "editorial_note": "Seleção automática de 37 destaques recentes em ciência do fogo, modelagem, softwares open-source, sensoriamento remoto, ocorrências no Brasil, MIF e agenda de eventos.",
+    "item_count": 37
+  },
+  {
     "number": 0,
     "slug": "edicao-00",
     "date": "2026-12-17",
