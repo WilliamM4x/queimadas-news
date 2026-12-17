@@ -92,7 +92,7 @@ class TestNewsletterPipeline(unittest.TestCase):
             published_at="2026-05-10",
         )
         older_with_weekly_update = NewsItem(
-            title="Nature study with new Dec 15 policy release",
+            title="Nature wildfire risk study with new Dec 15 policy release",
             url="https://doi.org/10.1038/s41467-026-78904-z",
             category="science",
             source="Nature Communications",
@@ -158,6 +158,45 @@ class TestNewsletterPipeline(unittest.TestCase):
 
         second = curate_items([a], self.config, state, reference_date="2026-12-17")
         self.assertEqual(len(second), 0)
+
+    def test_topical_precision_and_near_duplicate_collapsing(self) -> None:
+        state = {"seen_uids": [], "seen_urls": [], "seen_dois": [], "seen_titles": [], "last_edition_number": 0}
+        offtopic = NewsItem(
+            title="Assessing Technical Efficiency of Public Hospitals in Cameroon",
+            url="https://example.org/hospitals",
+            category="science",
+            source="Journal of Humanities",
+            published_at="2026-12-17",
+        )
+        industrial_noise = NewsItem(
+            title="Lithium-ion battery module thermal runaway and flame retardancy",
+            url="https://example.org/battery",
+            category="science",
+            source="Materials",
+            published_at="2026-12-17",
+        )
+        valid_1 = NewsItem(
+            title="Câmara aprova projeto que regulamenta profissão de brigadista florestal - Portal da Câmara",
+            url="https://camara.leg.br/noticias/brigadista",
+            category="policy_mif",
+            source="Portal da Câmara",
+            published_at="2026-12-17",
+        )
+        valid_dup = NewsItem(
+            title="Câmara aprova projeto que regulamenta profissão de brigadista florestal - Jornal Local",
+            url="https://jornallocal.example/brigadista",
+            category="policy_mif",
+            source="Jornal Local",
+            published_at="2026-12-17",
+        )
+        selected = curate_items(
+            [offtopic, industrial_noise, valid_1, valid_dup],
+            self.config,
+            state,
+            reference_date="2026-12-17",
+        )
+        self.assertEqual(len(selected), 1)
+        self.assertEqual(selected[0].url, valid_1.url)
 
     def test_end_to_end_seed_generation(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

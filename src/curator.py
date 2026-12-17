@@ -1,4 +1,4 @@
-"""Curadoria inteligente: janela semanal estrita, filtro de eventos futuros, deduplicação e ranking."""
+"""Curadoria inteligente: relevância temática estrita, janela semanal, eventos futuros e deduplicação semântica."""
 
 from __future__ import annotations
 
@@ -7,15 +7,188 @@ import json
 from pathlib import Path
 import re
 from typing import Any
+import unicodedata
 
 from src.models import CATEGORY_LABELS, NewsItem
 
 
 NON_ALNUM_RE = re.compile(r"[^a-z0-9]+")
 
+# Termos obrigatórios para garantir foco real em fogo na vegetação / queimadas / modelagem / monitoramento
+FIRE_DOMAIN_TERMS: tuple[str, ...] = (
+    "wildfire",
+    "wildland fire",
+    "forest fire",
+    "bushfire",
+    "vegetation fire",
+    "burned area",
+    "burnt area",
+    "active fire",
+    "fire spread",
+    "fire behavior",
+    "fire behaviour",
+    "fire regime",
+    "fire danger",
+    "fire hazard",
+    "fire risk",
+    "fire severity",
+    "fire radiative",
+    "fire emissions",
+    "fire weather",
+    "firefront",
+    "fire model",
+    "biomass burning",
+    "fuel moisture",
+    "prescribed fire",
+    "prescribed burn",
+    "wrf-fire",
+    "wrf-sfire",
+    "farsite",
+    "flammap",
+    "elmfire",
+    "cell2fire",
+    "c2f-w",
+    "forefire",
+    "firesat",
+    "queimada",
+    "incendio florestal",
+    "incendios florestais",
+    "manejo integrado do fogo",
+    "manejo do fogo",
+    "foco de calor",
+    "focos de calor",
+    "area queimada",
+    "risco de fogo",
+    "cicatriz de fogo",
+    "brigadista",
+    "prevfogo",
+    "pnmif",
+    "sisfogo",
+    "comif",
+    "cemif",
+    "pmif",
+    "ciman",
+    "painel do fogo",
+    "fisc brasil",
+    "mapbiomas fogo",
+    "monitor do fogo",
+    "bdqueimadas",
+    "alarmes",
+)
+
+# Termos adicionais válidos para monitoramento/desmatamento INPE (DETER/PRODES/TerraBrasilis) e agenda Geo/Dev
+GEO_MONITORING_TERMS: tuple[str, ...] = (
+    "terrabrasilis",
+    "prodes",
+    "deter",
+    "biomasbr",
+    "sinaveg",
+    "terraclass",
+    "inpe",
+    "firms",
+    "gwis",
+    "effis",
+    "viirs",
+    "goes-19",
+    "goes-16",
+)
+
+EVENT_DOMAIN_TERMS: tuple[str, ...] = (
+    "sbsr",
+    "geoinfo",
+    "foss4g",
+    "mundogeo",
+    "confogo",
+    "rede fogo",
+    "painel do fogo",
+    "congresso nacional do fogo",
+    "wildfire",
+    "fire",
+    "geoinformatica",
+    "sensoriamento remoto",
+    "geotecnologia",
+    "python brasil",
+)
+
+# Exclusões explícitas (ruído de incêndio industrial/bateria/materiais/política sem relação com fogo na vegetação)
+NOISE_EXCLUDE_TERMS: tuple[str, ...] = (
+    "lithium-ion",
+    "battery module",
+    "flame retardancy",
+    "flame-retardant",
+    "fire-retardant",
+    "polyurethane",
+    "calcium carbide",
+    "furnace dust",
+    "road tunnel",
+    "textile and garment",
+    "public hospitals",
+    "wind turbine",
+    "solar-thermal",
+    "trail traffic",
+    "tourist destination",
+    "methane explosion",
+    "big tech publica",
+    "forca nacional do sus",
+    "pagina inicial -",
+    "marina silva",
+)
+
+STOPWORDS: set[str] = {
+    "a", "o", "os", "as", "de", "do", "da", "dos", "das", "em", "no", "na", "nos", "nas",
+    "para", "por", "com", "que", "e", "ou", "um", "uma", "sobre", "ao", "aos", "the", "of",
+    "in", "on", "to", "for", "and", "or", "with", "from", "by", "an", "is", "are", "at",
+}
+
+
+def _strip_accents(text: str) -> str:
+    return "".join(
+        ch for ch in unicodedata.normalize("NFD", text.lower())
+        if unicodedata.category(ch) != "Mn"
+    )
+
 
 def normalize_title(title: str) -> str:
-    return NON_ALNUM_RE.sub("", title.lower())[:80]
+    return NON_ALNUM_RE.sub("", _strip_accents(title))[:80]
+
+
+def title_tokens(title: str) -> set[str]:
+    # Remove sufixo de veículo comum em títulos do Google News (" - Agência Brasil")
+    base = title.rsplit(" - ", 1)[0] if " - " in title else title
+    words = [w for w in NON_ALNUM_RE.split(_strip_accents(base)) if len(w) > 2 and w not in STOPWORDS]
+    return set(words)
+
+
+def is_similar_title(tokens_a: set[str], tokens_b: set[str], threshold: float = 0.5) -> bool:
+    if not tokens_a or not tokens_b:
+        return False
+    inter = len(tokens_a & tokens_b)
+    union = len(tokens_a | tokens_b)
+    if union == 0:
+        return False
+    return (inter / union) >= threshold or (inter / min(len(tokens_a), len(tokens_b))) >= 0.72
+
+
+def is_domain_relevant(item: NewsItem) -> bool:
+    """Garante precisão temática estrita (bloqueia falso-positivos de OpenAlex/Crossref/Google News)."""
+    hay = _strip_accents(f"{item.title} {item.summary} {item.raw_snippet} {' '.join(item.tags)}")
+
+    if any(bad in hay for bad in NOISE_EXCLUDE_TERMS):
+        return False
+
+    if item.category == "events":
+        return any(t in hay for t in FIRE_DOMAIN_TERMS + EVENT_DOMAIN_TERMS)
+
+    if item.category == "software":
+        return any(t in hay for t in FIRE_DOMAIN_TERMS + ("terrabrasilis", "firefront", "wildfirespread", "scfm"))
+
+    if item.category == "remote_sensing":
+        return any(t in hay for t in FIRE_DOMAIN_TERMS) or (
+            any(t in hay for t in GEO_MONITORING_TERMS)
+            and any(k in hay for k in ("desmatamento", "degradacao", "vegetacao", "queimada", "fogo", "satelite", "bioma"))
+        )
+
+    return any(t in hay for t in FIRE_DOMAIN_TERMS)
 
 
 def _parse_iso_date(value: str) -> datetime | None:
@@ -33,20 +206,12 @@ def is_fresh_and_valid(
     max_age_days: int = 7,
     events_only_future: bool = True,
 ) -> bool:
-    """Garante que só entram novidades da semana e eventos futuros (nunca eventos encerrados).
-
-    Regras:
-    - Eventos (`category == 'events'`): se tiverem `event_date`, ela precisa ser >= hoje
-      (salvo quando `update_reason` indicar explicitamente novidade pós-evento, ex.: anais/gravação).
-    - Demais itens: `published_at` precisa estar dentro de `max_age_days` da data de referência,
-      salvo se `update_reason` justificar explicitamente uma novidade real na semana.
-    """
+    """Garante que só entram novidades da semana e eventos futuros (nunca eventos encerrados)."""
     if item.category == "events" and events_only_future:
         ev_dt = _parse_iso_date(item.event_date)
         if ev_dt is not None:
             if ev_dt.date() < reference_dt.date() and not item.update_reason.strip():
                 return False
-            # Evento futuro válido: permite mesmo que o anúncio tenha sido feito antes da janela semanal
             if ev_dt.date() >= reference_dt.date():
                 return True
 
@@ -80,9 +245,9 @@ def save_seen_state(state_path: Path, state: dict[str, Any]) -> None:
 
 
 def score_item(item: NewsItem, config: dict[str, Any], reference_dt: datetime | None = None) -> float:
-    """Pontua relevância com foco em atualidade semanal, modelagem, sensores térmicos, Brasil e periódicos-alvo."""
+    """Pontua relevância com foco em atualidade semanal, modelagem, sensores térmicos, Brasil e fontes confiáveis."""
     ref = reference_dt or datetime.now(timezone.utc)
-    text = f"{item.title} {item.raw_snippet} {item.summary} {item.source} {item.publisher} {' '.join(item.tags)}".lower()
+    text = _strip_accents(f"{item.title} {item.raw_snippet} {item.summary} {item.source} {item.publisher} {' '.join(item.tags)}")
     score = 10.0
 
     priority_publishers = {
@@ -110,14 +275,20 @@ def score_item(item: NewsItem, config: dict[str, Any], reference_dt: datetime | 
         "ciman": 8.5,
         "trees / inpe": 8.5,
     }
-    pub_low = item.publisher.lower()
+    pub_low = _strip_accents(f"{item.publisher} {item.source}")
     for key, bonus in priority_publishers.items():
-        if key in pub_low or key in item.source.lower():
+        if key in pub_low:
             score += bonus
             break
 
+    # Bônus para veículos/portais primários confiáveis (desempate contra replicadores)
+    for auth in ("gov.br", "agencia brasil", "folha", "g1", "camara", "the guardian", "oeco", "infoamazonia", "mongabay"):
+        if auth in text or auth in item.url.lower():
+            score += 3.0
+            break
+
     boost_terms = config.get("keywords", {}).get("boost_terms", [])
-    hits = sum(1 for term in boost_terms if term.lower() in text)
+    hits = sum(1 for term in boost_terms if _strip_accents(term) in text)
     score += min(hits * 2.5, 18.0)
 
     if item.doi:
@@ -130,7 +301,7 @@ def score_item(item: NewsItem, config: dict[str, Any], reference_dt: datetime | 
     pub_dt = _parse_iso_date(item.published_at)
     if pub_dt is not None:
         age_days = max(0, (ref.date() - pub_dt.date()).days)
-        score += max(0.0, 8.0 - age_days * 1.0)
+        score += max(0.0, 6.0 - age_days * 0.7)
 
     return round(score, 2)
 
@@ -142,7 +313,7 @@ def curate_items(
     ignore_seen: bool = False,
     reference_date: str | None = None,
 ) -> list[NewsItem]:
-    """Aplica filtro estrito de atualidade semanal + eventos futuros, deduplica e seleciona por categoria."""
+    """Filtra precisão temática, janela semanal, eventos futuros e deduplica (inclusive notícias repetidas)."""
     nl_cfg = config.get("newsletter", {})
     max_age_days = int(nl_cfg.get("max_age_days", 7))
     events_only_future = bool(nl_cfg.get("events_only_future", True))
@@ -153,19 +324,30 @@ def curate_items(
     seen_dois = set() if ignore_seen else set(state.get("seen_dois", []))
     seen_titles = set() if ignore_seen else set(state.get("seen_titles", []))
 
+    # Primeiro pontua e ordena candidatos válidos para manter sempre a melhor fonte em caso de notícia duplicada
+    candidates: list[NewsItem] = []
+    for item in raw_items:
+        if not is_domain_relevant(item):
+            continue
+        if not is_fresh_and_valid(item, ref_dt, max_age_days=max_age_days, events_only_future=events_only_future):
+            continue
+        item.score = score_item(item, config, reference_dt=ref_dt)
+        candidates.append(item)
+
+    candidates.sort(key=lambda x: (x.score, x.published_at), reverse=True)
+
     batch_uids: set[str] = set()
     batch_urls: set[str] = set()
     batch_dois: set[str] = set()
     batch_titles: set[str] = set()
+    batch_token_sets: list[set[str]] = []
 
     deduped: list[NewsItem] = []
-    for item in raw_items:
-        if not is_fresh_and_valid(item, ref_dt, max_age_days=max_age_days, events_only_future=events_only_future):
-            continue
-
+    for item in candidates:
         url_norm = item.url.strip().lower().rstrip("/")
         doi_norm = item.doi.strip().lower()
         title_norm = normalize_title(item.title)
+        t_tokens = title_tokens(item.title)
 
         if (
             item.uid in seen_uids
@@ -181,6 +363,8 @@ def curate_items(
             or (title_norm and title_norm in batch_titles)
         ):
             continue
+        if any(is_similar_title(t_tokens, existing) for existing in batch_token_sets):
+            continue
 
         batch_uids.add(item.uid)
         batch_urls.add(url_norm)
@@ -188,15 +372,16 @@ def curate_items(
             batch_dois.add(doi_norm)
         if title_norm:
             batch_titles.add(title_norm)
+        if t_tokens:
+            batch_token_sets.append(t_tokens)
 
-        item.score = score_item(item, config, reference_dt=ref_dt)
         deduped.append(item)
 
     max_per_cat = int(nl_cfg.get("max_items_per_category", 8))
     selected: list[NewsItem] = []
     for cat in CATEGORY_LABELS:
         cat_items = [i for i in deduped if i.category == cat]
-        cat_items.sort(key=lambda x: (x.published_at, x.score), reverse=True)
+        cat_items.sort(key=lambda x: (x.score, x.published_at), reverse=True)
         selected.extend(cat_items[:max_per_cat])
 
     return selected
