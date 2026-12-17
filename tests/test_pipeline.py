@@ -1,0 +1,187 @@
+"""Testes unitários e de integração do pipeline Queimadas & Fogo News."""
+
+from __future__ import annotations
+
+from pathlib import Path
+import tempfile
+import unittest
+
+from src.collectors.arxiv import parse_arxiv_xml
+from src.collectors.rss_feeds import parse_rss_xml
+from src.collectors.scholar_alerts import parse_scholar_alert_html
+from src.curator import curate_items, load_seen_state, mark_items_as_seen
+from src.models import NewsItem
+from src.pipeline import load_config, run_pipeline
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+CONFIG_PATH = PROJECT_ROOT / "config" / "sources.json"
+SEED_PATH = PROJECT_ROOT / "data" / "seed_edition_00.json"
+
+
+class TestNewsletterPipeline(unittest.TestCase):
+    def setUp(self) -> None:
+        self.config = load_config(CONFIG_PATH)
+
+    def test_parse_rss_xml_filters_keywords(self) -> None:
+        sample_rss = b"""<?xml version="1.0" encoding="UTF-8"?>
+        <rss version="2.0"><channel><title>MDPI Fire</title>
+          <item>
+            <title>Deep learning wildfire spread modeling with VIIRS data</title>
+            <link>https://www.mdpi.com/2571-6255/9/12/571</link>
+            <description>DOI: 10.3390/fire9120571 Active fire spread and fuel moisture evaluation.</description>
+            <pubDate>Tue, 15 Dec 2026 08:00:00 +0000</pubDate>
+          </item>
+          <item>
+            <title>Unrelated article about astronomy</title>
+            <link>https://example.org/astro</link>
+            <description>Exoplanet spectroscopy.</description>
+          </item>
+        </channel></rss>"""
+        items = parse_rss_xml(
+            sample_rss,
+            {"name": "MDPI Fire", "publisher": "MDPI", "category": "science", "filter_keywords": True},
+            self.config,
+        )
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0].doi, "10.3390/fire9120571")
+        self.assertEqual(items[0].published_at, "2026-12-15")
+
+    def test_parse_arxiv_xml_extracts_pdf_and_github(self) -> None:
+        sample_atom = b"""<?xml version="1.0" encoding="UTF-8"?>
+        <feed xmlns="http://www.w3.org/2005/Atom">
+          <entry>
+            <id>https://arxiv.org/abs/2612.00001</id>
+            <published>2026-12-16T10:00:00Z</published>
+            <title>Neural Data Assimilation for Wildfire Spread</title>
+            <summary>We fuse GOES-19 active fires with WRF-SFIRE. Code at https://github.com/example/fire-da.</summary>
+            <author><name>Ana Silva</name></author>
+          </entry>
+        </feed>"""
+        items = parse_arxiv_xml(sample_atom)
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0].pdf_url, "https://arxiv.org/pdf/2612.00001")
+        self.assertEqual(items[0].code_url, "https://github.com/example/fire-da")
+
+    def test_parse_scholar_alert_html(self) -> None:
+        sample_html = (
+            '<a href="https://scholar.google.com/scholar_url?url=https%3A%2F%2Fdoi.org%2F10.1016%2Fj.rse.2026.115999&amp;hl=pt">'
+            "<b>Active fire tracking with GOES-19 and VIIRS over Cerrado</b></a>"
+        )
+        items = parse_scholar_alert_html(sample_html, published_at="2026-12-17")
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0].url, "https://doi.org/10.1016/j.rse.2026.115999")
+        self.assertIn("GOES-19", items[0].title)
+
+    def test_strict_freshness_rejects_stale_items_without_update_reason(self) -> None:
+        state = {"seen_uids": [], "seen_urls": [], "seen_dois": [], "seen_titles": [], "last_edition_number": 0}
+        fresh = NewsItem(
+            title="WRF-FIRE sensitivity Dec 2026",
+            url="https://www.mdpi.com/2571-6255/9/12/571",
+            category="science",
+            source="MDPI Fire",
+            publisher="MDPI",
+            published_at="2026-12-15",
+        )
+        stale_no_reason = NewsItem(
+            title="Old paper from May 2026",
+            url="https://example.org/old-paper",
+            category="science",
+            source="Old Journal",
+            publisher="Elsevier",
+            published_at="2026-05-10",
+        )
+        older_with_weekly_update = NewsItem(
+            title="Nature study with new Dec 15 policy release",
+            url="https://doi.org/10.1038/s41467-026-78904-z",
+            category="science",
+            source="Nature Communications",
+            publisher="Nature Portfolio",
+            published_at="2026-11-03",
+            update_reason="Nova nota técnica e dados de custo de mitigação divulgados em 15/12/2026.",
+        )
+        selected = curate_items(
+            [fresh, stale_no_reason, older_with_weekly_update],
+            self.config,
+            state,
+            reference_date="2026-12-17",
+        )
+        titles = {i.title for i in selected}
+        self.assertIn(fresh.title, titles)
+        self.assertNotIn(stale_no_reason.title, titles)
+        self.assertIn(older_with_weekly_update.title, titles)
+
+    def test_past_events_are_automatically_filtered_out(self) -> None:
+        state = {"seen_uids": [], "seen_urls": [], "seen_dois": [], "seen_titles": [], "last_edition_number": 0}
+        past_event = NewsItem(
+            title="GEOINFO 2026 (já encerrado)",
+            url="https://geoinfobr.github.io/",
+            category="events",
+            source="GEOINFO",
+            published_at="2026-12-15",
+            event_date="2026-11-20",
+        )
+        future_event = NewsItem(
+            title="XXII SBSR 2027 — Fortaleza (CE)",
+            url="https://www.sbsr.com.br/sbsr-2027/page/8162-inicio",
+            category="events",
+            source="INPE / SBSR",
+            published_at="2026-12-10",
+            event_date="2027-04-25",
+        )
+        selected = curate_items([past_event, future_event], self.config, state, reference_date="2026-12-17")
+        self.assertEqual([i.title for i in selected], [future_event.title])
+
+    def test_deduplication_across_editions(self) -> None:
+        state = {"seen_uids": [], "seen_urls": [], "seen_dois": [], "seen_titles": [], "last_edition_number": 0}
+        a = NewsItem(
+            title="WRF-SFIRE assimilation",
+            url="https://doi.org/10.1016/j.rse.2026.001",
+            category="science",
+            source="RSE",
+            publisher="Elsevier",
+            published_at="2026-12-16",
+            doi="10.1016/j.rse.2026.001",
+        )
+        b = NewsItem(
+            title="WRF-SFIRE assimilation duplicate",
+            url="https://sciencedirect.com/other",
+            category="science",
+            source="RSE",
+            publisher="Elsevier",
+            published_at="2026-12-16",
+            doi="10.1016/j.rse.2026.001",
+        )
+        first = curate_items([a, b], self.config, state, reference_date="2026-12-17")
+        self.assertEqual(len(first), 1)
+        mark_items_as_seen(first, state, 1)
+
+        second = curate_items([a], self.config, state, reference_date="2026-12-17")
+        self.assertEqual(len(second), 0)
+
+    def test_end_to_end_seed_generation(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            state_path = tmp_path / "seen.json"
+            out_dir = tmp_path / "docs"
+            res = run_pipeline(
+                config_path=CONFIG_PATH,
+                state_path=state_path,
+                output_dir=out_dir,
+                mode="seed",
+                seed_file=SEED_PATH,
+                send_email=False,
+                dry_run=False,
+            )
+            self.assertEqual(res["edition_number"], 0)
+            self.assertGreaterEqual(res["item_count"], 15)
+            self.assertTrue((out_dir / "index.html").exists())
+            self.assertTrue((out_dir / "feed.xml").exists())
+            self.assertTrue((out_dir / "editions" / "edicao-00-email.html").exists())
+            self.assertTrue(state_path.exists())
+            saved_state = load_seen_state(state_path)
+            self.assertEqual(len(saved_state["seen_uids"]), res["item_count"])
+
+
+if __name__ == "__main__":
+    unittest.main()

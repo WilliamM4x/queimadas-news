@@ -1,0 +1,89 @@
+name: Queimadas & Fogo News — Portal Web (2x por semana)
+
+on:
+  schedule:
+    # Terças e sextas-feiras às 11:00 UTC (08:00 horário de Brasília - BRT)
+    - cron: "0 11 * * 2,5"
+  workflow_dispatch:
+    inputs:
+      send_email:
+        description: "Enviar e-mail nesta execução? (desativado por padrão)"
+        required: false
+        default: "false"
+        type: string
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rodar testes unitários
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Coletar novidades da semana e atualizar Portal Web + RSS
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.SEMANTIC_SCHOLAR_API_KEY }}
+          SCHOLAR_IMAP_HOST: ${{ secrets.SCHOLAR_IMAP_HOST }}
+          SCHOLAR_IMAP_USER: ${{ secrets.SCHOLAR_IMAP_USER }}
+          SCHOLAR_IMAP_PASS: ${{ secrets.SCHOLAR_IMAP_PASS }}
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        run: |
+          SEND_FLAG=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.send_email }}" = "true" ]; then
+            SEND_FLAG="--send-email"
+          fi
+          python3 -m src.pipeline --mode live $SEND_FLAG
+
+      - name: Salvar nova edição e histórico de deduplicação no Git
+        run: |
+          git config user.name "queimadas-news-bot"
+          git config user.email "queimadas-news-bot@users.noreply.github.com"
+          git add docs/ state/seen.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(edition): atualiza portal web ($(date -u +'%Y-%m-%d'))"
+            git push
+          else
+            echo "Sem alterações novas para commit."
+          fi
+
+      - name: Empacotar portal estático para GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/
+
+  deploy-pages:
+    needs: build-and-update
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

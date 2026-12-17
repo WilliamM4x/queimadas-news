@@ -1,0 +1,321 @@
+{
+  "number": 0,
+  "date": "2026-12-17",
+  "title": "Queimadas & Fogo News — Edição Piloto #00 (Semana 10–17/12/2026)",
+  "subtitle": "Somente novidades da semana (10 a 17/12/2026), atualizações com justificativa explícita e próximos eventos/chamadas com datas futuras",
+  "editorial_note": "Janela estrita da semana (10 a 17/12/2026): hoje (17/12) a CSR/UFMG lançou o FISC Brasil no supercomputador Soberano (0,1 ha, 4x/dia), a Câmara aprovou a profissão de brigadista florestal e o US Wildland Fire Service publicou seu roadmap tecnológico. Ontem (16/12), o Copernicus CAMS divulgou o balanço global 2026 baseado em FRP com o novo Fire Emissions Watch, o Fundo Amazônia anunciou R$ 53 milhões para 14 estados e a MDPI Fire publicou novos estudos sobre WRF-FIRE e risco com VIIRS. Na agenda, apenas eventos futuros (SBSR 2027, MundoGEO 2027, I CONFogo 2027) e chamadas abertas até 31/12/2026.",
+  "highlights": [
+    {
+      "label": "INPE Situação Atual (48h)",
+      "value": "1.949 focos",
+      "detail": "Brasil (14–15/12/2026): MA (760), PA (477), CE (245), PI (98) e BA (96); GOES-19 operacional no BDQueimadas."
+    },
+    {
+      "label": "Lançamento Hoje (17/12)",
+      "value": "FISC Brasil",
+      "detail": "CSR/UFMG lança simulador nacional de frentes de fogo (4x/dia, 0,1 ha) no supercomputador Soberano."
+    },
+    {
+      "label": "LASA/UFRJ ALARMES (15/12)",
+      "value": "13,72 M ha",
+      "detail": "Área queimada acumulada no Brasil em 2026 (sendo 5,78 M ha na Amazônia) no painel ALARMES."
+    },
+    {
+      "label": "CAMS Global (16/12)",
+      "value": "1.320 Mt C",
+      "detail": "Balanço Copernicus CAMS (FRP): menor emissão global em 24 anos, com novo Fire Emissions Watch."
+    }
+  ],
+  "sources_checked": [
+    "MDPI Fire Vol. 9 Issue 12 (15–16/12/2026)",
+    "Preprints.org / MDPI (11/12/2026)",
+    "Nature Portfolio (Communications Earth & Environment 16/12; Nature Communications desdobramento 14–15/12)",
+    "CSR/UFMG (FISC Brasil 17/12), US Wildland Fire Service (17/12), NASA-backed Risk Modelling (16/12)",
+    "Copernicus CAMS (16/12), INPE Situação Atual (14–15/12), LASA/UFRJ ALARMES (15/12), NASA FIRMS (14/12)",
+    "Agência Brasil (11–16/12), Folha de S.Paulo (17/12), ICMBio/CEMIF (10–16/12), IPAM (10–12/12)",
+    "Agenda futura 2027: XXII SBSR (INPE), MundoGEO Connect 2027, I CONFogo e chamada aberta MDPI Fire"
+  ],
+  "items": [
+    {
+      "title": "Fuel Type, Moisture, and Load Sensitivity in Coupled Wildfire Simulation: WRF-FIRE Assessment",
+      "url": "https://www.mdpi.com/2571-6255/9/12/571",
+      "category": "science",
+      "source": "MDPI Fire (Vol. 9, Issue 12)",
+      "publisher": "MDPI",
+      "published_at": "2026-12-15",
+      "authors": "Erfan Mahmoudi, Esmaeil Mohammadian Bishe, Bijan Farhanieh",
+      "summary": "Avalia sensibilidade do modelo acoplado WRF-FIRE (grade de fogo 4 m + LES 40 m) a tipo de combustível (FM8–FM10), umidade (9–13%) e carga (0,52–1,72 kg/m²), superando subestimações do FARSITE com Jaccard = 0,67 e Sørensen = 0,82.",
+      "doi": "10.3390/fire9120571",
+      "tags": ["MDPI", "WRF-FIRE", "Umidade Combustível", "Propagação"]
+    },
+    {
+      "title": "MDPI Fire Vol. 9(12): Tendências de Dias Ativos de Fogo & Índice Híbrido de Risco validado com VIIRS",
+      "url": "https://www.mdpi.com/2571-6255/9/12",
+      "category": "science",
+      "source": "MDPI Fire (Vol. 9, Issue 12)",
+      "publisher": "MDPI",
+      "published_at": "2026-12-16",
+      "authors": "MDPI Fire Editorial / Authors",
+      "summary": "Nova leva de 16/12/2026 traz análise de redução de área queimada com aumento de dias ativos de fogo (DOI 10.3390/fire9120575), índice híbrido de risco (HFI) validado com focos VIIRS Suomi-NPP (AUC 0,744) e editorial sobre IA + sensoriamento remoto.",
+      "doi": "10.3390/fire9120575",
+      "tags": ["MDPI", "VIIRS", "Risco de Fogo", "IA"]
+    },
+    {
+      "title": "Hyperspectral Imaging for Multimodal Wildfire Prediction",
+      "url": "https://doi.org/10.20944/preprints202612.1355.v1",
+      "category": "science",
+      "source": "Preprints.org / MDPI",
+      "publisher": "MDPI",
+      "published_at": "2026-12-11",
+      "authors": "Sri Narayana Tejaji Panda",
+      "summary": "Propõe fluxo multimodal com espectroscopia hiperespectral (absorção de água, red-edge e SWIR) para medir estresse de combustível e prever ignições em prevalência natural antes da detecção de anomalias termais por satélite.",
+      "doi": "10.20944/preprints202612.1355.v1",
+      "pdf_url": "https://www.preprints.org/frontend/manuscript/09b300f43826300507ac0ad1fd354c3d/download_pub",
+      "tags": ["Hiperespectral", "SWIR", "Combustível", "Preprint"]
+    },
+    {
+      "title": "How wildfire changes watersheds — Destaque de pesquisa publicada na Communications Earth & Environment",
+      "url": "https://www.unr.edu/nevada-today/news/2026/atp-facundo-scordo",
+      "category": "science",
+      "source": "Communications Earth & Environment / UNR",
+      "publisher": "Nature Portfolio",
+      "published_at": "2026-12-16",
+      "authors": "Facundo Scordo et al.",
+      "summary": "Publicado em 16/12/2026, o briefing detalha achados de estudo da Communications Earth & Environment sobre como incêndios de alta severidade alteram resposta hidrológica, carga de sedimentos e qualidade da água em bacias.",
+      "tags": ["Nature Portfolio", "Hidrologia", "Pós-Fogo"]
+    },
+    {
+      "title": "Fire risk to U.S. structures nearly triples by mid-century",
+      "url": "https://doi.org/10.1038/s41467-026-78904-z",
+      "category": "science",
+      "source": "Nature Communications (Vol. 17)",
+      "publisher": "Nature Portfolio",
+      "published_at": "2026-11-03",
+      "update_reason": "Novos dados econômicos de mitigação e nota técnica do programa NSF ASCEND ARID divulgados em 14–15/12/2026.",
+      "authors": "Virginia Iglesias, Jennifer Balch et al.",
+      "summary": "Reconstrói o risco histórico de fogo a edificações (1945–2023) e acopla projeções climáticas dinâmicas com expansão urbana até 2060; nota técnica desta semana aponta medidas de baixo custo para reduzir perdas na interface urbano-florestal.",
+      "doi": "10.1038/s41467-026-78904-z",
+      "tags": ["Nature Portfolio", "Risco de Fogo", "Atualização Semanal"]
+    },
+    {
+      "title": "FISC Brasil (CSR/UFMG): plataforma no supercomputador Soberano prevê frentes de fogo em todo o país",
+      "url": "https://www.ufmg.br/comunicacao/noticias/meio-ambiente/plataforma-que-utiliza-supercomputador-soberano-da-ufmg-preve-frentes-de-fogo-em-todo-o-pais/",
+      "category": "software",
+      "source": "CSR / UFMG",
+      "publisher": "CSR / UFMG",
+      "published_at": "2026-12-17",
+      "authors": "Centro de Sensoriamento Remoto — UFMG",
+      "summary": "Lançada hoje (17/12/2026), a plataforma FISC Brasil utiliza o supercomputador Soberano para simular propagação de incêndios e emissões de GEE em todo o território nacional com 4 atualizações diárias e resolução espacial de 0,1 hectare.",
+      "tags": ["CSR/UFMG", "FISC Brasil", "Simulação", "HPC"]
+    },
+    {
+      "title": "US Wildland Fire Service revela roadmap tecnológico para detecção, modelagem e resposta rápida",
+      "url": "https://wildfiretoday.com/cheaper-faster-better-us-wildland-fire-service-reveals-future-technology-roadmap/",
+      "category": "software",
+      "source": "Wildfire Today / US Wildland Fire Service",
+      "publisher": "USFS / FireTech",
+      "published_at": "2026-12-17",
+      "authors": "US Wildland Fire Service",
+      "summary": "Divulgado hoje (17/12/2026), o novo roadmap tecnológico prioriza soluções mais rápidas e econômicas para sensoriamento precoce, interoperabilidade de dados operacionais e integração de novas plataformas em campo (como o EIV-1 lançado em dez/2026).",
+      "tags": ["USFS", "Roadmap", "FireTech", "Operacional"]
+    },
+    {
+      "title": "Projeto apoiado pela NASA amplia colaboração para modelagem de risco de incêndios florestais",
+      "url": "https://www.reinsurancene.ws/mercury-insurance-joins-nasa-backed-project-to-improve-wildfire-risk-modelling/",
+      "category": "software",
+      "source": "NASA-backed Wildfire Modelling Initiative",
+      "publisher": "NASA",
+      "published_at": "2026-12-16",
+      "authors": "NASA-backed Research Consortium",
+      "summary": "Anunciada ontem (16/12/2026), a nova parceria integra dados de observação da Terra apoiados pela NASA a modelos probabilísticos de risco de fogo para melhorar estimativas de vulnerabilidade e exposição.",
+      "tags": ["NASA", "Modelagem de Risco", "Observação da Terra"]
+    },
+    {
+      "title": "Copernicus CAMS publica balanço global de incêndios 2026 (FRP) e lança o Fire Emissions Watch",
+      "url": "https://atmosphere.copernicus.eu/global-wildfires-2026-patagonias-january-fires-southeast-asias-el-nino-haze",
+      "category": "remote_sensing",
+      "source": "Copernicus Atmosphere Monitoring Service (CAMS)",
+      "publisher": "Copernicus",
+      "published_at": "2026-12-16",
+      "authors": "Copernicus / ECMWF CAMS",
+      "summary": "Relatório divulgado em 16/12/2026 estima 1.320 Mt C de emissões globais via FRP em tempo quase real (menor total em 24 anos, com anomalias intensas na Patagônia, Europa e Indonésia sob El Niño) e estreia a ferramenta Fire Emissions Watch.",
+      "tags": ["Copernicus", "CAMS", "FRP", "Emissões"]
+    },
+    {
+      "title": "INPE Programa Queimadas — Situação Atual (48h): 1.949 focos no Brasil e GOES-19 no BDQueimadas",
+      "url": "https://data.inpe.br/queimadas/situacao_atual/",
+      "category": "remote_sensing",
+      "source": "Programa Queimadas / TerraBrasilis (INPE)",
+      "publisher": "TerraBrasilis",
+      "published_at": "2026-12-15",
+      "authors": "INPE — Programa Queimadas",
+      "summary": "Atualização de 14–15/12/2026 aponta 1.949 focos em 48h no Brasil — liderados por Maranhão (760), Pará (477), Ceará (245), Piauí (98) e Bahia (96) — com composição GOES-19 (B6-B3-B2) operacional no BDQueimadas.",
+      "tags": ["INPE", "BDQueimadas", "GOES-19", "48h"]
+    },
+    {
+      "title": "LASA / UFRJ — Plataforma ALARMES atualiza acumulado de 2026 para 13,72 milhões de ha no Brasil",
+      "url": "https://alarmes.lasa.ufrj.br/",
+      "category": "remote_sensing",
+      "source": "LASA / UFRJ (ALARMES)",
+      "publisher": "LASA / UFRJ",
+      "published_at": "2026-12-15",
+      "authors": "Renata Libonati e equipe — LASA/UFRJ",
+      "summary": "Painel quase em tempo real ALARMES (UFRJ/IDL-ULisboa) registra 13.721.316 ha de área queimada no Brasil em 2026 (sendo 5.777.954 ha na Amazônia), com WebGIS e comparativo diário/mensal.",
+      "tags": ["LASA/UFRJ", "ALARMES", "Área Queimada", "WebGIS"]
+    },
+    {
+      "title": "NASA Earthdata — Atualização do portal FIRMS (VIIRS/MODIS) e alertas ativos",
+      "url": "https://www.earthdata.nasa.gov/data/tools/firms",
+      "category": "remote_sensing",
+      "source": "NASA Earthdata / FIRMS",
+      "publisher": "NASA FIRMS",
+      "published_at": "2026-12-14",
+      "authors": "NASA LANCE / EOSDIS",
+      "summary": "Página operacional do sistema FIRMS atualizada em 14/12/2026 reunindo acesso de baixa latência a anomalias termais VIIRS/MODIS, camadas de imagens e documentação de APIs.",
+      "tags": ["NASA FIRMS", "VIIRS", "MODIS", "Operacional"]
+    },
+    {
+      "title": "Fundo Amazônia destinará R$ 53 milhões para prevenção e combate a incêndios em 14 estados",
+      "url": "https://agenciabrasil.ebc.com.br/radioagencia-nacional/meio-ambiente/audio/2026-12/fundo-amazonia-destinara-r-53-milhoes-contra-desmatamento-e-incendios",
+      "category": "brazil_news",
+      "source": "Agência Brasil / Radioagência",
+      "publisher": "Mídia Brasil",
+      "published_at": "2026-12-16",
+      "authors": "Agência Brasil",
+      "summary": "Anunciado em 16/12/2026, o pacote de R$ 53 milhões do Fundo Amazônia apoiará prevenção e combate a incêndios florestais, queimadas e regularização ambiental em 14 estados.",
+      "tags": ["Fundo Amazônia", "Financiamento", "Combate", "Brasil"]
+    },
+    {
+      "title": "Pesquisadora do IPAM defende financiamento permanente após 21.638 focos na Amazônia em novembro",
+      "url": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/pesquisadora-defende-trabalho-permanente-contra-incendios-na-amazonia",
+      "category": "brazil_news",
+      "source": "Agência Brasil (EBC)",
+      "publisher": "Mídia Brasil",
+      "published_at": "2026-12-12",
+      "authors": "Agência Brasil / IPAM (Ane Alencar)",
+      "summary": "Após a Amazônia registrar o pior novembro em 22 anos (14.582 focos só no Pará), Ane Alencar (IPAM) detalha recomendações da Rota 26–30 para prevenção contínua o ano todo, aceiros, queimas prescritas e escalas de brigadistas.",
+      "tags": ["Amazônia", "IPAM", "INPE", "Prevenção"]
+    },
+    {
+      "title": "Monitor do Fogo (MapBiomas Fogo): Brasil soma 2,36 M ha queimados em novembro e 13,3 M ha em 2026",
+      "url": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/para-tem-recorde-de-area-queimada-em-novembro-119-milhao-de-hectares",
+      "category": "brazil_news",
+      "source": "MapBiomas Fogo / Agência Brasil",
+      "publisher": "MapBiomas",
+      "published_at": "2026-12-11",
+      "authors": "MapBiomas Fogo (Monitor do Fogo) / IPAM",
+      "summary": "Boletim mensal do Monitor do Fogo divulgado em 11/12/2026 registra 2,36 milhões de ha queimados no Brasil em novembro (Pará com recorde de 1,19 M ha = 50,4%) e 13,3 M ha no acumulado jan–nov (+24% vs. 2025; Amazônia com 7,4 M ha = 56%).",
+      "code_url": "https://brasil.mapbiomas.org/iniciativas-e-produtos/fogo/mapeamento-anual/mensal/",
+      "tags": ["MapBiomas Fogo", "Monitor do Fogo", "Pará", "Amazônia"]
+    },
+    {
+      "title": "Câmara aprova projeto que cria e regulamenta a profissão de brigadista de combate a incêndio florestal",
+      "url": "https://www1.folha.uol.com.br/ambiente/2026/12/camara-aprova-projeto-que-cria-e-regulamenta-profissao-de-brigadista-de-combate-a-incendio-florestal.shtml",
+      "category": "policy_mif",
+      "source": "Folha de S.Paulo",
+      "publisher": "Política & MIF",
+      "published_at": "2026-12-17",
+      "authors": "Folha de S.Paulo",
+      "summary": "Aprovado hoje (17/12/2026) na Câmara dos Deputados, o projeto reconhece e regulamenta a profissão de brigadista florestal — marco estruturante para fortalecer equipes permanentes de prevenção e combate.",
+      "tags": ["Brigadistas", "Congresso", "PNMIF", "Legislação"]
+    },
+    {
+      "title": "ICMBio / CEMIF reforça operações no Pará, nomeia analistas para MIF e firma acordo com IBAMA",
+      "url": "https://www.gov.br/icmbio/pt-br/assuntos/noticias/icmbio-cria-11-novas-rppns-e-firma-acordo-de-cooperacao-com-o-ibama",
+      "category": "policy_mif",
+      "source": "ICMBio / CEMIF (Gov.br)",
+      "publisher": "ICMBio",
+      "published_at": "2026-12-16",
+      "authors": "ICMBio — Centro Especializado em Manejo Integrado do Fogo (CEMIF)",
+      "summary": "Semana movimentada no ICMBio: reforço no combate a incêndios no Pará (16/12), nomeação de analistas ambientais para UCs federais com atuação em MIF (14/12) e acordo de cooperação com o IBAMA integrando prevenção e combate (10/12).",
+      "code_url": "https://www.gov.br/icmbio/pt-br/centrais-de-conteudo/publicacoes/publicacoes-diversas/manejo-integrado-do-fogo",
+      "tags": ["ICMBio", "CEMIF", "PMIF", "IBAMA"]
+    },
+    {
+      "title": "INPE integra SINAVEG ao TerraBrasilis ao lado de PRODES, DETER e TerraClass nos 6 biomas",
+      "url": "https://www.gov.br/inpe/pt-br/assuntos/ultimas-noticias/inpe-assume-nova-frente-no-monitoramento-da-recuperacao-da-vegetacao-nativa-no-brasil",
+      "category": "remote_sensing",
+      "source": "INPE — TerraBrasilis / PRODES / DETER",
+      "publisher": "TerraBrasilis",
+      "published_at": "2026-12-11",
+      "authors": "INPE / MMA / Embrapa / IBGE (BiomasBR)",
+      "summary": "Assinado em 11/12/2026: o INPE incorpora o SINAVEG à infraestrutura do TerraBrasilis (que já integra PRODES, DETER, TerraClass e Queimadas no Programa BiomasBR), completando o ciclo de monitoramento de supressão, degradação e recuperação nos 6 biomas.",
+      "code_url": "https://terrabrasilis.dpi.inpe.br/",
+      "tags": ["TerraBrasilis", "PRODES", "DETER", "SINAVEG"]
+    },
+    {
+      "title": "Pesquisadores do TREES Lab (INPE) e cientistas entregam carta ao Governo Federal por plano contra incêndios na Amazônia",
+      "url": "https://exame.com/esg/cientistas-alertam-lula-para-colapso-ecologico-na-amazonia-e-cobram-plano-contra-o-fogo/",
+      "category": "policy_mif",
+      "source": "TREES Lab / INPE — Exame / Carta Aberta",
+      "publisher": "TREES / INPE",
+      "published_at": "2026-12-14",
+      "authors": "Luiz Aragão, Liana Anderson (TREES/INPE), Luciana Gatti, Ane Alencar et al.",
+      "summary": "Entregue ao Governo Federal nesta semana (11–14/12/2026), a carta assinada pelos co-líderes do TREES Lab (INPE) e cientistas de referência alerta para o risco de colapso ecológico e propõe um programa estruturante de enfrentamento aos incêndios florestais na Amazônia.",
+      "code_url": "https://chicoterra.com/2026/12/14/cientistas-e-liderancas-socioambientais-entregam-carta-ao-governo-federal-e-propoem-programa-de-enfrentamento-aos-incendios-florestais-na-amazonia/",
+      "tags": ["TREES/INPE", "Amazônia", "Ciência & Política"]
+    },
+    {
+      "title": "Diagnóstico do IPAM: apenas 4 estados publicam polígonos de queima controlada, travando integração com Sisfogo",
+      "url": "https://ipam.org.br/diagnostico-do-ipam-aponta-desafios-para-autorizar-e-monitorar-uso-do-fogo/",
+      "category": "policy_mif",
+      "source": "IPAM Amazônia",
+      "publisher": "IPAM",
+      "published_at": "2026-12-11",
+      "authors": "IPAM (Ane Alencar e equipe)",
+      "summary": "Estudo lançado esta semana ('De olho nas queimas controladas') mostra que só GO, MT, RO e RR disponibilizam polígonos abertos, dificultando cruzar automaticamente focos INPE com o Sisfogo (IBAMA/Prevfogo).",
+      "tags": ["IPAM", "Sisfogo", "IBAMA", "Prevfogo"]
+    },
+    {
+      "title": "Chamada Aberta MDPI Fire — Submissões até 31/12/2026",
+      "url": "https://www.mdpi.com/journal/fire/special_issues/koxijxzjfg",
+      "category": "events",
+      "source": "MDPI Fire — Special Issues",
+      "publisher": "MDPI",
+      "published_at": "2026-12-15",
+      "event_date": "2026-12-31",
+      "authors": "MDPI Fire Editorial",
+      "summary": "Prazo se encerra em 31/12/2026 para submissão de artigos nas edições especiais de Fire (incluindo Wildfire Science 2nd Ed., Advances in Fire Mapping e Wildfire Exposure & Human Health).",
+      "tags": ["Call for Papers", "MDPI Fire", "Prazo 31/12"]
+    },
+    {
+      "title": "XXII SBSR 2027 (INPE) — Simpósio Brasileiro de Sensoriamento Remoto (Fortaleza, CE)",
+      "url": "https://www.sbsr.com.br/sbsr-2027/page/8162-inicio",
+      "category": "events",
+      "source": "INPE / SBSR 2027",
+      "publisher": "Agenda Geo & Dev",
+      "published_at": "2026-12-15",
+      "event_date": "2027-04-25",
+      "authors": "INPE — Organização XXII SBSR",
+      "summary": "Evento confirmado de 25 a 28 de abril de 2027 no Centro de Eventos do Ceará (Fortaleza). Portal oficial ativo com informações de inscrição e cronograma.",
+      "code_url": "https://www.sbsr.com.br/sbsr-2027/page/8602-register-here",
+      "tags": ["SBSR 2027", "INPE", "Sensoriamento Remoto"]
+    },
+    {
+      "title": "MundoGEO Connect 2027 — Seminário de Geointeligência Ambiental, GeoAI e Cursos (São Paulo, SP)",
+      "url": "https://mundogeo.com/2026/12/10/seminario-sobre-geointeligencia-ambiental-acontece-no-mundogeo-connect-2027/",
+      "category": "events",
+      "source": "MundoGEO Connect 2027",
+      "publisher": "Agenda Geo & Dev",
+      "published_at": "2026-12-10",
+      "event_date": "2027-06-15",
+      "authors": "MundoGEO",
+      "summary": "Anunciado em 10/12/2026: acontece de 15 a 17 de junho de 2027 no Expo Center Norte (SP), com inscrições abertas para o Seminário de Geointeligência Ambiental, GeoAI e cursos de IA para imagens de satélites.",
+      "code_url": "https://mundogeoconnect.com/2027/programacao/",
+      "tags": ["MundoGEO 2027", "GeoAI", "Geotecnologias"]
+    },
+    {
+      "title": "1º Congresso Nacional do Fogo / I CONFogo (Junho de 2027, Rio de Janeiro — IBAMA/Prevfogo & IPAM)",
+      "url": "https://www.gov.br/ibama/pt-br/assuntos/noticias/2026/1o-congresso-nacional-do-fogo-sera-realizado-em-junho-de-2027-no-rio-de-janeiro",
+      "category": "events",
+      "source": "IBAMA / Prevfogo & IPAM",
+      "publisher": "IBAMA",
+      "published_at": "2026-12-14",
+      "event_date": "2027-06-01",
+      "authors": "IBAMA / Prevfogo / IPAM",
+      "summary": "Confirmado pelo IBAMA em 14/12/2026: será realizado em junho de 2027 no Rio de Janeiro, reunindo pesquisadores, desenvolvedores e gestores para consolidar a agenda científica nacional da PNMIF.",
+      "code_url": "https://ipam.org.br/ipam-integra-organizacao-de-congresso-sobre-manejo-integrado-do-fogo/",
+      "tags": ["IBAMA", "Prevfogo", "I CONFogo", "2027"]
+    }
+  ]
+}

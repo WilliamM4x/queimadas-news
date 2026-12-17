@@ -1,0 +1,586 @@
+{
+  "newsletter": {
+    "title": "Queimadas & Fogo News",
+    "subtitle": "Radar técnico-científico de modelagem, sensoriamento remoto, softwares e políticas de manejo do fogo",
+    "audience": "Pesquisadores e desenvolvedores — Programa Queimadas / INPE",
+    "schedule": "Terças e sextas-feiras às 08:00 (BRT)",
+    "site_url": "https://SEU-USUARIO.github.io/queimadas-news",
+    "max_items_per_category": 8,
+    "lookback_days": 5,
+    "max_age_days": 7,
+    "events_only_future": true
+  },
+  "keywords": {
+    "core_en": [
+      "wildfire spread",
+      "wildfire modeling",
+      "fire behavior model",
+      "active fire detection",
+      "burned area mapping",
+      "fire danger forecasting",
+      "fuel moisture",
+      "fire radiative power",
+      "data assimilation wildfire",
+      "coupled fire-atmosphere"
+    ],
+    "core_pt": [
+      "queimadas",
+      "incêndios florestais",
+      "manejo integrado do fogo",
+      "risco de fogo",
+      "área queimada",
+      "focos de calor",
+      "modelagem do fogo",
+      "propagação do fogo",
+      "umidade do combustível"
+    ],
+    "boost_terms": [
+      "inpe",
+      "terrabrasilis",
+      "deter",
+      "prodes",
+      "biomasbr",
+      "ciman",
+      "ciman virtual",
+      "trees lab",
+      "luiz aragão",
+      "liana anderson",
+      "mataveli",
+      "lasa",
+      "alarmes",
+      "libonati",
+      "censipam",
+      "painel do fogo",
+      "ipam",
+      "ane alencar",
+      "sisfogo",
+      "brasil",
+      "brazil",
+      "amazônia",
+      "amazon",
+      "cerrado",
+      "pantanal",
+      "viirs",
+      "goes-16",
+      "goes-19",
+      "mtg",
+      "firesat",
+      "modis",
+      "firms",
+      "gwis",
+      "effis",
+      "wrf-sfire",
+      "elmfire",
+      "cell2fire",
+      "farsite",
+      "flammap",
+      "forefire",
+      "spark",
+      "mapbiomas",
+      "mapbiomas fogo",
+      "mapfogo",
+      "monitor do fogo",
+      "mma",
+      "comif",
+      "sinaveg",
+      "ibama",
+      "icmbio",
+      "cemif",
+      "pmif",
+      "prevfogo",
+      "pnmif",
+      "deep learning",
+      "graph neural",
+      "data assimilation",
+      "fuel moisture"
+    ]
+  },
+  "openalex": {
+    "enabled": true,
+    "mailto": "queimadas-news@example.org",
+    "queries": [
+      "wildfire spread modeling OR fire behavior model OR data assimilation wildfire",
+      "active fire detection OR burned area satellite VIIRS MODIS GOES MTG FireSat",
+      "fire danger forecasting OR fuel moisture remote sensing OR wildfire machine learning",
+      "manejo integrado do fogo OR queimadas Brasil Cerrado Amazonia Pantanal"
+    ],
+    "brazil_groups_queries": [
+      "\"Luiz Aragao\" OR \"Liana Anderson\" OR \"Guilherme Mataveli\" fire OR queimadas",
+      "\"Renata Libonati\" OR \"LASA\" OR \"ALARMES\" burned area OR fire Brazil",
+      "\"TerraBrasilis\" OR \"Programa Queimadas\" INPE fire",
+      "\"Ane Alencar\" OR \"IPAM\" OR \"CENSIPAM\" OR \"Painel do Fogo\" fire Brazil",
+      "\"ICMBio\" OR \"CEMIF\" OR \"manejo integrado do fogo\" unidades de conservacao"
+    ],
+    "priority_publishers": {
+      "Elsevier": {
+        "issns": [
+          "0034-4257",
+          "1364-8152",
+          "0378-1127",
+          "0048-9697",
+          "0168-1923",
+          "0924-2716",
+          "0304-3800",
+          "1569-8432"
+        ],
+        "journals": [
+          "Remote Sensing of Environment",
+          "Environmental Modelling & Software",
+          "Forest Ecology and Management",
+          "Science of the Total Environment",
+          "Agricultural and Forest Meteorology",
+          "ISPRS Journal of Photogrammetry and Remote Sensing",
+          "Ecological Modelling",
+          "International Journal of Applied Earth Observation and Geoinformation"
+        ]
+      },
+      "Nature Portfolio": {
+        "issns": [
+          "0028-0836",
+          "2041-1723",
+          "1758-678X",
+          "1752-0894",
+          "2045-2322",
+          "2662-4435",
+          "2948-2100"
+        ],
+        "journals": [
+          "Nature",
+          "Nature Communications",
+          "Nature Climate Change",
+          "Nature Geoscience",
+          "Scientific Reports",
+          "Communications Earth & Environment",
+          "npj Natural Hazards"
+        ]
+      },
+      "MDPI": {
+        "issns": [
+          "2571-6255",
+          "2072-4292",
+          "1999-4907",
+          "2073-4433"
+        ],
+        "journals": [
+          "Fire",
+          "Remote Sensing",
+          "Forests",
+          "Atmosphere"
+        ]
+      },
+      "SciELO": {
+        "issns": [
+          "0100-6762",
+          "1980-5098",
+          "1982-4688",
+          "0102-7786",
+          "0044-5967",
+          "1676-0603",
+          "2179-8699",
+          "0103-1104"
+        ],
+        "journals": [
+          "Revista Árvore",
+          "Ciência Florestal",
+          "Floresta",
+          "Revista Brasileira de Meteorologia",
+          "Acta Amazonica",
+          "Biota Neotropica",
+          "Veredas do Direito",
+          "Saúde em Debate"
+        ]
+      },
+      "CSIRO / IJWF": {
+        "issns": [
+          "1049-8001",
+          "1448-5516"
+        ],
+        "journals": [
+          "International Journal of Wildland Fire"
+        ]
+      },
+      "Copernicus": {
+        "issns": [
+          "1991-959X",
+          "1991-9603",
+          "1866-3508",
+          "1561-8633"
+        ],
+        "journals": [
+          "Geoscientific Model Development",
+          "Earth System Science Data",
+          "Natural Hazards and Earth System Sciences"
+        ]
+      }
+    }
+  },
+  "crossref": {
+    "enabled": true,
+    "mailto": "queimadas-news@example.org",
+    "queries": [
+      "wildfire spread data assimilation OR fuel moisture",
+      "active fire VIIRS GOES burned area"
+    ],
+    "priority_issns": [
+      "1049-8001",
+      "0034-4257",
+      "1364-8152",
+      "2571-6255",
+      "1991-959X",
+      "2041-1723",
+      "2662-4435"
+    ]
+  },
+  "semantic_scholar": {
+    "enabled": true,
+    "queries": [
+      "wildfire spread prediction deep learning data assimilation",
+      "fuel moisture fire danger remote sensing satellite",
+      "Amazon Cerrado Pantanal wildfire burned area"
+    ],
+    "max_per_query": 8
+  },
+  "rss_feeds": [
+    {
+      "name": "MDPI Fire",
+      "publisher": "MDPI",
+      "category": "science",
+      "url": "https://www.mdpi.com/rss/journal/fire",
+      "filter_keywords": false
+    },
+    {
+      "name": "MDPI Remote Sensing",
+      "publisher": "MDPI",
+      "category": "science",
+      "url": "https://www.mdpi.com/rss/journal/remotesensing",
+      "filter_keywords": true
+    },
+    {
+      "name": "MDPI Forests",
+      "publisher": "MDPI",
+      "category": "science",
+      "url": "https://www.mdpi.com/rss/journal/forests",
+      "filter_keywords": true
+    },
+    {
+      "name": "International Journal of Wildland Fire (IJWF)",
+      "publisher": "CSIRO / IJWF",
+      "category": "science",
+      "url": "https://www.publish.csiro.au/rss/wf",
+      "filter_keywords": false
+    },
+    {
+      "name": "Geoscientific Model Development (GMD)",
+      "publisher": "Copernicus",
+      "category": "science",
+      "url": "https://gmd.copernicus.org/xml/rss2_0.xml",
+      "filter_keywords": true
+    },
+    {
+      "name": "Nature Communications",
+      "publisher": "Nature Portfolio",
+      "category": "science",
+      "url": "https://www.nature.com/ncomms.rss",
+      "filter_keywords": true
+    },
+    {
+      "name": "Communications Earth & Environment",
+      "publisher": "Nature Portfolio",
+      "category": "science",
+      "url": "https://www.nature.com/commsenv.rss",
+      "filter_keywords": true
+    },
+    {
+      "name": "Nature Climate Change",
+      "publisher": "Nature Portfolio",
+      "category": "science",
+      "url": "https://www.nature.com/nclimate.rss",
+      "filter_keywords": true
+    },
+    {
+      "name": "Elsevier Remote Sensing of Environment",
+      "publisher": "Elsevier",
+      "category": "science",
+      "url": "https://rss.sciencedirect.com/publication/science/00344257",
+      "filter_keywords": true
+    },
+    {
+      "name": "Elsevier Environmental Modelling & Software",
+      "publisher": "Elsevier",
+      "category": "science",
+      "url": "https://rss.sciencedirect.com/publication/science/13648152",
+      "filter_keywords": true
+    },
+    {
+      "name": "Elsevier Forest Ecology and Management",
+      "publisher": "Elsevier",
+      "category": "science",
+      "url": "https://rss.sciencedirect.com/publication/science/03781127",
+      "filter_keywords": true
+    },
+    {
+      "name": "SciELO Ciência Florestal",
+      "publisher": "SciELO",
+      "category": "science",
+      "url": "https://www.scielo.br/rss.php?pid=1980-5098&lang=pt",
+      "filter_keywords": true
+    },
+    {
+      "name": "SciELO Revista Árvore",
+      "publisher": "SciELO",
+      "category": "science",
+      "url": "https://www.scielo.br/rss.php?pid=0100-6762&lang=pt",
+      "filter_keywords": true
+    },
+    {
+      "name": "SciELO Acta Amazonica",
+      "publisher": "SciELO",
+      "category": "science",
+      "url": "https://www.scielo.br/rss.php?pid=0044-5967&lang=pt",
+      "filter_keywords": true
+    },
+    {
+      "name": "NASA Earth Observatory — Fire & Smoke",
+      "publisher": "NASA FIRMS / EO",
+      "category": "remote_sensing",
+      "url": "https://earthobservatory.nasa.gov/feeds/earth-observatory.rss",
+      "filter_keywords": true
+    },
+    {
+      "name": "Google News — Sensores Térmicos, NASA FIRMS, GWIS, FireSat & MTG",
+      "publisher": "Sensoriamento Remoto",
+      "category": "remote_sensing",
+      "url": "https://news.google.com/rss/search?q=(\"NASA+FIRMS\"+OR+\"Copernicus+GWIS\"+OR+EFFIS+OR+FireSat+OR+\"MTG+FCI\"+OR+\"GOES-19\"+OR+\"VIIRS+fire\")+wildfire+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "filter_keywords": false
+    },
+    {
+      "name": "Google News BR — TerraBrasilis, DETER & PRODES (INPE / BiomasBR)",
+      "publisher": "TerraBrasilis / DETER / PRODES",
+      "category": "remote_sensing",
+      "url": "https://news.google.com/rss/search?q=(TerraBrasilis+OR+DETER+OR+PRODES+OR+BiomasBR+OR+SINAVEG)+INPE+(desmatamento+OR+degrada%C3%A7%C3%A3o+OR+queimadas+OR+fogo)+when:7d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "filter_keywords": false
+    },
+    {
+      "name": "Google News BR — TREES Lab (INPE — Luiz Aragão / Liana Anderson)",
+      "publisher": "TREES / INPE",
+      "category": "remote_sensing",
+      "url": "https://news.google.com/rss/search?q=(\"TREES+Lab\"+OR+\"Luiz+Arag%C3%A3o\"+OR+\"Liana+Anderson\"+OR+\"Guilherme+Mataveli\")+INPE+(fogo+OR+queimadas+OR+inc%C3%AAndios+OR+Amaz%C3%B4nia+OR+Cerrado)+when:7d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "filter_keywords": false
+    },
+    {
+      "name": "Google News BR — CIMAN Federal / Sala de Situação de Incêndios",
+      "publisher": "CIMAN",
+      "category": "remote_sensing",
+      "url": "https://news.google.com/rss/search?q=(CIMAN+OR+\"CIMAN+Virtual\"+OR+\"CIMAN+Federal\"+OR+\"Sala+de+Situa%C3%A7%C3%A3o\")+(inc%C3%AAndios+OR+queimadas+OR+fogo)+Brasil+when:7d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "filter_keywords": false
+    },
+    {
+      "name": "Google News BR — LASA/UFRJ, CENSIPAM, IPAM & CSR/UFMG (FISC)",
+      "publisher": "Grupos BR (LASA/CENSIPAM/IPAM/CSR)",
+      "category": "remote_sensing",
+      "url": "https://news.google.com/rss/search?q=(\"LASA+UFRJ\"+OR+\"ALARMES+UFRJ\"+OR+CENSIPAM+OR+\"Painel+do+Fogo\"+OR+IPAM+OR+\"FISC+Brasil\"+OR+\"CSR+UFMG\"+OR+\"Fire+Hub\")+fogo+OR+queimadas+when:7d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "filter_keywords": false
+    },
+    {
+      "name": "LASA / UFRJ — Notícias e Notas Técnicas",
+      "publisher": "LASA / UFRJ",
+      "category": "remote_sensing",
+      "url": "https://lasa.ufrj.br/feed/",
+      "filter_keywords": true
+    },
+    {
+      "name": "IPAM — Instituto de Pesquisa Ambiental da Amazônia",
+      "publisher": "IPAM",
+      "category": "policy_mif",
+      "url": "https://ipam.org.br/feed/",
+      "filter_keywords": true
+    },
+    {
+      "name": "Rede Fogo / IPAM — Canal YouTube (Webinários e Vídeos)",
+      "publisher": "Rede Fogo / YouTube",
+      "category": "events",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCt7HrjLsClKyPchQFwrlQPg",
+      "filter_keywords": true
+    },
+    {
+      "name": "Google News BR — Próximos Eventos & Chamadas (Geoinformática, Fogo & Software)",
+      "publisher": "Agenda Geo & Dev",
+      "category": "events",
+      "url": "https://news.google.com/rss/search?q=(GEOINFO+OR+SBSR+OR+FOSS4G+OR+MundoGEO+OR+CONFogo+OR+\"Rede+Fogo\"+OR+\"Seminário+Painel+do+Fogo\"+OR+\"Python+Brasil\")+(2027+OR+\"inscrições+abertas\"+OR+\"chamada+de+trabalhos\"+OR+submissão)+when:7d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "filter_keywords": false
+    },
+    {
+      "name": "Google News BR — Queimadas e Incêndios Florestais",
+      "publisher": "Mídia Brasil",
+      "category": "brazil_news",
+      "url": "https://news.google.com/rss/search?q=(queimadas+OR+%22inc%C3%AAndios+florestais%22)+Brasil+(INPE+OR+Amaz%C3%B4nia+OR+Cerrado+OR+Pantanal)+when:5d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "filter_keywords": false
+    },
+    {
+      "name": "Google News BR — Política e Manejo Integrado do Fogo (MIF / ICMBio / IBAMA)",
+      "publisher": "Política & MIF",
+      "category": "policy_mif",
+      "url": "https://news.google.com/rss/search?q=(%22manejo+integrado+do+fogo%22+OR+Prevfogo+OR+PNMIF+OR+Sisfogo+OR+ICMBio+OR+CEMIF+OR+PMIF+OR+brigadistas+florestais)+Brasil+when:7d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "filter_keywords": false
+    },
+    {
+      "name": "Google News BR — ICMBio / CEMIF (Fogo e UCs Federais)",
+      "publisher": "ICMBio",
+      "category": "policy_mif",
+      "url": "https://news.google.com/rss/search?q=site:gov.br/icmbio+(fogo+OR+queimadas+OR+%22inc%C3%AAndios+florestais%22+OR+PMIF+OR+CEMIF)+when:7d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "filter_keywords": false
+    },
+    {
+      "name": "Google News BR — IBAMA / Prevfogo / Sisfogo",
+      "publisher": "IBAMA / Prevfogo",
+      "category": "policy_mif",
+      "url": "https://news.google.com/rss/search?q=(site:gov.br/ibama+OR+Prevfogo+OR+Sisfogo)+(fogo+OR+queimadas+OR+%22inc%C3%AAndios+florestais%22+OR+brigadas+OR+PNMIF)+when:7d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "filter_keywords": false
+    },
+    {
+      "name": "Google News BR — Ministério do Meio Ambiente (MMA / COMIF)",
+      "publisher": "MMA",
+      "category": "policy_mif",
+      "url": "https://news.google.com/rss/search?q=site:gov.br/mma+(fogo+OR+queimadas+OR+%22inc%C3%AAndios+florestais%22+OR+COMIF+OR+PNMIF+OR+SINAVEG)+when:7d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "filter_keywords": false
+    },
+    {
+      "name": "Google News BR — MapBiomas Fogo (MapFogo / Monitor do Fogo)",
+      "publisher": "MapBiomas Fogo",
+      "category": "remote_sensing",
+      "url": "https://news.google.com/rss/search?q=(%22MapBiomas+Fogo%22+OR+%22Monitor+do+Fogo%22+OR+MapFogo)+Brasil+when:7d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "filter_keywords": false
+    },
+    {
+      "name": "MapBiomas Brasil — Notícias e Monitor do Fogo",
+      "publisher": "MapBiomas Fogo",
+      "category": "remote_sensing",
+      "url": "https://brasil.mapbiomas.org/feed/",
+      "filter_keywords": true
+    },
+    {
+      "name": "((o))eco — Meio Ambiente Brasil",
+      "publisher": "((o))eco",
+      "category": "brazil_news",
+      "url": "https://oeco.org.br/feed/",
+      "filter_keywords": true
+    },
+    {
+      "name": "InfoAmazonia",
+      "publisher": "InfoAmazonia",
+      "category": "brazil_news",
+      "url": "https://infoamazonia.org/feed/",
+      "filter_keywords": true
+    },
+    {
+      "name": "Mongabay Brasil",
+      "publisher": "Mongabay",
+      "category": "brazil_news",
+      "url": "https://brasil.mongabay.com/feed/",
+      "filter_keywords": true
+    }
+  ],
+  "arxiv": {
+    "enabled": true,
+    "max_results": 20,
+    "query": "(ti:wildfire OR abs:\"wildfire spread\" OR abs:\"fire behavior model\" OR abs:\"fuel moisture\" OR abs:\"active fire detection\" OR abs:\"burned area\" OR abs:\"data assimilation\" AND abs:wildfire)"
+  },
+  "github": {
+    "enabled": true,
+    "watched_repos": [
+      "openwfm/WRF-SFIRE",
+      "lautenberger/elmfire",
+      "cell2fire/Cell2Fire",
+      "fire2a/C2F-W",
+      "forefireAPI/forefire",
+      "mitrefireline/simfire",
+      "wirc-sjsu/Fire_Risk_Exercise",
+      "terrabrasilis/terrabrasilisAnalyticsAPI"
+    ],
+    "watched_orgs": [
+      "terrabrasilis",
+      "openwfm",
+      "fire2a"
+    ],
+    "search_queries": [
+      "wildfire spread model OR farsite OR flammap OR spark",
+      "active fire detection satellite viirs goes",
+      "burned area deep learning dataset"
+    ]
+  },
+  "brazil_reference_groups": [
+    {
+      "name": "TerraBrasilis — DETER, PRODES & Queimadas (INPE / BiomasBR)",
+      "portal": "https://terrabrasilis.dpi.inpe.br/",
+      "github": "https://github.com/terrabrasilis",
+      "focus": "BDQueimadas (GOES-19), Cicatrizes AQ1km, alertas DETER (desmatamento/degradação/cicatriz), taxas PRODES, TerraClass e SINAVEG nos 6 biomas"
+    },
+    {
+      "name": "CIMAN Federal / CIMAN Virtual (INPE / IBAMA / Sala de Situação)",
+      "portal": "https://data.inpe.br/queimadas/ciman/",
+      "focus": "Centro Integrado Multiagências de Coordenação Operacional Nacional — boletins da Sala de Situação, briefing meteorológico e coordenação de combate"
+    },
+    {
+      "name": "TREES Lab (INPE)",
+      "portal": "https://www.researchgate.net/lab/TREES-TRopical-Ecosystems-and-Environmental-Sciences-lab-Luiz-E-O-C-Aragao",
+      "focus": "Degradação florestal por fogo, emissões de carbono, extremos climáticos Amazônia e Cerrado (Luiz Aragão, Liana Anderson, Guilherme Mataveli)"
+    },
+    {
+      "name": "LASA / UFRJ — Plataforma ALARMES",
+      "portal": "https://alarmes.lasa.ufrj.br/",
+      "focus": "Monitoramento quase tempo real de áreas queimadas no Brasil, Pantanal, Cerrado e Amazônia (Renata Libonati e equipe)"
+    },
+    {
+      "name": "CENSIPAM — Painel do Fogo 5.0",
+      "portal": "https://panorama.sipam.gov.br/painel-do-fogo",
+      "api": "https://panorama.sipam.gov.br/painel-do-fogo/api/redoc",
+      "focus": "Eventos de fogo em tempo próximo ao real, API OpenAPI/WFS, recepção direta VIIRS (Suomi-NPP/NOAA-20/21) via CSPP/JPSS (~30 min)"
+    },
+    {
+      "name": "CSR / UFMG — FISC Brasil",
+      "portal": "https://csr.ufmg.br/fipcerrado/o-projeto/",
+      "focus": "Modelo de ignição, propagação e carbono (FISC Brasil) rodando no supercomputador Soberano: 4 atualizações/dia em resolução de 0,1 ha"
+    },
+    {
+      "name": "MapBiomas Fogo (MapFogo / Monitor do Fogo)",
+      "portal": "https://brasil.mapbiomas.org/iniciativas-e-produtos/fogo/mapeamento-anual/mensal/",
+      "focus": "Mapeamento mensal (Monitor do Fogo) e histórico anual (1985–2025, Coleção 5.1) de cicatrizes de fogo e severidade em todos os biomas"
+    },
+    {
+      "name": "Ministério do Meio Ambiente (MMA / COMIF)",
+      "portal": "https://www.gov.br/mma/pt-br/composicao/secd/comite-nacional-de-manejo-integrado-do-fogo-comif",
+      "focus": "Comitê Nacional de Manejo Integrado do Fogo (COMIF), Boletim do Fogo Brasil, PNMIF, SINAVEG e Fundo Amazônia"
+    },
+    {
+      "name": "IBAMA / Prevfogo (Sisfogo)",
+      "portal": "https://www.gov.br/ibama/pt-br/acesso-a-informacao/editais-e-convites/editais-de-contratacao-de-brigadas-federais-de-incendio",
+      "focus": "Centro Nacional de Prevenção e Combate aos Incêndios Florestais (Prevfogo), Sisfogo, brigadas federais e I CONFogo"
+    },
+    {
+      "name": "ICMBio — CEMIF (Manejo Integrado do Fogo em UCs)",
+      "portal": "https://www.gov.br/icmbio/pt-br/centrais-de-conteudo/publicacoes/publicacoes-diversas/manejo-integrado-do-fogo",
+      "focus": "Centro Especializado em Manejo Integrado do Fogo (CEMIF), Planos de Manejo Integrado do Fogo (PMIF), queimas prescritas e brigadas em UCs federais"
+    },
+    {
+      "name": "IPAM & Rede Fogo",
+      "portal": "https://ipam.org.br/biblioteca/videos/",
+      "focus": "Ciência do fogo na Amazônia/Cerrado, diagnósticos Sisfogo, PNMIF, I CONFogo e série de webinários Rede Fogo no YouTube"
+    },
+    {
+      "name": "Global Fire Management Hub (FAO) & FireHub",
+      "portal": "https://www.fao.org/partnerships/fire-hub/en",
+      "focus": "Hub global de MIF (FAO/COP31, cursos de alerta precoce) + app FireHub (NASA FIRMS + reportes de campo por brigadistas)"
+    }
+  ],
+  "scholar_alerts": {
+    "enabled": true,
+    "imap_folder": "GoogleScholarAlerts",
+    "sender_filter": "scholaralerts-noreply@google.com",
+    "serpapi_queries": [
+      "wildfire spread modeling OR fire behavior model OR data assimilation",
+      "active fire detection OR burned area OR fuel moisture remote sensing",
+      "queimadas OR incendios florestais OR manejo integrado do fogo Brasil"
+    ],
+    "notes": "Busca ampla sem restrição de revista via Google Scholar: (1) grátis via e-mails oficiais do Google Scholar Alerts (SCHOLAR_IMAP_HOST/USER/PASS) ou (2) consulta direta opcional via SerpAPI (SERPAPI_API_KEY). OpenAlex, Crossref e Semantic Scholar também fazem busca aberta em todas as revistas e congressos."
+  }
+}
