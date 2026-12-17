@@ -11,7 +11,12 @@ from src.collectors.rss_feeds import parse_rss_xml
 from src.collectors.scholar_alerts import parse_scholar_alert_html
 from src.curator import curate_items, load_seen_state, mark_items_as_seen, score_item
 from src.models import NewsItem
-from src.pipeline import build_edition_subtitle, load_config, run_pipeline
+from src.pipeline import (
+    build_edition_subtitle,
+    collect_active_events_from_latest_edition,
+    load_config,
+    run_pipeline,
+)
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -383,6 +388,27 @@ class TestNewsletterPipeline(unittest.TestCase):
         # Após a data do evento, desaparece automaticamente
         after_event = curate_items([ev], self.config, state, reference_date="2027-05-01")
         self.assertEqual(len(after_event), 0)
+
+    def test_carry_forward_future_events_from_previous_edition(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            state_path = tmp_path / "seen.json"
+            out_dir = tmp_path / "docs"
+            run_pipeline(
+                config_path=CONFIG_PATH,
+                state_path=state_path,
+                output_dir=out_dir,
+                mode="seed",
+                seed_file=SEED_PATH,
+                send_email=False,
+                dry_run=False,
+            )
+            # Em 20/12/2026, todos os 4 eventos futuros continuam ativos na agenda
+            carried_dec = collect_active_events_from_latest_edition(out_dir, "2026-12-20")
+            self.assertEqual(len(carried_dec), 4)
+            # Em 02/01/2027, a chamada MDPI (prazo 31/12/2026) expirou e restam os 3 eventos de 2027
+            carried_jan = collect_active_events_from_latest_edition(out_dir, "2027-01-02")
+            self.assertEqual(len(carried_jan), 3)
 
 
 if __name__ == "__main__":

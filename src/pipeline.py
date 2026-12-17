@@ -101,6 +101,32 @@ def run_live_collection(config: dict[str, Any]) -> tuple[list[NewsItem], list[st
     return items, sources_checked
 
 
+def collect_active_events_from_latest_edition(output_dir: Path, today: str) -> list[NewsItem]:
+    """Carrega da edição mais recente todos os eventos futuros (event_date >= today) para mantê-los na agenda."""
+    index_path = output_dir / "editions.json"
+    if not index_path.exists():
+        return []
+    try:
+        editions = json.loads(index_path.read_text(encoding="utf-8"))
+        if not editions:
+            return []
+        latest_slug = editions[0].get("slug")
+        if not latest_slug:
+            return []
+        ed_file = output_dir / "editions" / f"{latest_slug}.json"
+        if not ed_file.exists():
+            return []
+        latest = Edition.from_dict(json.loads(ed_file.read_text(encoding="utf-8")))
+    except Exception:
+        return []
+
+    return [
+        item
+        for item in latest.items
+        if item.category == "events" and item.event_date and item.event_date[:10] >= today[:10]
+    ]
+
+
 def _find_same_day_edition(output_dir: Path, today: str) -> Edition | None:
     """Se já existe uma edição publicada na mesma data, carrega-a para consolidar em vez de duplicar."""
     index_path = output_dir / "editions.json"
@@ -144,6 +170,7 @@ def run_pipeline(
     else:
         today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         raw_items, sources_checked = run_live_collection(config)
+        raw_items.extend(collect_active_events_from_latest_edition(output_dir, today))
         same_day = _find_same_day_edition(output_dir, today)
         if same_day is not None:
             combined_raw = list(same_day.items) + raw_items
