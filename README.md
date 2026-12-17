@@ -1,5 +1,8 @@
 # Queimadas & Fogo News
 
+🔗 **Acesso ao Portal Web:** https://williamm4x.github.io/queimadas-news/  
+📡 **Feed RSS:** https://williamm4x.github.io/queimadas-news/feed.xml
+
 Projeto pessoal de newsletter técnico-científica automatizada (2x por semana — **terças e sextas às 08:00 BRT**) para acompanhamento de publicações, modelagem, softwares, sensoriamento remoto, políticas de manejo do fogo e eventos da área.
 
 Entrega simultânea em **Portal Web estático com paginação por ranking (GitHub Pages + Feed RSS 2.0)** e **E-mail HTML responsivo**. No portal web, cada seção exibe primeiro as publicações mais bem ranqueadas (`#1`, `#2`, `#3`...) na página 1 e pagina as demais automaticamente nas páginas seguintes (6, 9, 12 ou todos por página).
@@ -42,7 +45,7 @@ python3 -m src.pipeline --mode live --dry-run
 O workflow [.github/workflows/newsletter.yml](.github/workflows/newsletter.yml) já está agendado para `cron: "0 11 * * 2,5"` (**terças e sextas às 08:00 BRT**) e publica automaticamente o **Portal Web + Feed RSS** no GitHub Pages (com envio de e-mail **desativado por padrão**).
 
 1. Crie um repositório no GitHub e faça push desta pasta (`branch main`).
-2. Em **Settings → Pages**, selecione **Source: GitHub Actions** (o portal ficará disponível em `https://<seu-usuario>.github.io/<repo>/` com feed RSS em `/feed.xml`).
+2. Em **Settings → Pages**, selecione **Source: GitHub Actions** — portal disponível em https://williamm4x.github.io/queimadas-news/ (Feed RSS em https://williamm4x.github.io/queimadas-news/feed.xml).
 3. *(Opcional)* Em **Settings → Secrets and variables → Actions**, configure segredos extras quando desejar:
    - **Resumos técnicos automáticos via LLM em PT-BR (opcional):** `GEMINI_API_KEY` *(ou `OPENAI_API_KEY`)*. Sem chave, o pipeline usa o sumarizador determinístico integrado.
    - **Busca ampla no Google Scholar (opcional):** crie alertas em [scholar.google.com/scholar_alerts](https://scholar.google.com/scholar_alerts) com pasta/label IMAP (`SCHOLAR_IMAP_HOST`, `SCHOLAR_IMAP_USER`, `SCHOLAR_IMAP_PASS`) ou defina `SERPAPI_API_KEY`.
