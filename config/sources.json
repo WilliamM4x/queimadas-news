@@ -2,7 +2,7 @@
   "newsletter": {
     "title": "Queimadas & Fogo News",
     "subtitle": "Radar técnico-científico de modelagem, sensoriamento remoto, softwares e políticas de manejo do fogo",
-    "audience": "Pesquisadores e desenvolvedores — Programa Queimadas / INPE",
+    "audience": "Projeto pessoal — acompanhamento técnico-científico em fogo, geotecnologias e modelagem",
     "schedule": "Terças e sextas-feiras às 08:00 (BRT)",
     "site_url": "https://WilliamM4x.github.io/queimadas-news",
     "max_items_per_category": 8,
@@ -33,6 +33,21 @@
       "modelagem do fogo",
       "propagação do fogo",
       "umidade do combustível"
+    ],
+    "event_keywords": [
+      "conferência",
+      "conferências",
+      "simpósio",
+      "encontro",
+      "videoconferência",
+      "reunião",
+      "apresentação oral",
+      "pôster",
+      "poster",
+      "webinário",
+      "congresso",
+      "chamada de trabalhos",
+      "inscrições abertas"
     ],
     "boost_terms": [
       "inpe",
@@ -406,7 +421,14 @@
       "name": "Google News BR — Próximos Eventos & Chamadas (Geoinformática, Fogo & Software)",
       "publisher": "Agenda Geo & Dev",
       "category": "events",
-      "url": "https://news.google.com/rss/search?q=(GEOINFO+OR+SBSR+OR+FOSS4G+OR+MundoGEO+OR+CONFogo+OR+\"Rede+Fogo\"+OR+\"Seminário+Painel+do+Fogo\"+OR+\"Python+Brasil\")+(2027+OR+\"inscrições+abertas\"+OR+\"chamada+de+trabalhos\"+OR+submissão)+when:7d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "url": "https://news.google.com/rss/search?q=(GEOINFO+OR+SBSR+OR+FOSS4G+OR+MundoGEO+OR+CONFogo+OR+\"Rede+Fogo\"+OR+\"Seminário+Painel+do+Fogo\"+OR+\"Python+Brasil\")+(2027+OR+\"inscrições+abertas\"+OR+\"chamada+de+trabalhos\"+OR+submissão+OR+conferência+OR+simpósio+OR+encontro+OR+videoconferência+OR+\"apresentação+oral\"+OR+pôster+OR+poster)+when:7d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "filter_keywords": false
+    },
+    {
+      "name": "Google News BR — Conferências, Simpósios, Encontros, Videoconferências & Pôsteres (Fogo/Geo)",
+      "publisher": "Agenda Científica & Geo",
+      "category": "events",
+      "url": "https://news.google.com/rss/search?q=(queimadas+OR+\"incêndios+florestais\"+OR+\"manejo+integrado+do+fogo\"+OR+geoinformática+OR+geotecnologias+OR+\"sensoriamento+remoto\")+(conferência+OR+conferências+OR+simpósio+OR+encontro+OR+videoconferência+OR+reunião+OR+\"apresentação+oral\"+OR+pôster+OR+poster)+when:7d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
       "filter_keywords": false
     },
     {

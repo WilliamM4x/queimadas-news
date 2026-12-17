@@ -167,7 +167,7 @@ def render_email_html(edition: Edition, config: dict[str, Any]) -> str:
           <tr>
             <td style="padding:16px 24px;background:#f5f5f4;border-top:1px solid #e7e5e4;font-size:11px;color:#78716c;line-height:1.5;">
               <strong>Fontes monitoradas:</strong> OpenAlex, Crossref, Semantic Scholar, arXiv, Elsevier, Nature Portfolio, MDPI, SciELO, IJWF, Copernicus GMD/ESSD, GitHub (WRF-SFIRE, ELMFIRE, Cell2Fire, ForeFire, TerraBrasilis), NASA FIRMS, GWIS/EFFIS, FireSat, TREES/INPE, LASA/UFRJ, CENSIPAM, IPAM e mídia BR.<br />
-              Gerado automaticamente para pesquisadores e desenvolvedores do Programa Queimadas / INPE.
+              Projeto pessoal automatizado de acompanhamento técnico-científico sobre fogo, geotecnologias e modelagem.
             </td>
           </tr>
         </table>
@@ -386,7 +386,7 @@ def render_web_edition_html(
       <h1>{_esc(nl.get('title', 'Queimadas & Fogo News'))}</h1>
       <div class="subtitle">{_esc(edition.subtitle or nl.get('subtitle', ''))}</div>
       <div class="hero-meta">
-        <span class="hero-badge">🎯 {_esc(nl.get('audience', 'Programa Queimadas / INPE'))}</span>
+        <span class="hero-badge">🎯 {_esc(nl.get('audience', 'Projeto pessoal — Fogo & Geotecnologias'))}</span>
         <span class="hero-badge">📚 {len(edition.items)} itens curados</span>
         <a class="hero-badge" href="{prefix}feed.xml">📡 Feed RSS</a>
         <a class="hero-badge" href="{prefix}editions/{edition.slug}-email.html">✉️ Versão E-mail</a>

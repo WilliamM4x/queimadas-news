@@ -1,6 +1,6 @@
 # Queimadas & Fogo News
 
-Newsletter técnico-científica automatizada (2x por semana — **terças e sextas às 08:00 BRT**) projetada para pesquisadores e desenvolvedores do **Programa Queimadas (INPE)**.
+Projeto pessoal de newsletter técnico-científica automatizada (2x por semana — **terças e sextas às 08:00 BRT**) para acompanhamento de publicações, modelagem, softwares, sensoriamento remoto, políticas de manejo do fogo e eventos da área.
 
 Entrega simultânea em **Portal Web estático (GitHub Pages + Feed RSS 2.0)** e **E-mail HTML responsivo**.
 

@@ -14,7 +14,7 @@ def _summarize_with_gemini(item: NewsItem, api_key: str) -> str:
     model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
     prompt = (
-        "Você é editor técnico de uma newsletter para pesquisadores e desenvolvedores do Programa Queimadas (INPE). "
+        "Você é editor técnico de uma newsletter pessoal sobre queimadas, modelagem do fogo e geotecnologias. "
         "Resuma o item abaixo em português do Brasil em 2 frases objetivas (máximo 55 palavras), destacando método, "
         "dados/sensores ou impacto operacional/político. Sem floreios, sem repetir o título.\n\n"
         f"Título: {item.title}\n"
@@ -42,7 +42,7 @@ def _summarize_with_openai(item: NewsItem, api_key: str) -> str:
                 {
                     "role": "system",
                     "content": (
-                        "Você é editor técnico para pesquisadores e desenvolvedores do Programa Queimadas (INPE). "
+                        "Você é editor técnico de uma newsletter pessoal sobre queimadas, modelagem do fogo e geotecnologias. "
                         "Resuma em português (2 frases, máx. 55 palavras), destacando método, sensores, código ou impacto."
                     ),
                 },

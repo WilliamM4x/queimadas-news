@@ -107,7 +107,28 @@ EVENT_DOMAIN_TERMS: tuple[str, ...] = (
     "geoinformatica",
     "sensoriamento remoto",
     "geotecnologia",
+    "geotecnologias",
     "python brasil",
+    "desenvolvimento de software",
+    "software livre",
+)
+
+EVENT_FORMAT_TERMS: tuple[str, ...] = (
+    "conferencia",
+    "conferencias",
+    "simposio",
+    "encontro",
+    "videoconferencia",
+    "reuniao",
+    "apresentacao oral",
+    "poster",
+    "webinario",
+    "webinar",
+    "congresso",
+    "seminario",
+    "chamada",
+    "submissao",
+    "inscricoes",
 )
 
 # Exclusões explícitas (ruído de incêndio industrial/bateria/materiais/política sem relação com fogo na vegetação)
@@ -177,7 +198,10 @@ def is_domain_relevant(item: NewsItem) -> bool:
         return False
 
     if item.category == "events":
-        return any(t in hay for t in FIRE_DOMAIN_TERMS + EVENT_DOMAIN_TERMS)
+        has_domain = any(t in hay for t in FIRE_DOMAIN_TERMS + EVENT_DOMAIN_TERMS)
+        has_format = any(t in hay for t in EVENT_FORMAT_TERMS)
+        # Aceita se tiver domínio + formato de evento, ou se tiver data futura explícita + domínio
+        return has_domain and (has_format or bool(item.event_date))
 
     if item.category == "software":
         return any(t in hay for t in FIRE_DOMAIN_TERMS + ("terrabrasilis", "firefront", "wildfirespread", "scfm"))

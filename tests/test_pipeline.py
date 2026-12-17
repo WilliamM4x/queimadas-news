@@ -198,6 +198,43 @@ class TestNewsletterPipeline(unittest.TestCase):
         self.assertEqual(len(selected), 1)
         self.assertEqual(selected[0].url, valid_1.url)
 
+    def test_event_format_keywords_matching(self) -> None:
+        state = {"seen_uids": [], "seen_urls": [], "seen_dois": [], "seen_titles": [], "last_edition_number": 0}
+        geo_poster = NewsItem(
+            title="Simpósio de Geotecnologias abre chamada para Apresentação Oral e Pôster",
+            url="https://example.org/simposio-geo",
+            category="events",
+            source="Agenda Geo",
+            published_at="2026-12-16",
+            event_date="2027-05-10",
+        )
+        fire_meeting = NewsItem(
+            title="Videoconferência e Reunião técnica sobre Manejo Integrado do Fogo",
+            url="https://example.org/videoconf-mif",
+            category="events",
+            source="Agenda Fogo",
+            published_at="2026-12-16",
+            event_date="2027-01-20",
+        )
+        unrelated_meeting = NewsItem(
+            title="Reunião anual de finanças pessoais e investimentos",
+            url="https://example.org/reuniao-financas",
+            category="events",
+            source="Agenda Geral",
+            published_at="2026-12-16",
+            event_date="2027-01-20",
+        )
+        selected = curate_items(
+            [geo_poster, fire_meeting, unrelated_meeting],
+            self.config,
+            state,
+            reference_date="2026-12-17",
+        )
+        titles = {i.title for i in selected}
+        self.assertIn(geo_poster.title, titles)
+        self.assertIn(fire_meeting.title, titles)
+        self.assertNotIn(unrelated_meeting.title, titles)
+
     def test_end_to_end_seed_generation(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
