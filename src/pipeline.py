@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import argparse
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 from typing import Any
@@ -22,6 +22,26 @@ from src.summarizer import enrich_summaries
 
 def load_config(config_path: Path) -> dict[str, Any]:
     return json.loads(config_path.read_text(encoding="utf-8"))
+
+
+def format_week_window(edition_date: str, window_days: int = 7) -> str:
+    """Formata a janela semanal apreciada na edição (ex.: '10 a 17/12/2026' ou '28/11 a 05/12/2026')."""
+    end_dt = datetime.strptime(edition_date[:10], "%Y-%m-%d")
+    start_dt = end_dt - timedelta(days=max(1, int(window_days)))
+    if start_dt.year == end_dt.year and start_dt.month == end_dt.month:
+        return f"{start_dt.strftime('%d')} a {end_dt.strftime('%d/%m/%Y')}"
+    if start_dt.year == end_dt.year:
+        return f"{start_dt.strftime('%d/%m')} a {end_dt.strftime('%d/%m/%Y')}"
+    return f"{start_dt.strftime('%d/%m/%Y')} a {end_dt.strftime('%d/%m/%Y')}"
+
+
+def build_edition_subtitle(edition_date: str, window_days: int = 7) -> str:
+    """Padroniza o subtítulo de todas as edições com a semana apreciada."""
+    window_label = format_week_window(edition_date, window_days=window_days)
+    return (
+        f"Somente novidades da semana ({window_label}), atualizações com justificativa explícita "
+        "e próximos eventos/chamadas com datas futuras"
+    )
 
 
 def build_plain_text(edition: Edition) -> str:
@@ -81,11 +101,14 @@ def run_pipeline(
     state = load_seen_state(state_path)
     nl_cfg = config.get("newsletter", {})
 
+    max_age_days = int(nl_cfg.get("max_age_days", 7))
+
     if mode == "seed":
         if not seed_file or not seed_file.exists():
             raise FileNotFoundError(f"Arquivo seed não encontrado: {seed_file}")
         seed_data = json.loads(seed_file.read_text(encoding="utf-8"))
         edition = Edition.from_dict(seed_data)
+        edition.subtitle = build_edition_subtitle(edition.date, window_days=max_age_days)
         curated = curate_items(edition.items, config, state, ignore_seen=True, reference_date=edition.date)
         edition.items = enrich_summaries(curated)
     else:
@@ -103,20 +126,22 @@ def run_pipeline(
             }
         curated = enrich_summaries(curated)
         next_num = int(state.get("last_edition_number", 0)) + 1
+        week_window = format_week_window(today, window_days=max_age_days)
         edition = Edition(
             number=next_num,
             date=today,
             title=nl_cfg.get("title", "Queimadas & Fogo News"),
-            subtitle=nl_cfg.get("subtitle", ""),
+            subtitle=build_edition_subtitle(today, window_days=max_age_days),
             editorial_note=(
-                f"Seleção automática de {len(curated)} destaques recentes em ciência do fogo, "
-                "modelagem, softwares open-source, sensoriamento remoto, ocorrências no Brasil, MIF e agenda de eventos."
+                f"Janela estrita da semana ({week_window}): seleção automática de {len(curated)} destaques recentes "
+                "em ciência do fogo, modelagem, softwares open-source, satélites e sensoriamento remoto, "
+                "ocorrências no Brasil, MIF e próximos eventos/cursos."
             ),
             highlights=[
-                {"label": "Itens Curados", "value": str(len(curated)), "detail": "Deduplicados vs. edições anteriores"},
-                {"label": "Ciência & Preprints", "value": str(sum(1 for i in curated if i.category == 'science')), "detail": "Elsevier, Nature, MDPI, SciELO, IJWF, arXiv"},
+                {"label": "Itens Curados", "value": str(len(curated)), "detail": f"Janela {week_window} · deduplicados"},
+                {"label": "Ciência & Preprints", "value": str(sum(1 for i in curated if i.category == 'science')), "detail": "IEEE, Elsevier, Nature, MDPI, SciELO, IJWF, arXiv"},
                 {"label": "Software & Satélites", "value": str(sum(1 for i in curated if i.category in ('software', 'remote_sensing'))), "detail": "Modelos GitHub, sensores e grupos BR"},
-                {"label": "Brasil, MIF & Eventos", "value": str(sum(1 for i in curated if i.category in ('brazil_news', 'policy_mif', 'events'))), "detail": "Ocorrências, política e agenda geo/dev"},
+                {"label": "Brasil, MIF & Eventos", "value": str(sum(1 for i in curated if i.category in ('brazil_news', 'policy_mif', 'events'))), "detail": "Ocorrências, política e agenda geo/IA/dev"},
             ],
             items=curated,
             sources_checked=sources_checked,

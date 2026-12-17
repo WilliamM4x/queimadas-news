@@ -11,7 +11,7 @@ from src.collectors.rss_feeds import parse_rss_xml
 from src.collectors.scholar_alerts import parse_scholar_alert_html
 from src.curator import curate_items, load_seen_state, mark_items_as_seen, score_item
 from src.models import NewsItem
-from src.pipeline import load_config, run_pipeline
+from src.pipeline import build_edition_subtitle, load_config, run_pipeline
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -343,6 +343,24 @@ class TestNewsletterPipeline(unittest.TestCase):
             self.assertIn("pageSizeSelect", html_content)
             self.assertIn("DEFAULT_PAGE_SIZE = 6", html_content)
             self.assertIn("rank-pill", html_content)
+            self.assertIn(
+                "Somente novidades da semana (10 a 17/12/2026), atualizações com justificativa explícita e próximos eventos/chamadas com datas futuras",
+                html_content,
+            )
+
+    def test_standardized_weekly_subtitle_format(self) -> None:
+        self.assertEqual(
+            build_edition_subtitle("2026-12-17", window_days=7),
+            "Somente novidades da semana (10 a 17/12/2026), atualizações com justificativa explícita e próximos eventos/chamadas com datas futuras",
+        )
+        self.assertEqual(
+            build_edition_subtitle("2026-12-03", window_days=7),
+            "Somente novidades da semana (26/11 a 03/12/2026), atualizações com justificativa explícita e próximos eventos/chamadas com datas futuras",
+        )
+        self.assertEqual(
+            build_edition_subtitle("2027-01-04", window_days=7),
+            "Somente novidades da semana (28/12/2026 a 04/01/2027), atualizações com justificativa explícita e próximos eventos/chamadas com datas futuras",
+        )
 
 
 if __name__ == "__main__":
