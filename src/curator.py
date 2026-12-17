@@ -194,6 +194,13 @@ NOISE_EXCLUDE_TERMS: tuple[str, ...] = (
     "forca nacional do sus",
     "pagina inicial -",
     "marina silva",
+    "lgpd",
+    "dados pessoais",
+    "garimpo ilegal",
+    "escavadeiras",
+    "pokemon go",
+    "igreja atua",
+    "comunidades de fe",
 )
 
 STOPWORDS: set[str] = {
@@ -221,14 +228,15 @@ def title_tokens(title: str) -> set[str]:
     return set(words)
 
 
-def is_similar_title(tokens_a: set[str], tokens_b: set[str], threshold: float = 0.5) -> bool:
+def is_similar_title(tokens_a: set[str], tokens_b: set[str], threshold: float = 0.42) -> bool:
     if not tokens_a or not tokens_b:
         return False
     inter = len(tokens_a & tokens_b)
     union = len(tokens_a | tokens_b)
     if union == 0:
         return False
-    return (inter / union) >= threshold or (inter / min(len(tokens_a), len(tokens_b))) >= 0.72
+    min_len = min(len(tokens_a), len(tokens_b))
+    return (inter / union) >= threshold or (inter >= 3 and (inter / min_len) >= 0.60)
 
 
 def is_domain_relevant(item: NewsItem) -> bool:
@@ -417,8 +425,10 @@ def curate_items(
         doi_norm = item.doi.strip().lower()
         title_norm = normalize_title(item.title)
         t_tokens = title_tokens(item.title)
+        ev_dt = _parse_iso_date(item.event_date) if item.category == "events" else None
+        is_active_future_event = ev_dt is not None and ev_dt.date() >= ref_dt.date()
 
-        if (
+        if not is_active_future_event and (
             item.uid in seen_uids
             or url_norm in seen_urls
             or (doi_norm and doi_norm in seen_dois)

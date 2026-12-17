@@ -362,6 +362,28 @@ class TestNewsletterPipeline(unittest.TestCase):
             "Somente novidades da semana (28/12/2026 a 04/01/2027), atualizações com justificativa explícita e próximos eventos/chamadas com datas futuras",
         )
 
+    def test_active_future_events_persist_until_event_date_passes(self) -> None:
+        state = {"seen_uids": [], "seen_urls": [], "seen_dois": [], "seen_titles": [], "last_edition_number": 0}
+        ev = NewsItem(
+            title="XXII SBSR 2027 (INPE) — Simpósio Brasileiro de Sensoriamento Remoto",
+            url="https://www.sbsr.com.br/sbsr-2027/page/8162-inicio",
+            category="events",
+            source="INPE / SBSR 2027",
+            published_at="2026-12-15",
+            event_date="2027-04-25",
+        )
+        first_run = curate_items([ev], self.config, state, reference_date="2026-12-17")
+        self.assertEqual(len(first_run), 1)
+        mark_items_as_seen(first_run, state, edition_number=1)
+
+        # Na edição seguinte antes do evento, o lembrete futuro continua aparecendo
+        next_run_before = curate_items([ev], self.config, state, reference_date="2026-12-22")
+        self.assertEqual(len(next_run_before), 1)
+
+        # Após a data do evento, desaparece automaticamente
+        after_event = curate_items([ev], self.config, state, reference_date="2027-05-01")
+        self.assertEqual(len(after_event), 0)
+
 
 if __name__ == "__main__":
     unittest.main()

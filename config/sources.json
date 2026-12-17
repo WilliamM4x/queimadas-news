@@ -687,5 +687,58 @@
       "queimadas OR incendios florestais OR manejo integrado do fogo Brasil"
     ],
     "notes": "Busca ampla sem restrição de revista via Google Scholar: (1) grátis via e-mails oficiais do Google Scholar Alerts (SCHOLAR_IMAP_HOST/USER/PASS) ou (2) consulta direta opcional via SerpAPI (SERPAPI_API_KEY). OpenAlex, Crossref e Semantic Scholar também fazem busca aberta em todas as revistas e congressos."
-  }
+  },
+  "upcoming_events": [
+    {
+      "title": "Chamada Aberta MDPI Fire — Submissões até 31/12/2026",
+      "url": "https://www.mdpi.com/journal/fire/special_issues/koxijxzjfg",
+      "category": "events",
+      "source": "MDPI Fire — Special Issues",
+      "publisher": "MDPI",
+      "published_at": "2026-12-15",
+      "event_date": "2026-12-31",
+      "authors": "MDPI Fire Editorial",
+      "summary": "Prazo se encerra em 31/12/2026 para submissão de artigos nas edições especiais de Fire (incluindo Wildfire Science 2nd Ed., Advances in Fire Mapping e Wildfire Exposure & Human Health).",
+      "tags": ["Call for Papers", "MDPI Fire", "Prazo 31/12"]
+    },
+    {
+      "title": "XXII SBSR 2027 (INPE) — Simpósio Brasileiro de Sensoriamento Remoto (Fortaleza, CE)",
+      "url": "https://www.sbsr.com.br/sbsr-2027/page/8162-inicio",
+      "category": "events",
+      "source": "INPE / SBSR 2027",
+      "publisher": "Agenda Geo & Dev",
+      "published_at": "2026-12-15",
+      "event_date": "2027-04-25",
+      "authors": "INPE — Organização XXII SBSR",
+      "summary": "Evento confirmado de 25 a 28 de abril de 2027 no Centro de Eventos do Ceará (Fortaleza). Portal oficial ativo com informações de inscrição e cronograma.",
+      "code_url": "https://www.sbsr.com.br/sbsr-2027/page/8602-register-here",
+      "tags": ["SBSR 2027", "INPE", "Sensoriamento Remoto"]
+    },
+    {
+      "title": "1º Congresso Nacional do Fogo / I CONFogo (Junho de 2027, Rio de Janeiro — IBAMA/Prevfogo & IPAM)",
+      "url": "https://www.gov.br/ibama/pt-br/assuntos/noticias/2026/1o-congresso-nacional-do-fogo-sera-realizado-em-junho-de-2027-no-rio-de-janeiro",
+      "category": "events",
+      "source": "IBAMA / Prevfogo & IPAM",
+      "publisher": "IBAMA",
+      "published_at": "2026-12-14",
+      "event_date": "2027-06-01",
+      "authors": "IBAMA / Prevfogo / IPAM",
+      "summary": "Confirmado pelo IBAMA em 14/12/2026: será realizado em junho de 2027 no Rio de Janeiro, reunindo pesquisadores, desenvolvedores e gestores para consolidar a agenda científica nacional da PNMIF.",
+      "code_url": "https://ipam.org.br/ipam-integra-organizacao-de-congresso-sobre-manejo-integrado-do-fogo/",
+      "tags": ["IBAMA", "Prevfogo", "I CONFogo", "2027"]
+    },
+    {
+      "title": "MundoGEO Connect 2027 — Seminário de Geointeligência Ambiental, GeoAI e Cursos (São Paulo, SP)",
+      "url": "https://mundogeo.com/2026/12/10/seminario-sobre-geointeligencia-ambiental-acontece-no-mundogeo-connect-2027/",
+      "category": "events",
+      "source": "MundoGEO Connect 2027",
+      "publisher": "Agenda Geo & Dev",
+      "published_at": "2026-12-10",
+      "event_date": "2027-06-15",
+      "authors": "MundoGEO",
+      "summary": "Anunciado em 10/12/2026: acontece de 15 a 17 de junho de 2027 no Expo Center Norte (SP), com inscrições abertas para o Seminário de Geointeligência Ambiental, GeoAI e cursos de IA para imagens de satélites.",
+      "code_url": "https://mundogeoconnect.com/2027/programacao/",
+      "tags": ["MundoGEO 2027", "GeoAI", "Geotecnologias"]
+    }
+  ]
 }

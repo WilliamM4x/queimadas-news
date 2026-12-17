@@ -66,17 +66,29 @@ def build_plain_text(edition: Edition) -> str:
     return "\n".join(lines)
 
 
+def collect_upcoming_events(config: dict[str, Any]) -> list[NewsItem]:
+    """Carrega lembretes de eventos/chamadas futuras configurados (expiram automaticamente após event_date)."""
+    out: list[NewsItem] = []
+    for raw in config.get("upcoming_events", []):
+        if isinstance(raw, dict) and raw.get("title") and raw.get("url"):
+            data = dict(raw)
+            data.setdefault("category", "events")
+            out.append(NewsItem.from_dict(data))
+    return out
+
+
 def run_live_collection(config: dict[str, Any]) -> tuple[list[NewsItem], list[str]]:
     lookback = int(config.get("newsletter", {}).get("lookback_days", 5))
     items: list[NewsItem] = []
     sources_checked = [
-        "OpenAlex (Elsevier, Nature, MDPI, SciELO, IJWF, GMD, Grupos BR)",
+        "OpenAlex (IEEE, Elsevier, Nature, MDPI, SciELO, IJWF, GMD, Grupos BR)",
         "Crossref",
         "Semantic Scholar",
         "arXiv",
-        "Feeds RSS (MDPI, Nature, Elsevier, SciELO, IJWF, GMD, LASA, IPAM, CSR/UFMG, Rede Fogo, NASA, Mídia BR)",
+        "Feeds RSS (IEEE, MDPI, Nature, Elsevier, SciELO, IJWF, GMD, LASA, IPAM, CSR/UFMG, Rede Fogo, NASA, Mídia BR)",
         "GitHub (WRF-SFIRE, ELMFIRE, Cell2Fire, ForeFire, TerraBrasilis)",
         "Google Scholar Alerts (se configurado via IMAP)",
+        "Agenda de Eventos & Chamadas Futuras (lembretes ativos com expiração automática)",
     ]
     items.extend(collect_openalex(config, lookback_days=lookback))
     items.extend(collect_crossref(config, lookback_days=lookback))
@@ -85,7 +97,25 @@ def run_live_collection(config: dict[str, Any]) -> tuple[list[NewsItem], list[st
     items.extend(collect_rss_feeds(config))
     items.extend(collect_github(config, lookback_days=max(lookback, 14)))
     items.extend(collect_scholar_alerts(config))
+    items.extend(collect_upcoming_events(config))
     return items, sources_checked
+
+
+def _find_same_day_edition(output_dir: Path, today: str) -> Edition | None:
+    """Se já existe uma edição publicada na mesma data, carrega-a para consolidar em vez de duplicar."""
+    index_path = output_dir / "editions.json"
+    if not index_path.exists():
+        return None
+    try:
+        editions = json.loads(index_path.read_text(encoding="utf-8"))
+        for entry in editions:
+            if entry.get("date") == today and entry.get("slug"):
+                ed_file = output_dir / "editions" / f"{entry['slug']}.json"
+                if ed_file.exists():
+                    return Edition.from_dict(json.loads(ed_file.read_text(encoding="utf-8")))
+    except Exception:
+        return None
+    return None
 
 
 def run_pipeline(
@@ -114,7 +144,14 @@ def run_pipeline(
     else:
         today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         raw_items, sources_checked = run_live_collection(config)
-        curated = curate_items(raw_items, config, state, ignore_seen=False, reference_date=today)
+        same_day = _find_same_day_edition(output_dir, today)
+        if same_day is not None:
+            combined_raw = list(same_day.items) + raw_items
+            curated = curate_items(combined_raw, config, state, ignore_seen=True, reference_date=today)
+            next_num = same_day.number
+        else:
+            curated = curate_items(raw_items, config, state, ignore_seen=False, reference_date=today)
+            next_num = int(state.get("last_edition_number", 0)) + 1
         if not curated:
             return {
                 "status": "no_new_items",
@@ -125,7 +162,6 @@ def run_pipeline(
                 "outputs": {},
             }
         curated = enrich_summaries(curated)
-        next_num = int(state.get("last_edition_number", 0)) + 1
         week_window = format_week_window(today, window_days=max_age_days)
         edition = Edition(
             number=next_num,
