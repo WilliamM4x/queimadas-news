@@ -69,12 +69,16 @@ def render_email_html(edition: Edition, config: dict[str, Any]) -> str:
         )
 
     sections_html = []
+    email_limit = int(nl.get("items_per_page", 6))
     for cat_key, meta in CATEGORY_LABELS.items():
         cat_items = grouped.get(cat_key, [])
         if not cat_items:
             continue
+        sorted_cat = sorted(cat_items, key=lambda x: (x.score, x.published_at), reverse=True)
+        visible_items = sorted_cat[:email_limit]
+        overflow_count = max(0, len(sorted_cat) - len(visible_items))
         cards = []
-        for item in cat_items:
+        for idx, item in enumerate(visible_items, start=1):
             authors_line = (
                 f'<div style="font-size:12px;color:#57534e;margin:2px 0 6px;">{_esc(item.authors)}</div>'
                 if item.authors
@@ -100,6 +104,7 @@ def render_email_html(edition: Edition, config: dict[str, Any]) -> str:
                 f"""
                 <div style="padding:14px 16px;margin-bottom:12px;border:1px solid #e7e5e4;border-radius:10px;background:#ffffff;">
                   <div style="font-size:11px;color:#78716c;margin-bottom:4px;">
+                    <span style="display:inline-block;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-weight:700;padding:0 5px;border-radius:999px;margin-right:4px;">#{idx}</span>
                     <strong style="color:#9a3412;">{_esc(item.source)}</strong>
                     {f" · {_esc(item.publisher)}" if item.publisher and item.publisher != item.source else ""}
                     · {_format_date_br(item.published_at)}
@@ -115,6 +120,13 @@ def render_email_html(edition: Edition, config: dict[str, Any]) -> str:
                 </div>
                 """
             )
+        overflow_note = (
+            f'<div style="font-size:12px;color:#78716c;margin-top:4px;">'
+            f'+ {overflow_count} publicações adicionais ranqueadas nas próximas páginas do '
+            f'<a href="{_esc(site_url)}/editions/{edition.slug}.html" style="color:#c2410c;font-weight:600;text-decoration:none;">portal web ↗</a>.</div>'
+            if overflow_count and site_url
+            else ""
+        )
         sections_html.append(
             f"""
             <div style="margin:24px 0 10px;">
@@ -123,6 +135,7 @@ def render_email_html(edition: Edition, config: dict[str, Any]) -> str:
                 <div style="font-size:12px;color:#78716c;margin-top:2px;">{_esc(meta['subtitle'])}</div>
               </div>
               {''.join(cards)}
+              {overflow_note}
             </div>
             """
         )
@@ -166,7 +179,7 @@ def render_email_html(edition: Edition, config: dict[str, Any]) -> str:
           </tr>
           <tr>
             <td style="padding:16px 24px;background:#f5f5f4;border-top:1px solid #e7e5e4;font-size:11px;color:#78716c;line-height:1.5;">
-              <strong>Fontes monitoradas:</strong> OpenAlex, Crossref, Semantic Scholar, arXiv, Elsevier, Nature Portfolio, MDPI, SciELO, IJWF, Copernicus GMD/ESSD, GitHub (WRF-SFIRE, ELMFIRE, Cell2Fire, ForeFire, TerraBrasilis), NASA FIRMS, GWIS/EFFIS, FireSat, TREES/INPE, LASA/UFRJ, CENSIPAM, IPAM e mídia BR.<br />
+              <strong>Fontes monitoradas:</strong> Google Scholar, OpenAlex, Crossref, Semantic Scholar, arXiv, IEEE, Elsevier, Nature Portfolio, MDPI, SciELO, IJWF, Copernicus GMD/ESSD, GitHub (WRF-SFIRE, ELMFIRE, Cell2Fire, ForeFire, TerraBrasilis), NASA FIRMS, GWIS/EFFIS, FireSat, TREES/INPE, LASA/UFRJ, CENSIPAM, IPAM e mídia BR.<br />
               Projeto pessoal automatizado de acompanhamento técnico-científico sobre fogo, geotecnologias e modelagem.
             </td>
           </tr>
@@ -297,6 +310,12 @@ def render_web_edition_html(
       font-weight: 600;
     }}
     .tab.active {{ background: var(--accent); border-color: var(--accent); color: #fff; }}
+    .toolbar-controls {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }}
     .search-input {{
       background: var(--bg);
       border: 1px solid var(--border);
@@ -306,13 +325,36 @@ def render_web_edition_html(
       min-width: 240px;
       font-size: 13px;
     }}
+    .page-size-select {{
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }}
     .section-header {{
       margin: 26px 0 12px;
       padding-left: 12px;
       border-left: 4px solid var(--accent);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
     }}
     .section-header h2 {{ margin: 0; font-size: 19px; }}
     .section-header p {{ margin: 2px 0 0; font-size: 13px; color: var(--muted); }}
+    .section-count {{
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      white-space: nowrap;
+    }}
     .cards {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }}
     .card {{
       background: var(--surface);
@@ -323,8 +365,51 @@ def render_web_edition_html(
       flex-direction: column;
       justify-content: space-between;
     }}
-    .card-meta {{ font-size: 12px; color: var(--muted); margin-bottom: 6px; }}
+    .card-meta {{ font-size: 12px; color: var(--muted); margin-bottom: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }}
     .card-meta strong {{ color: #fdba74; }}
+    .rank-pill {{
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+    }}
+    .rank-pill.top {{
+      background: var(--accent-soft);
+      border-color: rgba(249, 115, 22, 0.45);
+      color: #fdba74;
+    }}
+    .pagination {{
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }}
+    .pagination-info {{ font-size: 12px; color: var(--muted); }}
+    .pagination-buttons {{ display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }}
+    .page-btn {{
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }}
+    .page-btn:hover:not(:disabled) {{ border-color: var(--accent); color: #fdba74; }}
+    .page-btn.active {{ background: var(--accent); border-color: var(--accent); color: #fff; }}
+    .page-btn:disabled {{ opacity: 0.4; cursor: not-allowed; }}
     .card-title {{ font-size: 15px; font-weight: 700; margin: 0 0 6px; line-height: 1.35; }}
     .card-title a {{ color: var(--text); text-decoration: none; }}
     .card-title a:hover {{ color: var(--accent); text-decoration: underline; }}
@@ -401,7 +486,15 @@ def render_web_edition_html(
 
     <div class="toolbar">
       <div class="tabs" id="categoryTabs"></div>
-      <input id="searchBox" class="search-input" type="search" placeholder="Filtrar por Elsevier, VIIRS, LASA, CENSIPAM, MIF..." />
+      <div class="toolbar-controls">
+        <input id="searchBox" class="search-input" type="search" placeholder="Filtrar por IEEE, Elsevier, cicatrizes de fogo, VIIRS, IA..." />
+        <select id="pageSizeSelect" class="page-size-select" aria-label="Itens por página">
+          <option value="6">6 / página</option>
+          <option value="9">9 / página</option>
+          <option value="12">12 / página</option>
+          <option value="999">Todos</option>
+        </select>
+      </div>
     </div>
 
     <main id="content"></main>
@@ -417,15 +510,18 @@ def render_web_edition_html(
     </section>
 
     <footer>
-      Queimadas &amp; Fogo News · Automação 2x/semana (OpenAlex, Crossref, Semantic Scholar, arXiv, Elsevier, Nature, MDPI, SciELO, IJWF, GMD, GitHub, NASA FIRMS, GWIS, FireSat, INPE/TerraBrasilis, TREES, LASA, CENSIPAM, IPAM e Mídia BR)
+      Queimadas &amp; Fogo News · Automação 2x/semana (Google Scholar, OpenAlex, Crossref, Semantic Scholar, arXiv, IEEE, Elsevier, Nature, MDPI, SciELO, IJWF, GMD, GitHub, NASA FIRMS, GWIS, FireSat, INPE/TerraBrasilis, TREES, LASA, CENSIPAM, IPAM e Mídia BR)
     </footer>
   </div>
 
   <script>
     const EDITION = {edition_json};
     const CATEGORIES = {json.dumps(CATEGORY_LABELS, ensure_ascii=False)};
+    const DEFAULT_PAGE_SIZE = {int(nl.get('items_per_page', 6))};
     let activeCategory = "all";
     let searchTerm = "";
+    let pageSize = DEFAULT_PAGE_SIZE;
+    const sectionPages = {{}};
 
     function esc(s) {{
       return (s || "").replace(/[&<>"']/g, m => ({{"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;","'":"&#39;"}})[m]);
@@ -434,6 +530,9 @@ def render_web_edition_html(
       if (!d || d.length < 10) return d || "";
       const [y, m, day] = d.slice(0, 10).split("-");
       return `${{day}}/${{m}}/${{y}}`;
+    }}
+    function resetPages() {{
+      for (const k of Object.keys(sectionPages)) delete sectionPages[k];
     }}
 
     function renderKpis() {{
@@ -460,13 +559,34 @@ def render_web_edition_html(
       tabsEl.querySelectorAll(".tab").forEach(btn => {{
         btn.addEventListener("click", () => {{
           activeCategory = btn.dataset.cat;
+          resetPages();
           renderTabs();
           renderContent();
         }});
       }});
     }}
 
-    function renderContent() {{
+    function renderPaginationControls(catKey, currentPage, totalPages, startIdx, endIdx, totalItems) {{
+      if (totalPages <= 1) return "";
+      const pageButtons = [];
+      for (let p = 1; p <= totalPages; p++) {{
+        pageButtons.push(
+          `<button class="page-btn ${{p === currentPage ? 'active' : ''}}" data-page-cat="${{catKey}}" data-page="${{p}}">${{p}}</button>`
+        );
+      }}
+      return `
+        <nav class="pagination" aria-label="Paginação de ${{esc(catKey)}}">
+          <span class="pagination-info">Página ${{currentPage}} de ${{totalPages}} · exibindo #${{startIdx + 1}}–#${{endIdx}} de ${{totalItems}} (mais ranqueados primeiro)</span>
+          <div class="pagination-buttons">
+            <button class="page-btn" data-page-cat="${{catKey}}" data-page="${{currentPage - 1}}" ${{currentPage <= 1 ? "disabled" : ""}}>← Anterior</button>
+            ${{pageButtons.join("")}}
+            <button class="page-btn" data-page-cat="${{catKey}}" data-page="${{currentPage + 1}}" ${{currentPage >= totalPages ? "disabled" : ""}}>Próxima →</button>
+          </div>
+        </nav>
+      `;
+    }}
+
+    function renderContent(scrollToCat = null) {{
       const q = searchTerm.trim().toLowerCase();
       const filtered = EDITION.items.filter(it => {{
         if (activeCategory !== "all" && it.category !== activeCategory) return false;
@@ -483,9 +603,23 @@ def render_web_edition_html(
 
       const sections = [];
       for (const [catKey, meta] of Object.entries(CATEGORIES)) {{
-        const list = filtered.filter(i => i.category === catKey);
+        const list = filtered
+          .filter(i => i.category === catKey)
+          .sort((a, b) => (Number(b.score || 0) - Number(a.score || 0)) || String(b.published_at || "").localeCompare(String(a.published_at || "")));
         if (!list.length) continue;
-        const cards = list.map(it => {{
+
+        const effectiveSize = pageSize >= 999 ? list.length : Math.max(1, pageSize);
+        const totalPages = Math.max(1, Math.ceil(list.length / effectiveSize));
+        const currentPage = Math.min(Math.max(1, sectionPages[catKey] || 1), totalPages);
+        sectionPages[catKey] = currentPage;
+        const startIdx = (currentPage - 1) * effectiveSize;
+        const endIdx = Math.min(startIdx + effectiveSize, list.length);
+        const pageItems = list.slice(startIdx, endIdx);
+
+        const cards = pageItems.map((it, offset) => {{
+          const rank = startIdx + offset + 1;
+          const scoreTitle = typeof it.score === "number" ? `Score de relevância: ${{it.score.toFixed(1)}}` : "Ordenado por relevância";
+          const rankBadge = `<span class="rank-pill ${{rank <= 3 ? 'top' : ''}}" title="${{esc(scoreTitle)}}">#${{rank}}</span>`;
           const links = [`<a class="lnk-orig" href="${{esc(it.url)}}" target="_blank" rel="noopener">Abrir fonte ↗</a>`];
           if (it.doi) {{
             const href = it.doi.startsWith("http") ? it.doi : `https://doi.org/${{it.doi}}`;
@@ -499,7 +633,7 @@ def render_web_edition_html(
           return `
             <article class="card">
               <div>
-                <div class="card-meta"><strong>${{esc(it.source)}}</strong>${{it.publisher && it.publisher !== it.source ? " · " + esc(it.publisher) : ""}} · ${{fmtDate(it.published_at)}}</div>
+                <div class="card-meta">${{rankBadge}}<span><strong>${{esc(it.source)}}</strong>${{it.publisher && it.publisher !== it.source ? " · " + esc(it.publisher) : ""}} · ${{fmtDate(it.published_at)}}</span></div>
                 <h3 class="card-title"><a href="${{esc(it.url)}}" target="_blank" rel="noopener">${{esc(it.title)}}</a></h3>
                 ${{it.authors ? `<div class="card-authors">${{esc(it.authors)}}</div>` : ""}}
                 ${{eventLine}}
@@ -514,21 +648,56 @@ def render_web_edition_html(
           `;
         }}).join("");
 
+        const paginationHtml = renderPaginationControls(catKey, currentPage, totalPages, startIdx, endIdx, list.length);
+        const countBadge = totalPages > 1
+          ? `Top #${{startIdx + 1}}–#${{endIdx}} de ${{list.length}} · Pág. ${{currentPage}}/${{totalPages}}`
+          : `${{list.length}} ${{list.length === 1 ? "publicação" : "publicações"}} · por relevância`;
+
         sections.push(`
-          <section>
+          <section data-section="${{catKey}}">
             <div class="section-header">
-              <h2>${{esc(meta.title)}}</h2>
-              <p>${{esc(meta.subtitle)}}</p>
+              <div>
+                <h2>${{esc(meta.title)}}</h2>
+                <p>${{esc(meta.subtitle)}}</p>
+              </div>
+              <span class="section-count">${{countBadge}}</span>
             </div>
             <div class="cards">${{cards}}</div>
+            ${{paginationHtml}}
           </section>
         `);
       }}
       container.innerHTML = sections.join("");
+
+      container.querySelectorAll(".page-btn[data-page-cat]").forEach(btn => {{
+        btn.addEventListener("click", () => {{
+          const cat = btn.dataset.pageCat;
+          const nextPage = Number(btn.dataset.page);
+          if (!Number.isFinite(nextPage) || nextPage < 1) return;
+          sectionPages[cat] = nextPage;
+          renderContent(cat);
+        }});
+      }});
+
+      if (scrollToCat) {{
+        const sec = container.querySelector(`section[data-section="${{scrollToCat}}"]`);
+        if (sec) sec.scrollIntoView({{ behavior: "smooth", block: "start" }});
+      }}
     }}
+
+    const pageSizeSelect = document.getElementById("pageSizeSelect");
+    if ([...pageSizeSelect.options].some(o => Number(o.value) === DEFAULT_PAGE_SIZE)) {{
+      pageSizeSelect.value = String(DEFAULT_PAGE_SIZE);
+    }}
+    pageSizeSelect.addEventListener("change", e => {{
+      pageSize = Number(e.target.value) || DEFAULT_PAGE_SIZE;
+      resetPages();
+      renderContent();
+    }});
 
     document.getElementById("searchBox").addEventListener("input", e => {{
       searchTerm = e.target.value;
+      resetPages();
       renderContent();
     }});
 

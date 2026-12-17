@@ -11,7 +11,7 @@ from typing import Any
 CATEGORY_LABELS: dict[str, dict[str, str]] = {
     "science": {
         "title": "Artigos Científicos & Preprints",
-        "subtitle": "OpenAlex, Crossref, Semantic Scholar, arXiv — Elsevier, Nature, MDPI, SciELO, IJWF e GMD",
+        "subtitle": "Google Scholar, OpenAlex, Crossref, Semantic Scholar, arXiv — IEEE, Elsevier, Nature, MDPI, SciELO, IJWF e GMD",
         "badge": "Ciência & Modelagem",
     },
     "software": {
@@ -35,9 +35,9 @@ CATEGORY_LABELS: dict[str, dict[str, str]] = {
         "badge": "Política & MIF",
     },
     "events": {
-        "title": "Eventos, Webinários & Agenda Geo/Dev",
-        "subtitle": "Rede Fogo (YouTube/IPAM), I CONFogo, GEOINFO, SBSR, FOSS4G, MundoGEO e conferências de software & geotecnologias",
-        "badge": "Eventos & Vídeos",
+        "title": "Eventos, Cursos, Workshops & Agenda Geo/IA/Dev",
+        "subtitle": "Conferências, simpósios, encontros, escolas de verão, cursos, workshops, videoconferências e pôsteres em Fogo, Geotecnologias, Software, IA e Ciência de Dados",
+        "badge": "Eventos & Cursos",
     },
 }
 

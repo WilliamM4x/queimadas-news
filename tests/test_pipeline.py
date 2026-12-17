@@ -9,7 +9,7 @@ import unittest
 from src.collectors.arxiv import parse_arxiv_xml
 from src.collectors.rss_feeds import parse_rss_xml
 from src.collectors.scholar_alerts import parse_scholar_alert_html
-from src.curator import curate_items, load_seen_state, mark_items_as_seen
+from src.curator import curate_items, load_seen_state, mark_items_as_seen, score_item
 from src.models import NewsItem
 from src.pipeline import load_config, run_pipeline
 
@@ -216,16 +216,40 @@ class TestNewsletterPipeline(unittest.TestCase):
             published_at="2026-12-16",
             event_date="2027-01-20",
         )
+        ai_summer_school = NewsItem(
+            title="Escola de Verão em Inteligência Artificial e Ciência de Dados abre inscrições",
+            url="https://example.org/escola-verao-ia",
+            category="events",
+            source="Agenda IA",
+            published_at="2026-12-16",
+            event_date="2027-02-01",
+        )
+        dev_workshop = NewsItem(
+            title="Workshop e Curso prático de Desenvolvimento de Software e Engenharia de Dados",
+            url="https://example.org/workshop-dev",
+            category="events",
+            source="Agenda Dev",
+            published_at="2026-12-16",
+            event_date="2027-03-10",
+        )
+        ia_course = NewsItem(
+            title="Curso intensivo de IA aplicada a mapas de risco",
+            url="https://example.org/curso-ia",
+            category="events",
+            source="Agenda IA",
+            published_at="2026-12-16",
+            event_date="2027-02-15",
+        )
         unrelated_meeting = NewsItem(
-            title="Reunião anual de finanças pessoais e investimentos",
-            url="https://example.org/reuniao-financas",
+            title="Curso de economia doméstica e finanças pessoais",
+            url="https://example.org/curso-economia",
             category="events",
             source="Agenda Geral",
             published_at="2026-12-16",
             event_date="2027-01-20",
         )
         selected = curate_items(
-            [geo_poster, fire_meeting, unrelated_meeting],
+            [geo_poster, fire_meeting, ai_summer_school, dev_workshop, ia_course, unrelated_meeting],
             self.config,
             state,
             reference_date="2026-12-17",
@@ -233,7 +257,64 @@ class TestNewsletterPipeline(unittest.TestCase):
         titles = {i.title for i in selected}
         self.assertIn(geo_poster.title, titles)
         self.assertIn(fire_meeting.title, titles)
+        self.assertIn(ai_summer_school.title, titles)
+        self.assertIn(dev_workshop.title, titles)
+        self.assertIn(ia_course.title, titles)
         self.assertNotIn(unrelated_meeting.title, titles)
+
+    def test_ieee_priority_publisher_scoring(self) -> None:
+        ieee_paper = NewsItem(
+            title="Active wildfire detection with VIIRS and deep learning",
+            url="https://ieeexplore.ieee.org/document/9999999",
+            category="science",
+            source="IEEE Transactions on Geoscience and Remote Sensing",
+            publisher="IEEE",
+            published_at="2026-12-16",
+        )
+        generic_paper = NewsItem(
+            title="Active wildfire detection with VIIRS and deep learning",
+            url="https://example.org/paper",
+            category="science",
+            source="Journal of Example Studies",
+            publisher="Generic Press",
+            published_at="2026-12-16",
+        )
+        self.assertGreater(
+            score_item(ieee_paper, self.config),
+            score_item(generic_paper, self.config),
+        )
+        self.assertIn("IEEE", self.config["openalex"]["priority_publishers"])
+        self.assertIn("0196-2892", self.config["crossref"]["priority_issns"])
+
+    def test_adherent_keywords_boost_and_domain_matching(self) -> None:
+        state = load_seen_state(Path("/nonexistent/seen.json"))
+        items = [
+            NewsItem(
+                title="Novo modelo de fogo baseado em física para vegetação tropical",
+                url="https://example.org/modelo-fogo",
+                category="science",
+                source="Journal X",
+                published_at="2026-12-16",
+            ),
+            NewsItem(
+                title="Mapeamento de cicatrizes de fogo com satélites e sensoriamento remoto",
+                url="https://example.org/cicatrizes-satelite",
+                category="remote_sensing",
+                source="Portal Geo",
+                published_at="2026-12-16",
+            ),
+            NewsItem(
+                title="Análise de eventos de fogo extremos no Cerrado em 2026",
+                url="https://example.org/eventos-fogo",
+                category="science",
+                source="Journal Y",
+                published_at="2026-12-16",
+            ),
+        ]
+        selected = curate_items(items, self.config, state, reference_date="2026-12-17")
+        self.assertEqual(len(selected), 3)
+        by_url = {i.url: i for i in selected}
+        self.assertGreater(by_url["https://example.org/cicatrizes-satelite"].score, 10.0)
 
     def test_end_to_end_seed_generation(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -257,6 +338,11 @@ class TestNewsletterPipeline(unittest.TestCase):
             self.assertTrue(state_path.exists())
             saved_state = load_seen_state(state_path)
             self.assertEqual(len(saved_state["seen_uids"]), res["item_count"])
+            html_content = (out_dir / "index.html").read_text(encoding="utf-8")
+            self.assertIn("renderPaginationControls", html_content)
+            self.assertIn("pageSizeSelect", html_content)
+            self.assertIn("DEFAULT_PAGE_SIZE = 6", html_content)
+            self.assertIn("rank-pill", html_content)
 
 
 if __name__ == "__main__":

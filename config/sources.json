@@ -5,7 +5,8 @@
     "audience": "Projeto pessoal — acompanhamento técnico-científico em fogo, geotecnologias e modelagem",
     "schedule": "Terças e sextas-feiras às 08:00 (BRT)",
     "site_url": "https://WilliamM4x.github.io/queimadas-news",
-    "max_items_per_category": 8,
+    "max_items_per_category": 24,
+    "items_per_page": 6,
     "lookback_days": 5,
     "max_age_days": 7,
     "events_only_future": true
@@ -14,9 +15,14 @@
     "core_en": [
       "wildfire spread",
       "wildfire modeling",
+      "fire model",
       "fire behavior model",
+      "fire events",
       "active fire detection",
       "burned area mapping",
+      "burn scars",
+      "burn scar",
+      "satellite remote sensing",
       "fire danger forecasting",
       "fuel moisture",
       "fire radiative power",
@@ -29,8 +35,14 @@
       "manejo integrado do fogo",
       "risco de fogo",
       "área queimada",
+      "cicatrizes de fogo",
+      "cicatriz de fogo",
       "focos de calor",
       "modelagem do fogo",
+      "modelo de fogo",
+      "modelos de fogo",
+      "eventos de fogo",
+      "satélites e sensoriamento remoto",
       "propagação do fogo",
       "umidade do combustível"
     ],
@@ -44,12 +56,35 @@
       "apresentação oral",
       "pôster",
       "poster",
+      "escola de verão",
+      "escolas de verão",
+      "escola",
+      "escolas",
+      "curso",
+      "cursos",
+      "workshop",
+      "workshops",
       "webinário",
       "congresso",
       "chamada de trabalhos",
       "inscrições abertas"
     ],
     "boost_terms": [
+      "modelo de fogo",
+      "modelos de fogo",
+      "fire model",
+      "eventos de fogo",
+      "evento de fogo",
+      "fire events",
+      "satélites",
+      "sensoriamento remoto",
+      "satélites e sensoriamento remoto",
+      "remote sensing",
+      "cicatrizes de fogo",
+      "cicatriz de fogo",
+      "cicatrizes de queimada",
+      "burn scar",
+      "burn scars",
       "inpe",
       "terrabrasilis",
       "deter",
@@ -114,10 +149,10 @@
     "enabled": true,
     "mailto": "queimadas-news@example.org",
     "queries": [
-      "wildfire spread modeling OR fire behavior model OR data assimilation wildfire",
-      "active fire detection OR burned area satellite VIIRS MODIS GOES MTG FireSat",
-      "fire danger forecasting OR fuel moisture remote sensing OR wildfire machine learning",
-      "manejo integrado do fogo OR queimadas Brasil Cerrado Amazonia Pantanal"
+      "wildfire spread modeling OR \"fire model\" OR fire behavior model OR data assimilation wildfire",
+      "active fire detection OR burned area OR \"burn scars\" satellite remote sensing VIIRS MODIS GOES MTG FireSat",
+      "\"fire events\" OR fire danger forecasting OR fuel moisture remote sensing OR wildfire machine learning",
+      "\"modelo de fogo\" OR \"eventos de fogo\" OR \"cicatrizes de fogo\" OR manejo integrado do fogo OR queimadas Brasil"
     ],
     "brazil_groups_queries": [
       "\"Luiz Aragao\" OR \"Liana Anderson\" OR \"Guilherme Mataveli\" fire OR queimadas",
@@ -226,6 +261,23 @@
           "Earth System Science Data",
           "Natural Hazards and Earth System Sciences"
         ]
+      },
+      "IEEE": {
+        "issns": [
+          "0196-2892",
+          "1558-0644",
+          "1939-1404",
+          "2151-1535",
+          "1545-598X",
+          "1558-0571",
+          "2168-6831"
+        ],
+        "journals": [
+          "IEEE Transactions on Geoscience and Remote Sensing",
+          "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing",
+          "IEEE Geoscience and Remote Sensing Letters",
+          "IEEE Geoscience and Remote Sensing Magazine"
+        ]
       }
     }
   },
@@ -233,8 +285,8 @@
     "enabled": true,
     "mailto": "queimadas-news@example.org",
     "queries": [
-      "wildfire spread data assimilation OR fuel moisture",
-      "active fire VIIRS GOES burned area"
+      "wildfire spread fire model data assimilation OR fuel moisture",
+      "active fire events burn scars VIIRS GOES satellite remote sensing"
     ],
     "priority_issns": [
       "1049-8001",
@@ -243,17 +295,20 @@
       "2571-6255",
       "1991-959X",
       "2041-1723",
-      "2662-4435"
+      "2662-4435",
+      "0196-2892",
+      "1939-1404",
+      "1545-598X"
     ]
   },
   "semantic_scholar": {
     "enabled": true,
     "queries": [
-      "wildfire spread prediction deep learning data assimilation",
-      "fuel moisture fire danger remote sensing satellite",
-      "Amazon Cerrado Pantanal wildfire burned area"
+      "wildfire spread fire model prediction deep learning data assimilation",
+      "fire events burn scars fuel moisture satellite remote sensing",
+      "Amazon Cerrado Pantanal wildfire burned area burn scar"
     ],
-    "max_per_query": 8
+    "max_per_query": 12
   },
   "rss_feeds": [
     {
@@ -418,17 +473,45 @@
       "filter_keywords": true
     },
     {
+      "name": "IEEE Transactions on Geoscience and Remote Sensing (TGRS)",
+      "publisher": "IEEE",
+      "category": "science",
+      "url": "https://ieeexplore.ieee.org/rss/TOC36.XML",
+      "filter_keywords": true
+    },
+    {
+      "name": "IEEE JSTARS — Selected Topics in Applied Earth Observations & Remote Sensing",
+      "publisher": "IEEE",
+      "category": "science",
+      "url": "https://ieeexplore.ieee.org/rss/TOC4609443.XML",
+      "filter_keywords": true
+    },
+    {
+      "name": "IEEE Geoscience and Remote Sensing Letters (GRSL)",
+      "publisher": "IEEE",
+      "category": "science",
+      "url": "https://ieeexplore.ieee.org/rss/TOC8859.XML",
+      "filter_keywords": true
+    },
+    {
       "name": "Google News BR — Próximos Eventos & Chamadas (Geoinformática, Fogo & Software)",
       "publisher": "Agenda Geo & Dev",
       "category": "events",
-      "url": "https://news.google.com/rss/search?q=(GEOINFO+OR+SBSR+OR+FOSS4G+OR+MundoGEO+OR+CONFogo+OR+\"Rede+Fogo\"+OR+\"Seminário+Painel+do+Fogo\"+OR+\"Python+Brasil\")+(2027+OR+\"inscrições+abertas\"+OR+\"chamada+de+trabalhos\"+OR+submissão+OR+conferência+OR+simpósio+OR+encontro+OR+videoconferência+OR+\"apresentação+oral\"+OR+pôster+OR+poster)+when:7d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "url": "https://news.google.com/rss/search?q=(GEOINFO+OR+SBSR+OR+FOSS4G+OR+MundoGEO+OR+CONFogo+OR+\"Rede+Fogo\"+OR+\"Seminário+Painel+do+Fogo\"+OR+\"Python+Brasil\"+OR+PyData)+(2027+OR+\"inscrições+abertas\"+OR+\"chamada+de+trabalhos\"+OR+submissão+OR+conferência+OR+simpósio+OR+encontro+OR+videoconferência+OR+\"apresentação+oral\"+OR+pôster+OR+poster+OR+workshop+OR+curso+OR+\"escola+de+verão\")+when:7d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
       "filter_keywords": false
     },
     {
-      "name": "Google News BR — Conferências, Simpósios, Encontros, Videoconferências & Pôsteres (Fogo/Geo)",
+      "name": "Google News BR — Conferências, Simpósios, Encontros, Escolas & Workshops (Fogo/Geo)",
       "publisher": "Agenda Científica & Geo",
       "category": "events",
-      "url": "https://news.google.com/rss/search?q=(queimadas+OR+\"incêndios+florestais\"+OR+\"manejo+integrado+do+fogo\"+OR+geoinformática+OR+geotecnologias+OR+\"sensoriamento+remoto\")+(conferência+OR+conferências+OR+simpósio+OR+encontro+OR+videoconferência+OR+reunião+OR+\"apresentação+oral\"+OR+pôster+OR+poster)+when:7d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "url": "https://news.google.com/rss/search?q=(queimadas+OR+\"incêndios+florestais\"+OR+\"manejo+integrado+do+fogo\"+OR+geoinformática+OR+geotecnologias+OR+\"sensoriamento+remoto\")+(conferência+OR+conferências+OR+simpósio+OR+encontro+OR+videoconferência+OR+reunião+OR+\"apresentação+oral\"+OR+pôster+OR+poster+OR+\"escola+de+verão\"+OR+escola+OR+curso+OR+cursos+OR+workshop+OR+workshops)+when:7d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "filter_keywords": false
+    },
+    {
+      "name": "Google News BR — Escolas de Verão, Cursos, Workshops & Eventos (Software, IA & Ciência de Dados)",
+      "publisher": "Agenda IA, Dados & Dev",
+      "category": "events",
+      "url": "https://news.google.com/rss/search?q=(\"desenvolvimento+de+software\"+OR+\"engenharia+de+software\"+OR+\"inteligência+artificial\"+OR+\"ciência+de+dados\"+OR+\"machine+learning\"+OR+GeoAI)+(\"escola+de+verão\"+OR+\"escolas+de+verão\"+OR+workshop+OR+workshops+OR+simpósio+OR+conferência+OR+curso+OR+cursos+OR+\"inscrições+abertas\")+Brasil+when:7d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
       "filter_keywords": false
     },
     {

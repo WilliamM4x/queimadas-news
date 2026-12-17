@@ -37,6 +37,13 @@ FIRE_DOMAIN_TERMS: tuple[str, ...] = (
     "fire weather",
     "firefront",
     "fire model",
+    "fire models",
+    "fire event",
+    "fire events",
+    "burn scar",
+    "burn scars",
+    "burnt scar",
+    "burnt scars",
     "biomass burning",
     "fuel moisture",
     "prescribed fire",
@@ -55,11 +62,20 @@ FIRE_DOMAIN_TERMS: tuple[str, ...] = (
     "incendios florestais",
     "manejo integrado do fogo",
     "manejo do fogo",
+    "modelo de fogo",
+    "modelos de fogo",
+    "modelagem de fogo",
+    "modelagem do fogo",
+    "evento de fogo",
+    "eventos de fogo",
     "foco de calor",
     "focos de calor",
     "area queimada",
     "risco de fogo",
     "cicatriz de fogo",
+    "cicatrizes de fogo",
+    "cicatriz de queimada",
+    "cicatrizes de queimada",
     "brigadista",
     "prevfogo",
     "pnmif",
@@ -76,7 +92,7 @@ FIRE_DOMAIN_TERMS: tuple[str, ...] = (
     "alarmes",
 )
 
-# Termos adicionais válidos para monitoramento/desmatamento INPE (DETER/PRODES/TerraBrasilis) e agenda Geo/Dev
+# Termos adicionais válidos para monitoramento/desmatamento INPE (DETER/PRODES/TerraBrasilis), satélites e agenda Geo/Dev
 GEO_MONITORING_TERMS: tuple[str, ...] = (
     "terrabrasilis",
     "prodes",
@@ -91,6 +107,10 @@ GEO_MONITORING_TERMS: tuple[str, ...] = (
     "viirs",
     "goes-19",
     "goes-16",
+    "satelite",
+    "satelites",
+    "sensoriamento remoto",
+    "remote sensing",
 )
 
 EVENT_DOMAIN_TERMS: tuple[str, ...] = (
@@ -108,10 +128,23 @@ EVENT_DOMAIN_TERMS: tuple[str, ...] = (
     "sensoriamento remoto",
     "geotecnologia",
     "geotecnologias",
+    "geoai",
     "python brasil",
+    "pydata",
+    "scipy",
     "desenvolvimento de software",
+    "engenharia de software",
     "software livre",
+    "inteligencia artificial",
+    "machine learning",
+    "deep learning",
+    "aprendizado de maquina",
+    "ciencia de dados",
+    "data science",
+    "engenharia de dados",
 )
+
+EVENT_SHORT_DOMAIN_RE = re.compile(r"\b(?:ia|ai|ml|dl|llm|llms|gis|sig)\b")
 
 EVENT_FORMAT_TERMS: tuple[str, ...] = (
     "conferencia",
@@ -122,6 +155,14 @@ EVENT_FORMAT_TERMS: tuple[str, ...] = (
     "reuniao",
     "apresentacao oral",
     "poster",
+    "escola de verao",
+    "escolas de verao",
+    "escola",
+    "escolas",
+    "curso",
+    "cursos",
+    "workshop",
+    "workshops",
     "webinario",
     "webinar",
     "congresso",
@@ -198,7 +239,10 @@ def is_domain_relevant(item: NewsItem) -> bool:
         return False
 
     if item.category == "events":
-        has_domain = any(t in hay for t in FIRE_DOMAIN_TERMS + EVENT_DOMAIN_TERMS)
+        has_domain = (
+            any(t in hay for t in FIRE_DOMAIN_TERMS + EVENT_DOMAIN_TERMS)
+            or bool(EVENT_SHORT_DOMAIN_RE.search(hay))
+        )
         has_format = any(t in hay for t in EVENT_FORMAT_TERMS)
         # Aceita se tiver domínio + formato de evento, ou se tiver data futura explícita + domínio
         return has_domain and (has_format or bool(item.event_date))
@@ -276,6 +320,7 @@ def score_item(item: NewsItem, config: dict[str, Any], reference_dt: datetime | 
 
     priority_publishers = {
         "google scholar": 3.5,
+        "ieee": 4.0,
         "elsevier": 3.5,
         "nature portfolio": 4.0,
         "mdpi": 3.0,
