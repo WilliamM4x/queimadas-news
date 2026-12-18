@@ -1,5 +1,13 @@
 [
   {
+    "number": 2,
+    "slug": "edicao-02",
+    "date": "2026-12-18",
+    "title": "Queimadas & Fogo News",
+    "editorial_note": "Janela estrita da semana (11 a 18/12/2026): seleção automática de 58 destaques recentes em ciência do fogo, modelagem, softwares open-source, satélites e sensoriamento remoto, ocorrências no Brasil, MIF e próximos eventos/cursos.",
+    "item_count": 58
+  },
+  {
     "number": 1,
     "slug": "edicao-01",
     "date": "2026-12-17",
