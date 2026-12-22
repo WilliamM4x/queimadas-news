@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Queimadas &amp; Fogo News — Edição #03</title>
+  <link rel="alternate" type="application/rss+xml" title="Queimadas &amp; Fogo News RSS" href="../feed.xml" />
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --surface-2: #1f242e;
+      --border: #2c3342;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #f97316;
+      --accent-soft: rgba(249, 115, 22, 0.14);
+      --teal: #2dd4bf;
+      --blue: #60a5fa;
+      --purple: #c084fc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 24px 18px 56px; }
+    .hero {
+      background: linear-gradient(135deg, #431407 0%, #9a3412 52%, #ea580c 100%);
+      border-radius: 16px;
+      padding: 26px 28px;
+      border: 1px solid rgba(255,255,255,0.12);
+      margin-bottom: 20px;
+    }
+    .eyebrow { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #ffedd5; font-weight: 700; }
+    h1 { margin: 6px 0 6px; font-size: clamp(24px, 4vw, 32px); line-height: 1.15; }
+    .subtitle { color: #ffedd5; font-size: 14px; max-width: 780px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; font-size: 12px; }
+    .hero-badge { background: rgba(0,0,0,0.28); padding: 4px 10px; border-radius: 999px; color: #fff; text-decoration: none; }
+    .editorial {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); font-weight: 700; }
+    .kpi-value { font-size: 22px; font-weight: 800; margin: 4px 0 2px; }
+    .kpi-detail { font-size: 12px; color: var(--muted); }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .toolbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .search-input {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      min-width: 240px;
+      font-size: 13px;
+    }
+    .page-size-select {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .section-header {
+      margin: 26px 0 12px;
+      padding-left: 12px;
+      border-left: 4px solid var(--accent);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .section-header h2 { margin: 0; font-size: 19px; }
+    .section-header p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+    .section-count {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      white-space: nowrap;
+    }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-meta { font-size: 12px; color: var(--muted); margin-bottom: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .card-meta strong { color: #fdba74; }
+    .rank-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+    .rank-pill.top {
+      background: var(--accent-soft);
+      border-color: rgba(249, 115, 22, 0.45);
+      color: #fdba74;
+    }
+    .pagination {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .pagination-info { font-size: 12px; color: var(--muted); }
+    .pagination-buttons { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .page-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .page-btn:hover:not(:disabled) { border-color: var(--accent); color: #fdba74; }
+    .page-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .card-title { font-size: 15px; font-weight: 700; margin: 0 0 6px; line-height: 1.35; }
+    .card-title a { color: var(--text); text-decoration: none; }
+    .card-title a:hover { color: var(--accent); text-decoration: underline; }
+    .card-authors { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .card-summary { font-size: 13px; color: #d1d5db; margin: 0 0 12px; }
+    .card-links { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; margin-bottom: 10px; }
+    .card-links a { font-weight: 600; text-decoration: none; }
+    .lnk-orig { color: var(--accent); }
+    .lnk-doi { color: var(--teal); }
+    .lnk-pdf { color: var(--blue); }
+    .lnk-code { color: var(--purple); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .groups-box {
+      margin-top: 34px;
+      padding: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .groups-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 12px; }
+    .group-card {
+      display: block;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .group-card:hover { border-color: var(--accent); }
+    .group-name { font-size: 13px; font-weight: 700; color: #fdba74; margin-bottom: 4px; }
+    .group-focus { font-size: 12px; color: var(--muted); }
+    .archive { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
+    .archive-pill {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .archive-pill.active { border-color: var(--accent); color: #fdba74; }
+    footer { margin-top: 32px; font-size: 12px; color: var(--muted); text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="eyebrow">EDIÇÃO #03 · 22/12/2026 · Terças e sextas-feiras às 08:00 (BRT)</div>
+      <h1>Queimadas &amp; Fogo News</h1>
+      <div class="subtitle">Somente novidades da semana (15 a 22/12/2026), atualizações com justificativa explícita e próximos eventos/chamadas com datas futuras</div>
+      <div class="hero-meta">
+        <span class="hero-badge">🎯 Projeto pessoal — acompanhamento técnico-científico em fogo, geotecnologias e modelagem</span>
+        <span class="hero-badge">📚 47 itens curados</span>
+        <a class="hero-badge" href="../feed.xml">📡 Feed RSS</a>
+        <a class="hero-badge" href="../editions/edicao-03-email.html">✉️ Versão E-mail</a>
+      </div>
+    </header>
+
+    <div class="editorial">
+      <strong>Nota Editorial:</strong> Janela estrita da semana (15 a 22/12/2026): seleção automática de 47 destaques recentes em ciência do fogo, modelagem, softwares open-source, satélites e sensoriamento remoto, ocorrências no Brasil, MIF e próximos eventos/cursos.
+    </div>
+
+    <section id="kpis" class="kpi-grid"></section>
+
+    <div class="toolbar">
+      <div class="tabs" id="categoryTabs"></div>
+      <div class="toolbar-controls">
+        <input id="searchBox" class="search-input" type="search" placeholder="Filtrar por IEEE, Elsevier, cicatrizes de fogo, VIIRS, IA..." />
+        <select id="pageSizeSelect" class="page-size-select" aria-label="Itens por página">
+          <option value="6">6 / página</option>
+          <option value="9">9 / página</option>
+          <option value="12">12 / página</option>
+          <option value="999">Todos</option>
+        </select>
+      </div>
+    </div>
+
+    <main id="content"></main>
+
+    <section class="groups-box">
+      <h3 style="margin:0 0 4px;font-size:16px;">🇧🇷 Radares & Grupos Brasileiros Monitorados</h3>
+      <div style="font-size:12px;color:var(--muted);">Acesso rápido aos portais de referência em monitoramento e pesquisa do fogo no Brasil</div>
+      <div class="groups-grid">
+        <a href="https://terrabrasilis.dpi.inpe.br/" target="_blank" rel="noopener" class="group-card">
+          <div class="group-name">TerraBrasilis — DETER, PRODES &amp; Queimadas (INPE / BiomasBR) ↗</div>
+          <div class="group-focus">BDQueimadas (GOES-19), Cicatrizes AQ1km, alertas DETER (desmatamento/degradação/cicatriz), taxas PRODES, TerraClass e SINAVEG nos 6 biomas</div>
+        </a>
+        
+        <a href="https://data.inpe.br/queimadas/ciman/" target="_blank" rel="noopener" class="group-card">
+          <div class="group-name">CIMAN Federal / CIMAN Virtual (INPE / IBAMA / Sala de Situação) ↗</div>
+          <div class="group-focus">Centro Integrado Multiagências de Coordenação Operacional Nacional — boletins da Sala de Situação, briefing meteorológico e coordenação de combate</div>
+        </a>
+        
+        <a href="https://www.researchgate.net/lab/TREES-TRopical-Ecosystems-and-Environmental-Sciences-lab-Luiz-E-O-C-Aragao" target="_blank" rel="noopener" class="group-card">
+          <div class="group-name">TREES Lab (INPE) ↗</div>
+          <div class="group-focus">Degradação florestal por fogo, emissões de carbono, extremos climáticos Amazônia e Cerrado (Luiz Aragão, Liana Anderson, Guilherme Mataveli)</div>
+        </a>
+        
+        <a href="https://alarmes.lasa.ufrj.br/" target="_blank" rel="noopener" class="group-card">
+          <div class="group-name">LASA / UFRJ — Plataforma ALARMES ↗</div>
+          <div class="group-focus">Monitoramento quase tempo real de áreas queimadas no Brasil, Pantanal, Cerrado e Amazônia (Renata Libonati e equipe)</div>
+        </a>
+        
+        <a href="https://panorama.sipam.gov.br/painel-do-fogo" target="_blank" rel="noopener" class="group-card">
+          <div class="group-name">CENSIPAM — Painel do Fogo 5.0 ↗</div>
+          <div class="group-focus">Eventos de fogo em tempo próximo ao real, API OpenAPI/WFS, recepção direta VIIRS (Suomi-NPP/NOAA-20/21) via CSPP/JPSS (~30 min)</div>
+        </a>
+        
+        <a href="https://csr.ufmg.br/fipcerrado/o-projeto/" target="_blank" rel="noopener" class="group-card">
+          <div class="group-name">CSR / UFMG — FISC Brasil ↗</div>
+          <div class="group-focus">Modelo de ignição, propagação e carbono (FISC Brasil) rodando no supercomputador Soberano: 4 atualizações/dia em resolução de 0,1 ha</div>
+        </a>
+        
+        <a href="https://brasil.mapbiomas.org/iniciativas-e-produtos/fogo/mapeamento-anual/mensal/" target="_blank" rel="noopener" class="group-card">
+          <div class="group-name">MapBiomas Fogo (MapFogo / Monitor do Fogo) ↗</div>
+          <div class="group-focus">Mapeamento mensal (Monitor do Fogo) e histórico anual (1985–2025, Coleção 5.1) de cicatrizes de fogo e severidade em todos os biomas</div>
+        </a>
+        
+        <a href="https://www.gov.br/mma/pt-br/composicao/secd/comite-nacional-de-manejo-integrado-do-fogo-comif" target="_blank" rel="noopener" class="group-card">
+          <div class="group-name">Ministério do Meio Ambiente (MMA / COMIF) ↗</div>
+          <div class="group-focus">Comitê Nacional de Manejo Integrado do Fogo (COMIF), Boletim do Fogo Brasil, PNMIF, SINAVEG e Fundo Amazônia</div>
+        </a>
+        
+        <a href="https://www.gov.br/ibama/pt-br/acesso-a-informacao/editais-e-convites/editais-de-contratacao-de-brigadas-federais-de-incendio" target="_blank" rel="noopener" class="group-card">
+          <div class="group-name">IBAMA / Prevfogo (Sisfogo) ↗</div>
+          <div class="group-focus">Centro Nacional de Prevenção e Combate aos Incêndios Florestais (Prevfogo), Sisfogo, brigadas federais e I CONFogo</div>
+        </a>
+        
+        <a href="https://www.gov.br/icmbio/pt-br/centrais-de-conteudo/publicacoes/publicacoes-diversas/manejo-integrado-do-fogo" target="_blank" rel="noopener" class="group-card">
+          <div class="group-name">ICMBio — CEMIF (Manejo Integrado do Fogo em UCs) ↗</div>
+          <div class="group-focus">Centro Especializado em Manejo Integrado do Fogo (CEMIF), Planos de Manejo Integrado do Fogo (PMIF), queimas prescritas e brigadas em UCs federais</div>
+        </a>
+        
+        <a href="https://ipam.org.br/biblioteca/videos/" target="_blank" rel="noopener" class="group-card">
+          <div class="group-name">IPAM &amp; Rede Fogo ↗</div>
+          <div class="group-focus">Ciência do fogo na Amazônia/Cerrado, diagnósticos Sisfogo, PNMIF, I CONFogo e série de webinários Rede Fogo no YouTube</div>
+        </a>
+        
+        <a href="https://www.fao.org/partnerships/fire-hub/en" target="_blank" rel="noopener" class="group-card">
+          <div class="group-name">Global Fire Management Hub (FAO) &amp; FireHub ↗</div>
+          <div class="group-focus">Hub global de MIF (FAO/COP31, cursos de alerta precoce) + app FireHub (NASA FIRMS + reportes de campo por brigadistas)</div>
+        </a>
+        </div>
+      <div class="archive">
+        <span style="font-size:12px;color:var(--muted);font-weight:600;">Arquivo de edições:</span>
+        <a class="archive-pill active" href="../editions/edicao-03.html">#03 · 22/12/2026</a><a class="archive-pill" href="../editions/edicao-02.html">#02 · 18/12/2026</a><a class="archive-pill" href="../editions/edicao-01.html">#01 · 17/12/2026</a>
+      </div>
+    </section>
+
+    <footer>
+      Queimadas &amp; Fogo News · Automação 2x/semana (Google Scholar, OpenAlex, Crossref, Semantic Scholar, arXiv, IEEE, Elsevier, Nature, MDPI, SciELO, IJWF, GMD, GitHub, NASA FIRMS, GWIS, FireSat, INPE/TerraBrasilis, TREES, LASA, CENSIPAM, IPAM e Mídia BR)
+    </footer>
+  </div>
+
+  <script>
+    const EDITION = {"number": 3, "date": "2026-12-22", "slug": "edicao-03", "title": "Queimadas & Fogo News", "subtitle": "Somente novidades da semana (15 a 22/12/2026), atualizações com justificativa explícita e próximos eventos/chamadas com datas futuras", "editorial_note": "Janela estrita da semana (15 a 22/12/2026): seleção automática de 47 destaques recentes em ciência do fogo, modelagem, softwares open-source, satélites e sensoriamento remoto, ocorrências no Brasil, MIF e próximos eventos/cursos.", "highlights": [{"label": "Itens Curados", "value": "47", "detail": "Janela 15 a 22/12/2026 · deduplicados"}, {"label": "Ciência & Preprints", "value": "2", "detail": "IEEE, Elsevier, Nature, MDPI, SciELO, IJWF, arXiv"}, {"label": "Software & Satélites", "value": "15", "detail": "Modelos GitHub, sensores e grupos BR"}, {"label": "Brasil, MIF & Eventos", "value": "30", "detail": "Ocorrências, política e agenda geo/IA/dev"}], "sources_checked": ["OpenAlex (IEEE, Elsevier, Nature, MDPI, SciELO, IJWF, GMD, Grupos BR)", "Crossref", "Semantic Scholar", "arXiv", "Feeds RSS (IEEE, MDPI, Nature, Elsevier, SciELO, IJWF, GMD, LASA, IPAM, CSR/UFMG, Rede Fogo, NASA, Mídia BR)", "GitHub (WRF-SFIRE, ELMFIRE, Cell2Fire, ForeFire, TerraBrasilis)", "Google Scholar Alerts (se configurado via IMAP)", "Agenda de Eventos & Chamadas Futuras (lembretes ativos com expiração automática)"], "generated_at": "2026-12-22T17:50:11.057603+00:00", "items": [{"title": "FireWatch: Dense Spatiotemporal Survival Prediction of Wildfires", "url": "http://arxiv.org/abs/2612.31316v1", "category": "science", "source": "arXiv", "publisher": "arXiv", "published_at": "2026-12-18", "authors": "Niklas Christoph Koser, Patryk Bartkowiak, Helge Wrede, Enrico Ronchi et al.", "summary": "Wildfire preparedness depends on knowing where fire may arrive and how that risk accumulates over days to weeks. We formulate wildfire forecasting as a dense, discrete-time survival prediction task. Our model, FireWatch, uses a spatiotemporal transformer...", "raw_snippet": "Wildfire preparedness depends on knowing where fire may arrive and how that risk accumulates over days to weeks. We formulate wildfire forecasting as a dense, discrete-time survival prediction task. Our model, FireWatch, uses a spatiotemporal transformer with a neural operator head and a survival loss trained on Earth observation data. This lets us predict the probability of first active-fire detection for each pixel and image patch on each forecast day. The daily hazard value combines local ignition risk with contributions from burning neighbo", "tags": ["arXiv", "Preprint"], "doi": "", "pdf_url": "http://arxiv.org/pdf/2612.31316v1", "code_url": "", "event_date": "", "update_reason": "", "score": 17.7, "uid": "30f0cd078bb85e5e"}, {"title": "Bayesian Physics-Informed Neural Networks in Fire Front Prediction", "url": "http://arxiv.org/abs/2612.30068v1", "category": "science", "source": "arXiv", "publisher": "arXiv", "published_at": "2026-12-18", "authors": "Joel Janek Dabrowski, Dan Pagendam", "summary": "Physics-Informed Neural Networks (PINNs) are powerful black-box models that can be used to learn the dynamics of complex physical processes such as the spread of wildfires. Once these models are trained as Bayesian statistical models, they are useful as...", "raw_snippet": "Physics-Informed Neural Networks (PINNs) are powerful black-box models that can be used to learn the dynamics of complex physical processes such as the spread of wildfires. Once these models are trained as Bayesian statistical models, they are useful as fast, approximate surrogate models that provide ensembles of predictions that aid in quantifying predictive uncertainty. Bayesian Physics Informed Neural Networks (B-PINNs) extend the PINN by introducing uncertainty around the neural network parameters and training the model using methods such a", "tags": ["arXiv", "Preprint"], "doi": "", "pdf_url": "http://arxiv.org/pdf/2612.30068v1", "code_url": "", "event_date": "", "update_reason": "", "score": 17.7, "uid": "6addcac314a9e153"}, {"title": "GIRINATH-K07/ENVIROVA: ENVIROVA — Real-time AI wildfire detection, NASA EONET live fires, GPS auto-alerts (>42C &", "url": "https://github.com/GIRINATH-K07/ENVIROVA", "category": "software", "source": "GitHub Search", "publisher": "GIRINATH-K07", "published_at": "2026-12-22", "authors": "", "summary": "ENVIROVA — Real-time AI wildfire detection, NASA EONET live fires, GPS auto-alerts (>42C & <30% RH / AI >80%), spread simulation, smoke detection, and offline command center. Live: https://envirova.vercel.app (Linguagem: JavaScript | ⭐ 1)", "raw_snippet": "ENVIROVA — Real-time AI wildfire detection, NASA EONET live fires, GPS auto-alerts (>42C & <30% RH / AI >80%), spread simulation, smoke detection, and offline command center. Live: https://envirova.vercel.app (Linguagem: JavaScript | ⭐ 1)", "tags": ["GitHub", "Open-Source"], "doi": "", "pdf_url": "", "code_url": "https://github.com/GIRINATH-K07/ENVIROVA", "event_date": "", "update_reason": "", "score": 21.0, "uid": "de296b0db41017a9"}, {"title": "Relatório da Funai põe o Acre entre as referências de REDD+ após queda de 22% no desmatamento - O Cafezinho", "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOdnd1Z3RDS3VnRVk3SUNkdWw0aGZHRkNkOF9KcG04dURwZy03dEVUYk81SzZ1SVJmOF9rYUp4Vm9HRlJwOHU4bzlBN05udGtNY0tXYUR3RUVZSGdKSEEyaGdkM3RWdjFZakdvUzA4YUNUdnYzamdCRWd3cXFHUzYzdzVib1BlclBkeDh5amFoNF9MX1hoVTIyQTlFYlIxV3RLNmhhcGF0ODYtOGZpSjVmMjllV0pwbV9oOWFzZHNIR3dmZWt0ZDllSHBR0gHPAUFVX3lxTE1nMTZac0JwSHMtM1FCRUw5SjZTWnRDbG5sdWFHR1VFYVludnE0UEktOVBhQUxQN3liSlJvTW0zSkRRTFNzUFdsc0tkTkJhWkozZS15dngxRm43U0t3WW40X3JwRVNuMmdiTUR6VlJ3eF9Od0ZKeU0xTHdQcDVNc2hiV3lOMl94cG1kYTVYelBubERlV2dDZGJNZ0RlOFE0ZGU3MWZOOTY5WGVfRVdUVU5rcThXeG5ZMlM2WmZoRVEtQmhzWGxEMERueGQyVWRqdw?oc=5", "category": "remote_sensing", "source": "Google News BR — TerraBrasilis, DETER & PRODES (INPE / BiomasBR)", "publisher": "TerraBrasilis / DETER / PRODES", "published_at": "2026-12-21", "authors": "", "summary": "Relatório da Funai põe o Acre entre as referências de REDD+ após queda de 22% no desmatamento O Cafezinho", "raw_snippet": "Relatório da Funai põe o Acre entre as referências de REDD+ após queda de 22% no desmatamento O Cafezinho", "tags": ["TerraBrasilis / DETER / PRODES"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 41.8, "uid": "ee04dcf005b8bb54"}, {"title": "Acre reduz desmatamento em 22% no ciclo florestal, mas alertas recentes apontam alta - Portal Acre", "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQcFhMQ3JPd25RbzJlMExMSElBNU9VYTRyTFhWQ2szYjIyV2JBOXBzUm5TSGg1U0dDRGhDVC1FQkRtZFFUeXdoUWpwb0tGcWV1X2JRVVduVWx0LTRUN19paDktbk8yN0x5ZFhlUk9HS1RDb2FfNlljcTVEQUI5ZHhWdDlFRG85S3hhZFJaRVJuUEZidWJlV0hVV3pKRUtoMUJhSnJBQVQtamVMck10XzhZRlpoeHMxR0o1?oc=5", "category": "remote_sensing", "source": "Google News BR — TerraBrasilis, DETER & PRODES (INPE / BiomasBR)", "publisher": "TerraBrasilis / DETER / PRODES", "published_at": "2026-12-21", "authors": "", "summary": "Acre reduz desmatamento em 22% no ciclo florestal, mas alertas recentes apontam alta Portal Acre", "raw_snippet": "Acre reduz desmatamento em 22% no ciclo florestal, mas alertas recentes apontam alta Portal Acre", "tags": ["TerraBrasilis / DETER / PRODES"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 41.8, "uid": "b350fe84d0509890"}, {"title": "TerraClass vai mapear todo ano o uso da terra em todos os biomas - Revista Amazônia", "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNR2hpcFZhNkktZGtaU0RsdzAxRjFxbmdkTVdmR1I2MTdzSlFWV0ZXRXY3dzBrd19BMTRQR1NQamNjc3I0Y3hOcm5rcDNzOTdyOF95TndMOUprT2F3a2h0VktmVkdvdVNic2kzcThyLWhKSUswLVE5RDZXMEkxWUtvZWNhZ25kMU8tZlhoeA?oc=5", "category": "remote_sensing", "source": "Google News BR — TerraBrasilis, DETER & PRODES (INPE / BiomasBR)", "publisher": "TerraBrasilis / DETER / PRODES", "published_at": "2026-12-19", "authors": "", "summary": "TerraClass vai mapear todo ano o uso da terra em todos os biomas Revista Amazônia", "raw_snippet": "TerraClass vai mapear todo ano o uso da terra em todos os biomas Revista Amazônia", "tags": ["TerraBrasilis / DETER / PRODES"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 40.4, "uid": "53a3cc825b304684"}, {"title": "Acre reduz desmatamento em 22% e ganha destaque em estudo internacional sobre carbono florestal - Na Hora da Notícia", "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQY3dLWFNrTEJ1SzU4ekIwZ3lKLWFvZml1LWNGdlA0T2ZKcElNLVM0b0ZaRlNVOEhmWlVva3R6ckhnSVc0NTRDTDdFdXdXUkFucG1QMmFBd1pvZnpjZVZ3NHpNdFJJZWFTOExNb1BFQmxSclBxeWFwNzlBQVV3UXNVYkhtLVRhZXUwU0s1dkVXbXRiWUFULS1mS1BSNU5Td0NkeUM2ODRrY2haTVNOTlFJU0VnLUEwa2pUYVM5YXctT3lQaWtfUEVWZVA0VUh1Qkd3SGxj?oc=5", "category": "remote_sensing", "source": "Google News BR — TerraBrasilis, DETER & PRODES (INPE / BiomasBR)", "publisher": "TerraBrasilis / DETER / PRODES", "published_at": "2026-12-18", "authors": "", "summary": "Acre reduz desmatamento em 22% e ganha destaque em estudo internacional sobre carbono florestal Na Hora da Notícia", "raw_snippet": "Acre reduz desmatamento em 22% e ganha destaque em estudo internacional sobre carbono florestal Na Hora da Notícia", "tags": ["TerraBrasilis / DETER / PRODES"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 39.7, "uid": "d3b11da5d5e03963"}, {"title": "Amapá em 2026: recorde de queimadas, incêndios e impactos ambientais marcaram o ano - - amazônia brasil rádio web", "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQeldvWGlqaXZjb3duZDR4aUhoMDNKdk1rc1FWeDlDMnVvOTQycTA0bTJ2UnBNQXBlTng4endibHMyMzYyUFZPeWhlWDNMc0ZoWWpuNFB2Y2d2M2dsZ3VhX0tISWd1T3p2bTMzaFNHRzhzWTBWLTNOWkxnSDdBRTAyWDZOWnpSZTE0TTloTklTWHpjXzNOS0RMbDU5MjhpaWQ0SUtOdFI4bnhuZFVIVUJpLXFaSmV6eGM?oc=5", "category": "remote_sensing", "source": "Google News BR — LASA/UFRJ, CENSIPAM, IPAM & CSR/UFMG (FISC)", "publisher": "Grupos BR (LASA/CENSIPAM/IPAM/CSR)", "published_at": "2026-12-22", "authors": "", "summary": "Amapá em 2026: recorde de queimadas, incêndios e impactos ambientais marcaram o ano - amazônia brasil rádio web", "raw_snippet": "Amapá em 2026: recorde de queimadas, incêndios e impactos ambientais marcaram o ano - amazônia brasil rádio web", "tags": ["Grupos BR (LASA/CENSIPAM/IPAM/CSR)"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 39.0, "uid": "8bcfca42349d9721"}, {"title": "A Amazônia aprendeu a queimar - Neo Mondo", "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBhRTFkdktveS1jMVB6UUhzeUYxbTNHbTNJdU4zYlZ0OFdWNlVIVlpJbXhtWDEtWXF0SFF4RmxHSlN0OHJqN3lJb2stOXhwUl9hcXVNT3VfT1ItcktMVXdtQWNlWDFUM2NDdjJVWm00S2hoVzVSbWFra3ZFVFJaRzg?oc=5", "category": "remote_sensing", "source": "Google News BR — MapBiomas Fogo (MapFogo / Monitor do Fogo)", "publisher": "MapBiomas Fogo", "published_at": "2026-12-21", "authors": "", "summary": "A Amazônia aprendeu a queimar Neo Mondo", "raw_snippet": "A Amazônia aprendeu a queimar Neo Mondo", "tags": ["MapBiomas Fogo"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 38.3, "uid": "af33c096d2df0fe8"}, {"title": "MPRO contribui para reduzir queimadas em Rondônia na Amazônia - Tudo Rondônia", "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPUmlyYmhqUnBUNXlvMV9hY09BUkRDU2FVQ0p1U091MHhsM3Z1bnZfcHI1MmFxQzg4ME5OMUd1Y1JUZGJvbXZIREhacFdydzVVbG1maFZyRjg4bm1TRjRmQ3VhYUN4dWc4UFZ4RWdwRXFxbFRBVVBCOVAzck5NWWNjXzVOQUFFTk9uWW1qbzM0YUVyUV9NSjAxSzNoVVNHX2lkTVRHQnVkLVZ3ZDVWbVpSbTdR?oc=5", "category": "remote_sensing", "source": "Google News BR — LASA/UFRJ, CENSIPAM, IPAM & CSR/UFMG (FISC)", "publisher": "Grupos BR (LASA/CENSIPAM/IPAM/CSR)", "published_at": "2026-12-19", "authors": "", "summary": "MPRO contribui para reduzir queimadas em Rondônia na Amazônia Tudo Rondônia", "raw_snippet": "MPRO contribui para reduzir queimadas em Rondônia na Amazônia Tudo Rondônia", "tags": ["Grupos BR (LASA/CENSIPAM/IPAM/CSR)"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 37.4, "uid": "d0c4c6360f35c698"}, {"title": "Pesquisadores desenvolvem IA capaz de prever avanço de incêndios florestais - Band", "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQV09UNThnUVhsY3FNUVlqVENjRUc3TGIyRHVPMWVKRnoxVUN5Q3dNZWFiQ2dQdmpNNFNNVWRtSE1BRDZRU1JTNlJySzUxMzhGMmlHMnZLYTJfbG9YTlBrdkQ4S0h5UWZhTjU1REFYb1Z2MEx5MlVLZGUyak9VRTRWUGl5b3Mtd1lGQzN5NmVHdUZjckFza3Vfd0FuTUgwVDh0YnRNa0g1YUlCbTVQSDdUbU5MM2NPUQ?oc=5", "category": "remote_sensing", "source": "Google News BR — LASA/UFRJ, CENSIPAM, IPAM & CSR/UFMG (FISC)", "publisher": "Grupos BR (LASA/CENSIPAM/IPAM/CSR)", "published_at": "2026-12-19", "authors": "", "summary": "Pesquisadores desenvolvem IA capaz de prever avanço de incêndios florestais Band", "raw_snippet": "Pesquisadores desenvolvem IA capaz de prever avanço de incêndios florestais Band", "tags": ["Grupos BR (LASA/CENSIPAM/IPAM/CSR)"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 32.4, "uid": "67afcdf2f8f260d1"}, {"title": "UFMG lança plataforma com IA e supercomputador que prevê o avanço de incêndios florestais 8 horas antes - Engenharia é", "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQcThaS0llcHVRMk1nOGZrRHE5NWhiczRDSXB0U2FNLWJBMWZIMk9BeUdXbExINzhpd1gtaFVUVkNlWU5iZGNINno5cVpWWUJadDRnbFhfS0txa0hpbkNMRFVhUG1BSTdmT0pwbzc3U0NfRXN6VjM3YVN3UjFpTm9wQmpMZ195ekZmcE91dU9rWW9ybFE?oc=5", "category": "remote_sensing", "source": "Google News BR — LASA/UFRJ, CENSIPAM, IPAM & CSR/UFMG (FISC)", "publisher": "Grupos BR (LASA/CENSIPAM/IPAM/CSR)", "published_at": "2026-12-19", "authors": "", "summary": "UFMG lança plataforma com IA e supercomputador que prevê o avanço de incêndios florestais 8 horas antes Engenharia é", "raw_snippet": "UFMG lança plataforma com IA e supercomputador que prevê o avanço de incêndios florestais 8 horas antes Engenharia é", "tags": ["Grupos BR (LASA/CENSIPAM/IPAM/CSR)"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 32.4, "uid": "b2e89daef60e0181"}, {"title": "Pará concentra mais da metade dos 70,1 mil focos de calor da Amazônia e novembro bate recorde em 22 anos, com El Niño muito forte - Revista Amazônia", "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNV0cwUGpjdzlfN1pTRWxwZWFoN3ZQN0hacEhmWHNXNU0zaGtEd21BSmh6NDFwOV9TdFFTQWVYUU9ST1l6eExXMnZ0U1duaWlpQVl0RV9aczM2SktvNWNYU1dOVEJCT3JiZFdoNFFIVVRxNms1Y1dsOVNKN1hwQW1WZXA4WUc?oc=5", "category": "remote_sensing", "source": "Google News BR — LASA/UFRJ, CENSIPAM, IPAM & CSR/UFMG (FISC)", "publisher": "Grupos BR (LASA/CENSIPAM/IPAM/CSR)", "published_at": "2026-12-16", "authors": "", "summary": "Pará concentra mais da metade dos 70,1 mil focos de calor da Amazônia e novembro bate recorde em 22 anos, com El Niño muito forte Revista Amazônia", "raw_snippet": "Pará concentra mais da metade dos 70,1 mil focos de calor da Amazônia e novembro bate recorde em 22 anos, com El Niño muito forte Revista Amazônia", "tags": ["Grupos BR (LASA/CENSIPAM/IPAM/CSR)"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 32.3, "uid": "d871ea35b2b6e020"}, {"title": "Nova plataforma permite identificar incêndios florestais no país em tempo real - Folha de S.Paulo", "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPY0RObWlMZ3ZsOUZiVzlZR1Qzd0pNamo5YzAycFVjNEpTQmVPZEdyY1IwNW1MRHJlekZSMTVKZVl3NndmRjdYblJMamI1clNDRktVYXZ5WGdHOEpFekFCT25hTEplVXgyTmtOX2t0a1hScjlWZkEwRDFDNlUwR3l4NkpSMEszTzBVSFFyTTM4RXE5M0FlNlpMMTltWXA5U0EzcklJUW5uSGtUWm0wQ3VXWENETVowN0xzd2R3M2JqZnlJVjhKNUdJdUhiTQ?oc=5", "category": "remote_sensing", "source": "Google News BR — LASA/UFRJ, CENSIPAM, IPAM & CSR/UFMG (FISC)", "publisher": "Grupos BR (LASA/CENSIPAM/IPAM/CSR)", "published_at": "2026-12-18", "authors": "", "summary": "Nova plataforma permite identificar incêndios florestais no país em tempo real Folha de S.Paulo", "raw_snippet": "Nova plataforma permite identificar incêndios florestais no país em tempo real Folha de S.Paulo", "tags": ["Grupos BR (LASA/CENSIPAM/IPAM/CSR)"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 31.7, "uid": "895a526dbbe717e1"}, {"title": "Amapá registra risco de fogo abaixo da faixa alta em 15 municípios; Santana permanece em alerta - Diário do Amapá", "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQNzNJNHk2YnMzTHBlcVdBQ2VoSzladnZzSGlrakYycmQ0T0RHYjB2azFnamZsNEdMM3pGbWdpLTFLWWtBaWVMNDE5MjVwdHV0bXA3Z0JfLUZrY3cwSFF6d3RhTWtkcnNlNThxZTQwcFNJdGhIRUxvZW0yZnMzX2RfZDE4dE84S0pUUGFuYS14M0x4clU1aHo1VXJxcUVCZmt3VkhXU2U0ajVFbkE2ZnRMNWdXbFpQWjRqRlEydVZFTmNNblpEQnl0UllMYXdUSGs4M0hQODE3WGNtUzh3TEE?oc=5", "category": "remote_sensing", "source": "Google News BR — LASA/UFRJ, CENSIPAM, IPAM & CSR/UFMG (FISC)", "publisher": "Grupos BR (LASA/CENSIPAM/IPAM/CSR)", "published_at": "2026-12-15", "authors": "", "summary": "Amapá registra risco de fogo abaixo da faixa alta em 15 municípios; Santana permanece em alerta Diário do Amapá", "raw_snippet": "Amapá registra risco de fogo abaixo da faixa alta em 15 municípios; Santana permanece em alerta Diário do Amapá", "tags": ["Grupos BR (LASA/CENSIPAM/IPAM/CSR)"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 26.6, "uid": "da19c660112b5f9b"}, {"title": "Queimadas e fumaça: como proteger sua saúde?", "url": "https://doi.org/10.5281/zenodo.25465697", "category": "remote_sensing", "source": "Zenodo (CERN European Organization for Nuclear Research)", "publisher": "European Organization for Nuclear Research", "published_at": "2026-12-21", "authors": "Gesiany Miranda Farias", "summary": "Material técnico-educativo destinado à população geral, elaborado com o objetivo de promover a saúde e prevenir agravos associados à exposição à fumaça de queimadas e incêndios florestais. Aborda os efeitos da fumaça sobre a saúde humana, medidas de...", "raw_snippet": "Material técnico-educativo destinado à população geral, elaborado com o objetivo de promover a saúde e prevenir agravos associados à exposição à fumaça de queimadas e incêndios florestais. Aborda os efeitos da fumaça sobre a saúde humana, medidas de proteção individual e coletiva, grupos populacionais mais vulneráveis e orientações sobre quando procurar os serviços de saúde. Destaca, ainda, a relação entre preservação ambiental, saúde coletiva e proteção das populações amazônicas. O material foi fundamentado em referências técnico-científicas e documentos de organismos nacionais e internacionais de saúde.", "tags": ["European Organization for Nuclear Research", "Grupos BR"], "doi": "10.5281/zenodo.25465697", "pdf_url": "https://doi.org/10.5281/zenodo.25465697", "code_url": "", "event_date": "", "update_reason": "", "score": 21.3, "uid": "220645073309c899"}, {"title": "Integração de dados geoespaciais para previsão do risco de incêndios em unidade de conservação da Mata Atlântica", "url": "https://doi.org/10.5902/1980509898055", "category": "remote_sensing", "source": "Ciência Florestal", "publisher": "SciELO", "published_at": "2026-12-18", "authors": "Leonardo Duarte Biazatti, Nilton César Fiedler, Luiz Gustavo de Moraes Rodrigues, Antônio Henrique Cordeiro Ramalho et al.", "summary": "A Mata Atlântica destaca-se pela elevada biodiversidade, porém, tem sido frequentemente atingida por incêndios florestais, que intensificam os danos ambientais, aumentam as emissões de gases de efeito estufa, reduzem a produtividade dos solos e favorecem...", "raw_snippet": "A Mata Atlântica destaca-se pela elevada biodiversidade, porém, tem sido frequentemente atingida por incêndios florestais, que intensificam os danos ambientais, aumentam as emissões de gases de efeito estufa, reduzem a produtividade dos solos e favorecem processos erosivos e o assoreamento de corpos hídricos. Este estudo desenvolveu um modelo espacial para avaliar a vulnerabilidade aos incêndios na Floresta Nacional de Pacotuba e em seu entorno, no Espírito Santo, utilizando geotecnologias e lógica Fuzzy. Foram analisadas as variáveis altitude, inclinação, orientação do relevo, distância da malha viária, uso e ocupação da terra, densidade de focos de calor e temperatura da superfície terrestre. Os resultados indicaram predominância das classes de risco alto (30,29%) e moderado (26,67%). O uso e a ocupação da terra,", "tags": ["SciELO", "Grupos BR"], "doi": "10.5902/1980509898055", "pdf_url": "https://periodicos.ufsm.br/cienciaflorestal/article/download/98055/71815", "code_url": "", "event_date": "", "update_reason": "", "score": 20.7, "uid": "24d96225f871a40b"}, {"title": "Amazonas registra aumento de 14% nos focos de calor em dezembro; Autazes e Boca do Acre aparecem em ranking de destruição na Amazônia - G1", "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxOWndhTUZBMk1MRDFFalBsN1NpMTRqTlVXdFQ4V0tJYlM3R1otN20xY2VMNnRkeHZFLUxLRkFHV3VrYjZPZWdUVG85WHlVNUdzRmFZS1NpQXhfcU8wdE11M1dqTEdsanRTdEswc1o1X1R2Qk9QSnJ1SEJXMS02c0lON0s2aWhpVUxvZE41WENMRzh1ZnItTjlfX21qN3ctRmxCaGhpUW0tR3g4bU1RTS14bEZWaW1VTWgwQ3ZMb0NJdjlvTy1iT1BLZnUtNzZQdlFHdndndmFuZF83LTRIN2M3SDRUemt6dmZoZ1Nrb2tpUWJOYzZiRlp5TEl5LWw4OFJDLWlONEhNVWFJOVlBY09iWFVGWmFxTm05Znh3dkNpVzhBUdIBsAJBVV95cUxQTUpkcmRpRzlSU1IzSkxGbzc2Z29yWUpIeWFMUFB6TXdnU1ZSV2t2Y29Tal9JM3ZhdXgwcjdUR0pnMHlsQi1RX3NMb0c5SmVWYS1adVA3dFJUX3B1SmdXeTVOcWlydmhWV2o5akZJVGhlU1RKYWI5V2M1UlMtZ1BOZkp6QmhWYTNkOGtLRnh5LU9sWFZuSExPLTNuM0JrSmx2Tzk1T1pCczEwbW9YREs5NGZpTUtYeVRzZFBOT2Y1ZGg0RVJhemdRb2FwQlN0Y2pnOXY3VmRWd0o5SW5jQ0dKOG90bVlNOWRfaG43aEcxUldHc1ZGclFSTC1tOW5yb01jbzhDSVZJVldvQ0VzbGZ0LU5qcTYzcFR4bjlCb0x0T3JORDV1WHYwaGp1bXhha0I0?oc=5", "category": "brazil_news", "source": "Google News BR — Queimadas e Incêndios Florestais", "publisher": "Mídia Brasil", "published_at": "2026-12-22", "authors": "", "summary": "Amazonas registra aumento de 14% nos focos de calor em dezembro; Autazes e Boca do Acre aparecem em ranking de destruição na Amazônia G1", "raw_snippet": "Amazonas registra aumento de 14% nos focos de calor em dezembro; Autazes e Boca do Acre aparecem em ranking de destruição na Amazônia G1", "tags": ["Mídia Brasil"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 26.5, "uid": "ac551480dea17e42"}, {"title": "Área queimada em florestas públicas não destinadas da Amazônia é mais que o triplo do ano passado - O GLOBO", "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPYnVMRExpbmNielM5cGlCajdOeGhZTERYLWdCaW8xM3dCRDh2N1FGYmRFMndvaEhGRDVkV3JZLWtkbkNnd1NXenZudzMwRElFY1kwUG41WHd5TWNCMGRhR3p2NGdOR0t6YkY5UXJWY0k5VFk1TWFFRXBSS1p6cnlEQTdsdDdhaVBva2xBYV9VWlROUWdaRmRjV0N5alcyVGlHLXlfX0FfTVhvZzZvYWl3ZW5qRkZRM3E2YUgzcGV0VkY4b3Y1a0VoLWxoV3U1alprWFBXSWpVOG1nWE5qMmxEWFlCcDBKUThtNlHSAfgBQVVfeXFMT1VzdVNPa1dLdXJkZG9iNkpLYWdPSmxvU0Z0Tnp5MGZSNGxEU1NHVkZ4RkNXVGlTSGlZOXlzMUZ5eU45MUU3bl9YZjlUODBnR2hyWnVrZUNoakcxZmZHMVVSRTYxQzcwVGtWNHlQclhERkFaUUFQUW53aTRhdG41c1JiTVBvMWNHNk5qa1VyUHdOV1ltLWI0SG0zZjdSLVNYYlR6THlaS3FvbGxxT3h2aXVKYmlWZzc3NWQtQXZWT19HQVdBcldvZ0h6cTFsUWpNdVZCQm5qWTlCZ0hyS0tRZWhOYzNJTVZmY1hVVHBnbk5ldXR6WDVOd2I?oc=5", "category": "brazil_news", "source": "Google News BR — Queimadas e Incêndios Florestais", "publisher": "Mídia Brasil", "published_at": "2026-12-21", "authors": "", "summary": "Área queimada em florestas públicas não destinadas da Amazônia é mais que o triplo do ano passado O GLOBO", "raw_snippet": "Área queimada em florestas públicas não destinadas da Amazônia é mais que o triplo do ano passado O GLOBO", "tags": ["Mídia Brasil"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 25.8, "uid": "f03c03b3ccc90164"}, {"title": "Com rios secos e florestas em chamas, Amapá enfrenta os limites da resposta pública ao El Niño", "url": "https://infoamazonia.org/2026/12/22/com-rios-secos-e-florestas-em-chamas-amapa-enfrenta-os-limites-da-resposta-publica-ao-el-nino/", "category": "brazil_news", "source": "InfoAmazonia", "publisher": "InfoAmazonia", "published_at": "2026-12-22", "authors": "Dhiúlia Melo, Eduardo Silva de Lima, Maria Cândida Ferreira, Alan Milhomem e Laiza Mangas", "summary": "Estado bateu recorde histórico de focos de calor e teve situação de emergência reconhecida nos 16 municípios; no Bailique, moradores relatam dificuldades de acesso à água e à assistência, enquanto incêndios destroem lavouras e ameaçam a biodiversidade....", "raw_snippet": "Estado bateu recorde histórico de focos de calor e teve situação de emergência reconhecida nos 16 municípios; no Bailique, moradores relatam dificuldades de acesso à água e à assistência, enquanto incêndios destroem lavouras e ameaçam a biodiversidade. This content was first published on InfoAmazonia , at Com rios secos e florestas em chamas, Amapá enfrenta os limites da resposta pública ao El Niño", "tags": ["InfoAmazonia"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 24.0, "uid": "e42edb7dd088eecb"}, {"title": "Rondônia tem menor índice de queimadas da Amazônia Legal em 2026 - Tudo Rondônia", "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQUDI1bGx5OFl5ay1YbHF0SURnN2dWb3RMcnYweDNrc25TdjFSQjhvcU9xMWx3SWFIRTZnV2FTTTJhVUxyQzgwNXZsUXdGMFZvQ1publExWnBjNzdFVXR4RHpaRy1DWXZfTFU2aTdQcDBKOEhMc251Nm5hOXFCTHZBWWxiWThmdTlvV3ljZDA2aW5LX2dqaEVlMW8xSDZpcVJscWUwNDNBWXlLb1hqdUZpdFg0VmZGZw?oc=5", "category": "brazil_news", "source": "Google News BR — Queimadas e Incêndios Florestais", "publisher": "Mídia Brasil", "published_at": "2026-12-22", "authors": "", "summary": "Rondônia tem menor índice de queimadas da Amazônia Legal em 2026 Tudo Rondônia", "raw_snippet": "Rondônia tem menor índice de queimadas da Amazônia Legal em 2026 Tudo Rondônia", "tags": ["Mídia Brasil"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 23.5, "uid": "f77834c35d262c83"}, {"title": "Queimadas na Amazônia põem vidas em risco - Sindicato dos Bancários da Bahia", "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNNGJCaGlZaWNyd1oyNnE0cUtwMnNiay01REUzdjdoN25mNXVEbjJjdXE3cDlfY3RNYmhhSUNPWnlIclFaUFpsaWxqZ0VmVGJYZzh6Vl94SWw3d282djVBYUJCZzA4aTgzeDlYdlZaeTEyZ3gwVEFxYzRhRVdJNV9NXzM0TU1HZFFDZTBNaThhNkZtSkFRaE4wNFNuSldEeGlPNlFuQU53?oc=5", "category": "brazil_news", "source": "Google News BR — Queimadas e Incêndios Florestais", "publisher": "Mídia Brasil", "published_at": "2026-12-21", "authors": "", "summary": "Queimadas na Amazônia põem vidas em risco Sindicato dos Bancários da Bahia", "raw_snippet": "Queimadas na Amazônia põem vidas em risco Sindicato dos Bancários da Bahia", "tags": ["Mídia Brasil"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 22.8, "uid": "019987803e9f6611"}, {"title": "Sema realiza ações de prevenção às queimadas em Careiro Castanho e Manaquiri - Amazônia Sem Fronteira", "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQdVZtNnFhaEp5NVJGRTFDS1pjb2tHOW1DU1lvOXhwVnY5SkRnZlYzYWZyMER2Mno1VDhuYW5sWVlscVdQUjdYZVgwVlE5S2dZNURFR1NBcVRtMXdiSGlXVmxWZ2o3aENWaFp2M3ZScU9uc1lpbGtGZ19ZRkZHRzFYVUY3NzBVaVdrLS1IUTh2TWczRmRGRkV3UTlubHFQS05udnI3SXc4aXA4V2hwaks3cUFQSQ?oc=5", "category": "brazil_news", "source": "Google News BR — Queimadas e Incêndios Florestais", "publisher": "Mídia Brasil", "published_at": "2026-12-21", "authors": "", "summary": "Sema realiza ações de prevenção às queimadas em Careiro Castanho e Manaquiri Amazônia Sem Fronteira", "raw_snippet": "Sema realiza ações de prevenção às queimadas em Careiro Castanho e Manaquiri Amazônia Sem Fronteira", "tags": ["Mídia Brasil"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 22.8, "uid": "a023b1780b565b3e"}, {"title": "Fiocruz Amazônia apresenta ferramentas inovadoras para o estudo de doenças respiratórias, evidenciando quadro crônico da poluição causada pela fumaça proveniente das queimadas – ILMD - ILMD – Fiocruz Amazônia", "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFAxUVotdHZuejJaMVpyUEJqN2hZQVVScW1iZXN5OWotc3VxTk01a0NrU3FYVmw3ajhUN1dtU2d4bEM0NVlJZ2doeGMwaw?oc=5", "category": "brazil_news", "source": "Google News BR — Queimadas e Incêndios Florestais", "publisher": "Mídia Brasil", "published_at": "2026-12-18", "authors": "", "summary": "Fiocruz Amazônia apresenta ferramentas inovadoras para o estudo de doenças respiratórias, evidenciando quadro crônico da poluição causada pela fumaça proveniente das queimadas – ILMD ILMD – Fiocruz Amazônia", "raw_snippet": "Fiocruz Amazônia apresenta ferramentas inovadoras para o estudo de doenças respiratórias, evidenciando quadro crônico da poluição causada pela fumaça proveniente das queimadas – ILMD ILMD – Fiocruz Amazônia", "tags": ["Mídia Brasil"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 20.7, "uid": "ae6a631422f97432"}, {"title": "Laboratório da Ufopa apresenta mapa gratuito para acompanhar e denunciar queimadas na Amazônia - ponto de pauta", "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPMEYyNlB2WDkwNk1zaUgwS2k2QXV3aHRlWnFaMXptSUdDc2xwZ2dQTlVjVW5wcFhicmxWVDRsY0VKaWE2LWc2UE9McnF5c3gzSWRFbzBhUEYxUjdiRkxUa2xocjRrRVNJYzhlb0p5QzhuQ1NQNUtOREpESDg4Mi1jY3AtcG8wd0JTUUFjT1lOUm1hT1FyWUUzWmF2ajhmOXFOX1lfeXZVcXZaaERCMF9aOElMcjVTZG9XQnFtWVVuam1QeFQxeVZZc1VMTQ?oc=5", "category": "brazil_news", "source": "Google News BR — Queimadas e Incêndios Florestais", "publisher": "Mídia Brasil", "published_at": "2026-12-18", "authors": "", "summary": "Laboratório da Ufopa apresenta mapa gratuito para acompanhar e denunciar queimadas na Amazônia ponto de pauta", "raw_snippet": "Laboratório da Ufopa apresenta mapa gratuito para acompanhar e denunciar queimadas na Amazônia ponto de pauta", "tags": ["Mídia Brasil"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 20.7, "uid": "9b09c9c125140131"}, {"title": "Duas pessoas morrem queimadas e cinco ficam feridas em acidente entre Guaíra e Mundo Novo - Marechal News", "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPTVFSbVVwRldYaXFxVW8xbnVJTnlFTFlTNVVfLURiRnV4ODEyUGZDZjhnYm1Wd0Q1Tmh5Y1BCdG9zSEhST3c5YW43b2N3bTlqRXpJS296UWEydDVhMTU4NUwwXy02UXU0OWQ2anpSWlNxN1JqWlhFZzcwZnY1NDV6dGl4eDNDYTZiVlk1a1l3Rm9hOXVRZlY3SzFscllDRktDMUVMZ3dUb3hQWEF5ajl0bUZUcnUtUm03a1kwZ3pRNjF2bVJzLURTT2Y2V00?oc=5", "category": "brazil_news", "source": "Google News BR — Queimadas e Incêndios Florestais", "publisher": "Mídia Brasil", "published_at": "2026-12-22", "authors": "", "summary": "Duas pessoas morrem queimadas e cinco ficam feridas em acidente entre Guaíra e Mundo Novo Marechal News", "raw_snippet": "Duas pessoas morrem queimadas e cinco ficam feridas em acidente entre Guaíra e Mundo Novo Marechal News", "tags": ["Mídia Brasil"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 18.5, "uid": "942e42654b68289b"}, {"title": "Queimadas no Pará: após 2ª morte por fumaça em Santarém, MPF cobra ação urgente da Justiça - Estadão", "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOdVBhM3Y1LUJ1ZFRDRWRqOXk2S3M4OGkxWXUxTVR5RGNiaWRTMDRVTnBHTTgtWDhkMzdndTNOVXVwazctSlpRY0FlZ1NhbUZ2eDVFUVNmZl9SRzQ1VTV3M055bl9ZY2lZTWNldUtMYi1oNTYxanJyNVJfemEyaXlSUEU0TFg5N2xUcFBmd0ZyQWV6WFpWcnNwUFRFNGd1dHNHYVVDSDVhaEZQYW1QZmhOa21LSmdZQW5kd3RySnpwZw?oc=5", "category": "brazil_news", "source": "Google News BR — Queimadas e Incêndios Florestais", "publisher": "Mídia Brasil", "published_at": "2026-12-20", "authors": "", "summary": "Queimadas no Pará: após 2ª morte por fumaça em Santarém, MPF cobra ação urgente da Justiça Estadão", "raw_snippet": "Queimadas no Pará: após 2ª morte por fumaça em Santarém, MPF cobra ação urgente da Justiça Estadão", "tags": ["Mídia Brasil"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 17.1, "uid": "7b4dd8c859a62047"}, {"title": "'A natureza somos nós': Fafá alerta para queimadas e faz apelo aos paraenses - O Liberal", "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNRWIteEh4bGhjQUpRN2hDM1k1UmtvNVZJODZXLWZDV2xUZjVKSU9PZUtzMHQza1hRcldnRDVZRHF4X2JST3lFVmxDd2RCRkxZYUpnMHdRaU1YeUxZTXRMRFhFYjlZVkRLWVAybnJkanFkemluX3d5NU1kRExDOFJyUDUtTXBpLWRFOU40V0xlamJkWXZRcnVmRnJ6al9pZk1KcWNXUUp2V0tURUZwRkpXeFZVWGk?oc=5", "category": "brazil_news", "source": "Google News BR — Queimadas e Incêndios Florestais", "publisher": "Mídia Brasil", "published_at": "2026-12-18", "authors": "", "summary": "'A natureza somos nós': Fafá alerta para queimadas e faz apelo aos paraenses O Liberal", "raw_snippet": "'A natureza somos nós': Fafá alerta para queimadas e faz apelo aos paraenses O Liberal", "tags": ["Mídia Brasil"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 15.7, "uid": "c6ef934e73026c4c"}, {"title": "Queimadas levam Pará a registrar maior área de degradação florestal desde 2008 - RomaNews.com.br", "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPTUN4YWlmci03YzUxaXdTQ1Y4V1c1dVlRN3J6a21MNXZmYkdMRTlsZllVbmZjY0NONmZkb3dvSS1JQWx4Qzl1WkJFWlpJUjJPbmVUZTQ0VFJaU2ZwNHZ3Y0pIOEFmV2J4MzdiVzd3cEFkeEs3QU5HbHV4MWpnekVZUGs4TFFLczdEYmFJeVBPMm1xalBGb3htSnI0VUdHdXJ1NGF4eXNzODBzZFpHS2Fvd3ZiX2ZqX1F3b3c?oc=5", "category": "brazil_news", "source": "Google News BR — Queimadas e Incêndios Florestais", "publisher": "Mídia Brasil", "published_at": "2026-12-18", "authors": "", "summary": "Queimadas levam Pará a registrar maior área de degradação florestal desde 2008 RomaNews.com.br", "raw_snippet": "Queimadas levam Pará a registrar maior área de degradação florestal desde 2008 RomaNews.com.br", "tags": ["Mídia Brasil"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 15.7, "uid": "b4d0da70ec49a3a3"}, {"title": "Ibama e UNODC promovem simpósio nacional para fortalecer o combate ao desmatamento nos biomas brasileiros - Governo Federal", "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPaGQtbnMzN0R5Rl9iMDRZenB3UDRsXzUzai1JZWNNWmRENzlHT1p6WWJrd2RhS2N0MTI5MW82MHQzaVVWT1RDMGlydWpBelU4ZWZPUkxmVkM0SlhueEU4YlZxWEFTVndpZVdud0gyZEt1Y0lFcFhyeTZvVENEUFY0YUxIV1R1MDVaRTJPRGdlZzVLZEwwUU52T3pKQ3BmOXRmcWJ5THVpNUNwbVZBNHJIWXViSHBqaEZuWlJBMHBid3ltOU9hRFp4azdZQjd3c1JXVmd3cmVreWdHaEdiSUtNbEdZSUdMVnRGNGQ3NEg1enc?oc=5", "category": "policy_mif", "source": "Google News BR — IBAMA / Prevfogo / Sisfogo", "publisher": "IBAMA / Prevfogo", "published_at": "2026-12-22", "authors": "", "summary": "Ibama e UNODC promovem simpósio nacional para fortalecer o combate ao desmatamento nos biomas brasileiros Governo Federal", "raw_snippet": "Ibama e UNODC promovem simpósio nacional para fortalecer o combate ao desmatamento nos biomas brasileiros Governo Federal", "tags": ["IBAMA / Prevfogo"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 37.0, "uid": "8384c30be32f90cc"}, {"title": "Inscrições para seletivo de bombeiros temporários terminam nesta terça-feira (26) - sefaz.mt.gov.br", "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNMk43Rk1OWVcyWGx2TkM2VnBPLTlMR2FXc3FKaFB6MW9yTkFXcWdxNDV6bUljbktFWFhXVms5N1lTek1HSjk4UGs3ZXUxRkFlQnJoaXU3LTdVOUZzRkw5eEdJT19ibF9wQ1htbkg5dW1lYld4OFRISmxVY2Y2N0ZUdVRSQjh5V0syUkdoOWxvb2oxRS1GaFhCeGxZZ29JOTB0Q2cwc1A1dkMwaVRIMWhOM2w3SDJVbHBvdmdRLXQ0UDRZSXBpcHozTVJXTkxoM2JvZDBiaUhTMVpjR1Zt?oc=5", "category": "policy_mif", "source": "Google News BR — IBAMA / Prevfogo / Sisfogo", "publisher": "IBAMA / Prevfogo", "published_at": "2026-12-22", "authors": "", "summary": "Inscrições para seletivo de bombeiros temporários terminam nesta terça-feira (26) sefaz.mt.gov.br", "raw_snippet": "Inscrições para seletivo de bombeiros temporários terminam nesta terça-feira (26) sefaz.mt.gov.br", "tags": ["IBAMA / Prevfogo"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 34.5, "uid": "4c5db8e97f18ac67"}, {"title": "Governo Federal continua mobilizado no apoio aos estados afetados por incêndios florestais na região Norte - www.gov.br", "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNX1lRLURDWmt2cHJqRGZyY21lMGo5NjdjV3Q5ZEVvcnNWeEJLY2JVMjNjVVowR3lBQUVUb18zeWVoWVBjT2hna1BGa2syTUNOYWlqQ0VQNk5Uc2k0ZUczc3l3TnQxQ1NnY3dFRE9FRTctSUlQaERZMWpLaTB3NURUMlVVa190ekJ2YzdpckJ4QnpFalhLWTZ6akkyczc4S0RhN3lHME8zTmdtdEVCeHU3S1A4dko2em1IaGlkVE9kMWdycWRLX090X3NrZnV1REdHSnh3N08xOU1YTTEzV0tKLU9INGpfNDhFeEtneGlMUzVIX3V0emJqa3hYNEhvRUE2Q2c?oc=5", "category": "policy_mif", "source": "Google News BR — IBAMA / Prevfogo / Sisfogo", "publisher": "IBAMA / Prevfogo", "published_at": "2026-12-21", "authors": "", "summary": "Governo Federal continua mobilizado no apoio aos estados afetados por incêndios florestais na região Norte www.gov.br", "raw_snippet": "Governo Federal continua mobilizado no apoio aos estados afetados por incêndios florestais na região Norte www.gov.br", "tags": ["IBAMA / Prevfogo"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 33.8, "uid": "6b9c30bca82e170e"}, {"title": "Brigadistas do ES vão combater incêndios florestais na Amazônia - ES Hoje", "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE95dUlEdEpRTEFXdnZSSUJmWHZOVlY2RnBxektSMmVIYXNNXzI2TDRXNE5CczROT09LM0F4YmRRN2RiYS1acHl0ak9UZmdxZGlaendvbm1UX3hueUF3cnN5aHp4VjhQUXpfcEQ0cjhiSjRJTktYdlRBVWdjMFA?oc=5", "category": "policy_mif", "source": "Google News BR — Política e Manejo Integrado do Fogo (MIF / ICMBio / IBAMA)", "publisher": "Política & MIF", "published_at": "2026-12-21", "authors": "", "summary": "Brigadistas do ES vão combater incêndios florestais na Amazônia ES Hoje", "raw_snippet": "Brigadistas do ES vão combater incêndios florestais na Amazônia ES Hoje", "tags": ["Política & MIF"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 33.3, "uid": "133c2f293858b09c"}, {"title": "Governo Federal não registra novas ocorrências de óleo no litoral do Nordeste nas últimas 24 horas — Ibama - Governo Federal", "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNX0VuV1gxQVN6NEdYS3NYZV9yTVZqZkhHclQ4ZTgwWTI0Z1Mta2ltZ01DQ2dOQ09BRjZETHZrNzdiQ1ZxdHhLVHNmNUppdGxtOVpQbEtJOHVEWU5DblJ2ZDZFVjVFMy1JWnFtSWZoSUpfNE5PakZWdUJvdkFxMDNiS1RBTGQwSU5qem54bWhhdWsxMV9yNkg1NEZSYlRiLTdZY2ZCY2dUbWdKWUk0OXV4OXpWQUsxbkNENVpfd20zM3dWTXlvV1ZzT2c4RlhLWndpWHlkMWVzdHA5aWpicFh6bDhPajU3bEE?oc=5", "category": "policy_mif", "source": "Google News BR — IBAMA / Prevfogo / Sisfogo", "publisher": "IBAMA / Prevfogo", "published_at": "2026-12-19", "authors": "", "summary": "Governo Federal não registra novas ocorrências de óleo no litoral do Nordeste nas últimas 24 horas — Ibama Governo Federal", "raw_snippet": "Governo Federal não registra novas ocorrências de óleo no litoral do Nordeste nas últimas 24 horas — Ibama Governo Federal", "tags": ["IBAMA / Prevfogo"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 32.4, "uid": "c8da424ef86bc376"}, {"title": "Governo do Pará dá recesso a brigadistas após recorde de área queimada - O Liberal", "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQaXNZQi1HakZxVlBSM1ZiR3JIUHJSRmtPQjlyOTZlb19MUnRhOHkzVDUzbHhCRzJmT1ZCS0NESnhLTURhQXJWRldrWkZPQTNjLVc2RWJOUkl0RTBtVFFpNUswYktPYnFRQ0RXM0F3aUZFVG1KYi1EREJaNEN5Y2FOZld0X1c3MGprTjVsaHdhRFBTWnMtakpTY0V4aEJ3YkdZbmNScFVrbXFNVEtzY0NV?oc=5", "category": "policy_mif", "source": "Google News BR — Política e Manejo Integrado do Fogo (MIF / ICMBio / IBAMA)", "publisher": "Política & MIF", "published_at": "2026-12-22", "authors": "", "summary": "Governo do Pará dá recesso a brigadistas após recorde de área queimada O Liberal", "raw_snippet": "Governo do Pará dá recesso a brigadistas após recorde de área queimada O Liberal", "tags": ["Política & MIF"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 32.0, "uid": "b37cd3974c425688"}, {"title": "Senado aprova regulamentação da profissão de brigadista florestal no Brasil - Fala Você Notícias", "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNOE85Tl90bThna2paX3V1aVRhU1F5dTRfQUJLYUJWc0NpRWVuc1FweHl4WFRiTldiWnJkWFJsSWRuU0tpeFpRT3JSMjc1WFh4b2V3Yy1US2xtcGlsdVhIRjJmbWhnVDk1aWhFTDgwYnVILUtYWkNNN1NHakFybXY2Tnk5VnZiOVRBaEdlUUl5bTkzbGZrRF9QS2lTelNjdFdyMGtEME1TTV8yLXhuX2ppQVVnQ0FjckNyNXhnTDFmRW4tS1dNSGRkOA?oc=5", "category": "policy_mif", "source": "Google News BR — Política e Manejo Integrado do Fogo (MIF / ICMBio / IBAMA)", "publisher": "Política & MIF", "published_at": "2026-12-22", "authors": "", "summary": "Senado aprova regulamentação da profissão de brigadista florestal no Brasil Fala Você Notícias", "raw_snippet": "Senado aprova regulamentação da profissão de brigadista florestal no Brasil Fala Você Notícias", "tags": ["Política & MIF"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 31.5, "uid": "c68739606037e6f4"}, {"title": "Prefeitura de Santarém reforça apoio à Brigada de Alter do Chão e visita estrutura operacional do Prevfogo - Prefeitura de Santarém", "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQbkdKSzczd2VrQ0RjckQtUEVadkJlZU1zUGV0c2FSa245SVkycWZrOVF6NkcwcGdnQVhLUVJIMmxFYUM1a1RBYmtPaFRHME5oMnVCUEdKR0ZLdG9tR3JkMVdtWGp4MkVNZ2FYMHYwRE8xVXM0WGVhMVRPQmRIcnBNQ1BlNUJhaDR0SGUzN3p5QWx3emIxU0tZOVBuUjlnSnpFR0FtRl9XeE40ejdoWlZrNzYzNTNjUi1tb1JCNk1EUlpKcU82eVg4eWZmZ2VrNmo4LWJ2dU1Xb0VtY05vTUQtZnplUm5wckFfTXJlSVBXOUJBaFJmaGc?oc=5", "category": "policy_mif", "source": "Google News BR — IBAMA / Prevfogo / Sisfogo", "publisher": "IBAMA / Prevfogo", "published_at": "2026-12-22", "authors": "", "summary": "Prefeitura de Santarém reforça apoio à Brigada de Alter do Chão e visita estrutura operacional do Prevfogo Prefeitura de Santarém", "raw_snippet": "Prefeitura de Santarém reforça apoio à Brigada de Alter do Chão e visita estrutura operacional do Prevfogo Prefeitura de Santarém", "tags": ["IBAMA / Prevfogo"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 31.5, "uid": "911e61b646ab409b"}, {"title": "Brigadistas de Santarém celebram aprovação de PL que regulamenta a profissão: 'Foi uma luta muito árdua' - G1", "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPZ0lnV2ZxNEg0OTlaUVFSSmlUcDFIZDJESkwtV0FmZ2tZODBwd3ZleVQ1U2FOY0QzZDRaRlB6ay16c3h4eW1lcUM3OFJuQ04tamw2Qm13dEE3d0U5MG51ay1BZnFQbzduejhrSmNfR0tsMGVyUmhKSkFjLVdyTnVoTGVkekJ1NUE0anNDOFNyMnktTWJRbjZfc0tQUTRmQnBXb2Nrc0FvSXdYckpDTnpJQnp2OHNHekx0aWlCZFZaTkdkMXNZeTk0RWNlTUMzcDlQeXpXc3V2NXBYdXRtQ0VGX3hYYjFSLUhEOHBfS0UybWRGOHJ2V1Q3M0530gGIAkFVX3lxTE13UkpuR0l4TWZaSTZpbnY2WWZEWUVEQmJtWTBRajBsdWxic05hbkp4b3BlNGxrbGEwZlJGZmdfak5xWGx6Y2g3WF9tQldDTzhqbTBpMTltblRHSkRFUVd3cDRpcFEtQkhjbFJ4d1V6VFZNdHN0OW5xUF84Yk5FakxMbkl4UzZnMlhPRzJ4dlNnQVRUS3dNa2xmZnNvVjhEbVNUeDQxZzdIazNmdXhaaV91VVJodzBfSnJjSVNOUjdnWG1nTGphS1pCWmdmQzgwVzJmZTdBRUpvN0Rmd1FkR2hlczVRU1Q5MU1kNlBhN0t2Y2c2NDZhbDFYRGh1RDBnYkhLMEYyMDFYUA?oc=5", "category": "policy_mif", "source": "Google News BR — Política e Manejo Integrado do Fogo (MIF / ICMBio / IBAMA)", "publisher": "Política & MIF", "published_at": "2026-12-20", "authors": "", "summary": "Brigadistas de Santarém celebram aprovação de PL que regulamenta a profissão: 'Foi uma luta muito árdua' G1", "raw_snippet": "Brigadistas de Santarém celebram aprovação de PL que regulamenta a profissão: 'Foi uma luta muito árdua' G1", "tags": ["Política & MIF"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 30.6, "uid": "a45a5496ed624987"}, {"title": "Ibama e Sesai realizam ação conjunta para avaliar a qualidade da água do rio Bacajá, no Pará - Governo Federal", "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQaDVUVE1JZWpBRkU2cGVtVFFTeHBtXzQ2SjJid2ZKTGZtRlRnT3hHcXRkdWpGeGdHWWg2bjZVbEpUb1FXMEx2b0NTcnE0ZlNPOG4zb0FlNWU1eXVhd3pPclJJTTRaQ0lobDdfLWJBUkRNLTJVcThrRnFQcGk2MVZuN1JDdlNkQXZkYXVlWGVJQW53YW9tRWNlOWQtMXVManhJVUFuUWxqeWVrUGUxYzNmX2c3R0MwVzFPUlptaUpVb3pja3A4WC0yMWVrcHVLRnk1elIxS00wTmloeUdScUE?oc=5", "category": "policy_mif", "source": "Google News BR — IBAMA / Prevfogo / Sisfogo", "publisher": "IBAMA / Prevfogo", "published_at": "2026-12-19", "authors": "", "summary": "Ibama e Sesai realizam ação conjunta para avaliar a qualidade da água do rio Bacajá, no Pará Governo Federal", "raw_snippet": "Ibama e Sesai realizam ação conjunta para avaliar a qualidade da água do rio Bacajá, no Pará Governo Federal", "tags": ["IBAMA / Prevfogo"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 29.4, "uid": "246aab140144077c"}, {"title": "Senado aprova regulamentação da profissão de brigadistas florestais; vai para sanção de Lula - Só Notícia Boa", "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNYW0tbkFaWUNvRWJiaUtrZVoyWUJWU254S19wUnlzS0NfQmFKM1lrVXY2clJIZ3E0MFhVbWNKaGY4MXVncTljWEVkX1llWWxSNFRsbllSUmFCNUJDVWNSNGF4LXI2Skg5YnNxY3FXSDVXSVo0YWZXdUliUDhNalI5a0RNeXpuVUp2WkZXSERrTDQzT1RjMS1WbXJIeHlEU0hJ?oc=5", "category": "policy_mif", "source": "Google News BR — Política e Manejo Integrado do Fogo (MIF / ICMBio / IBAMA)", "publisher": "Política & MIF", "published_at": "2026-12-22", "authors": "", "summary": "Senado aprova regulamentação da profissão de brigadistas florestais; vai para sanção de Lula Só Notícia Boa", "raw_snippet": "Senado aprova regulamentação da profissão de brigadistas florestais; vai para sanção de Lula Só Notícia Boa", "tags": ["Política & MIF"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 29.0, "uid": "a857c663dbca9871"}, {"title": "Projeto que regulamenta a profissão de brigadista florestal é aprovado na Câmara e segue para votação no Senado - www.gov.br", "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQZGNmeWtQU1BURVV4NnJ2TmlwZk00cVJhQXdwTlJGQkZBWW1xVVdCT1o5VGhfY0RLanFPa1VyR1ZrMlRXZ0dOR2IwRTBNN3F1ZXZNeVJqQXJwNnNtd2VLcXhObnpJNEFoNncwdFhIY0xXek9HWWhFS2lXMjRzZEJnTjZoUDhxX1FyTFMzc0VxR1cyWG0xVk9kbllCOElPRFBvSWswM0xQUS1sdFNmalJhT2l2QWlkZTAyU2p2dTRrcXpYYjJvbFdMTG5TNFByeFM3eVpUQV9BSGYzbHB5Y2Z4XzM1bmlBaDZXSWFUblR3Z2h5MWc?oc=5", "category": "policy_mif", "source": "Google News BR — Política e Manejo Integrado do Fogo (MIF / ICMBio / IBAMA)", "publisher": "Política & MIF", "published_at": "2026-12-17", "authors": "", "summary": "Projeto que regulamenta a profissão de brigadista florestal é aprovado na Câmara e segue para votação no Senado www.gov.br", "raw_snippet": "Projeto que regulamenta a profissão de brigadista florestal é aprovado na Câmara e segue para votação no Senado www.gov.br", "tags": ["Política & MIF"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 28.5, "uid": "9febfe11627d8313"}, {"title": "Ibama prorroga até 29/12 consulta pública sobre lista de espécies silvestres nativas passíveis de criação como animais domésticos - Governo Federal", "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOTDVITWZSb2lmLTlCWW1DZWIxRHNURVZNaDE0UFNDS2dlQlc4T1RLMldyLTBybWtoNE9MenNFM1BXN29KVkRDY0c4bmpQcVA3ZkhfdFpRN3dvX3ZIUFB1eFE2cjZMbUVlQ0NZcDlzR2pmQ1JPVzhHU1A2RkpnZE9yblBxaXRPTXRfMGtpenFVbjVvSzhLZWVucHhhd2ZEM1Y3SzZVNzh3RVV6Z1E4V0ZJOU5PaFAxVGRTN3V3SUlBMlYzRWsxLWdfb25Ec1I4b2ZYWi15MzNIWlRhbFprY1draDI0VGlJZmMzUDVKR05rYUpmN05LRDhIb0R2Y19kdVBoa1c3TmJuR3pxamVY?oc=5", "category": "policy_mif", "source": "Google News BR — IBAMA / Prevfogo / Sisfogo", "publisher": "IBAMA / Prevfogo", "published_at": "2026-12-17", "authors": "", "summary": "Ibama prorroga até 29/12 consulta pública sobre lista de espécies silvestres nativas passíveis de criação como animais domésticos Governo Federal", "raw_snippet": "Ibama prorroga até 29/12 consulta pública sobre lista de espécies silvestres nativas passíveis de criação como animais domésticos Governo Federal", "tags": ["IBAMA / Prevfogo"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 28.0, "uid": "587a56596fa3cb42"}, {"title": "Ibama extingue 290 incêndios florestais no Pará com equipes federais - Rede Onda Digital", "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPV2ttQ040amZYS2NQM1E1cnh6SXpvc2J6NEFYaXR6eXdtbmRhb1BGZ2QwTWZIYld4MklqVlp2MEJjelhPaDRaeDRYX3lxTndrZmFRVmNwclViVURjTDhsQmVTMVZYVDQyT1p6VmtvcGp0VFlYemF5WGJmZmpPSGpESTFWRnoyUWFYeEZGUmdUSmNickoteUlDMkNMVzVZN1NOZ05seV9kaU5qUQ?oc=5", "category": "policy_mif", "source": "Google News BR — Política e Manejo Integrado do Fogo (MIF / ICMBio / IBAMA)", "publisher": "Política & MIF", "published_at": "2026-12-16", "authors": "", "summary": "Ibama extingue 290 incêndios florestais no Pará com equipes federais Rede Onda Digital", "raw_snippet": "Ibama extingue 290 incêndios florestais no Pará com equipes federais Rede Onda Digital", "tags": ["Política & MIF"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "", "update_reason": "", "score": 24.8, "uid": "cd808b82571d33da"}, {"title": "1º Congresso Nacional do Fogo / I CONFogo (Junho de 2027, Rio de Janeiro — IBAMA/Prevfogo & IPAM)", "url": "https://www.gov.br/ibama/pt-br/assuntos/noticias/2026/1o-congresso-nacional-do-fogo-sera-realizado-em-junho-de-2027-no-rio-de-janeiro", "category": "events", "source": "IBAMA / Prevfogo & IPAM", "publisher": "IBAMA", "published_at": "2026-12-14", "authors": "IBAMA / Prevfogo / IPAM", "summary": "Confirmado pelo IBAMA em 14/12/2026: será realizado em junho de 2027 no Rio de Janeiro, reunindo pesquisadores, desenvolvedores e gestores para consolidar a agenda científica nacional da PNMIF.", "raw_snippet": "", "tags": ["IBAMA", "Prevfogo", "I CONFogo", "2027"], "doi": "", "pdf_url": "", "code_url": "https://ipam.org.br/ipam-integra-organizacao-de-congresso-sobre-manejo-integrado-do-fogo/", "event_date": "2027-06-01", "update_reason": "", "score": 33.9, "uid": "038592bff8f2d92d"}, {"title": "XXII SBSR 2027 (INPE) — Simpósio Brasileiro de Sensoriamento Remoto (Fortaleza, CE)", "url": "https://www.sbsr.com.br/sbsr-2027/page/8162-inicio", "category": "events", "source": "INPE / SBSR 2027", "publisher": "Agenda Geo & Dev", "published_at": "2026-12-15", "authors": "INPE — Organização XXII SBSR", "summary": "Evento confirmado de 25 a 28 de abril de 2027 no Centro de Eventos do Ceará (Fortaleza). Portal oficial ativo com informações de inscrição e cronograma.", "raw_snippet": "", "tags": ["SBSR 2027", "INPE", "Sensoriamento Remoto"], "doi": "", "pdf_url": "", "code_url": "https://www.sbsr.com.br/sbsr-2027/page/8602-register-here", "event_date": "2027-04-25", "update_reason": "", "score": 21.1, "uid": "7541ec21f6b87be8"}, {"title": "MundoGEO Connect 2027 — Seminário de Geointeligência Ambiental, GeoAI e Cursos (São Paulo, SP)", "url": "https://mundogeo.com/2026/12/10/seminario-sobre-geointeligencia-ambiental-acontece-no-mundogeo-connect-2027/", "category": "events", "source": "MundoGEO Connect 2027", "publisher": "Agenda Geo & Dev", "published_at": "2026-12-10", "authors": "MundoGEO", "summary": "Anunciado em 10/12/2026: acontece de 15 a 17 de junho de 2027 no Expo Center Norte (SP), com inscrições abertas para o Seminário de Geointeligência Ambiental, GeoAI e cursos de IA para imagens de satélites.", "raw_snippet": "", "tags": ["MundoGEO 2027", "GeoAI", "Geotecnologias"], "doi": "", "pdf_url": "", "code_url": "https://mundogeoconnect.com/2027/programacao/", "event_date": "2027-06-15", "update_reason": "", "score": 15.0, "uid": "a1cc8da173c80c2c"}, {"title": "Chamada Aberta MDPI Fire — Submissões até 31/12/2026", "url": "https://www.mdpi.com/journal/fire/special_issues/koxijxzjfg", "category": "events", "source": "MDPI Fire — Special Issues", "publisher": "MDPI", "published_at": "2026-12-15", "authors": "MDPI Fire Editorial", "summary": "Prazo se encerra em 31/12/2026 para submissão de artigos nas edições especiais de Fire (incluindo Wildfire Science 2nd Ed., Advances in Fire Mapping e Wildfire Exposure & Human Health).", "raw_snippet": "", "tags": ["Call for Papers", "MDPI Fire", "Prazo 31/12"], "doi": "", "pdf_url": "", "code_url": "", "event_date": "2026-12-31", "update_reason": "", "score": 14.1, "uid": "c12b3353fd73a1d3"}]};
+    const CATEGORIES = {"science": {"title": "Artigos Científicos & Preprints", "subtitle": "Google Scholar, OpenAlex, Crossref, Semantic Scholar, arXiv — IEEE, Elsevier, Nature, MDPI, SciELO, IJWF e GMD", "badge": "Ciência & Modelagem"}, "software": {"title": "Modelos, Softwares & Código Aberto", "subtitle": "WRF-SFIRE, ELMFIRE, FARSITE/FlamMap, Cell2Fire, Spark, ForeFire, TerraBrasilis e datasets", "badge": "Software & Código"}, "remote_sensing": {"title": "Sensoriamento Remoto, Satélites & Grupos BR", "subtitle": "NASA FIRMS, GWIS/EFFIS, NOAA, USFS, VIIRS/GOES-19/MTG/FireSat + TerraBrasilis, TREES/INPE, LASA/UFRJ, CENSIPAM, IPAM, CSR/UFMG (FISC), ICMBio (CEMIF) e Fire Hub", "badge": "Satélites & Grupos BR"}, "brazil_news": {"title": "Ocorrências de Fogo & Mídia no Brasil", "subtitle": "Cobertura da imprensa e balanços na Amazônia, Cerrado, Pantanal e demais biomas", "badge": "Brasil & Mídia"}, "policy_mif": {"title": "Política Pública & Manejo Integrado do Fogo (MIF)", "subtitle": "PNMIF (Lei 14.944/2024), IBAMA/Prevfogo, ICMBio/CEMIF (PMIFs em UCs), Sisfogo, brigadas florestais e governança", "badge": "Política & MIF"}, "events": {"title": "Eventos, Cursos, Workshops & Agenda Geo/IA/Dev", "subtitle": "Conferências, simpósios, encontros, escolas de verão, cursos, workshops, videoconferências e pôsteres em Fogo, Geotecnologias, Software, IA e Ciência de Dados", "badge": "Eventos & Cursos"}};
+    const DEFAULT_PAGE_SIZE = 6;
+    let activeCategory = "all";
+    let searchTerm = "";
+    let pageSize = DEFAULT_PAGE_SIZE;
+    const sectionPages = {};
+
+    function esc(s) {
+      return (s || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[m]);
+    }
+    function fmtDate(d) {
+      if (!d || d.length < 10) return d || "";
+      const [y, m, day] = d.slice(0, 10).split("-");
+      return `${day}/${m}/${y}`;
+    }
+    function resetPages() {
+      for (const k of Object.keys(sectionPages)) delete sectionPages[k];
+    }
+
+    function renderKpis() {
+      const el = document.getElementById("kpis");
+      el.innerHTML = (EDITION.highlights || []).map(h => `
+        <div class="kpi">
+          <div class="kpi-label">${esc(h.label)}</div>
+          <div class="kpi-value">${esc(h.value)}</div>
+          <div class="kpi-detail">${esc(h.detail)}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderTabs() {
+      const counts = { all: EDITION.items.length };
+      for (const k of Object.keys(CATEGORIES)) counts[k] = 0;
+      for (const item of EDITION.items) counts[item.category] = (counts[item.category] || 0) + 1;
+      const tabsEl = document.getElementById("categoryTabs");
+      const allBtn = `<button class="tab ${activeCategory==='all'?'active':''}" data-cat="all">Todas (${counts.all})</button>`;
+      const catBtns = Object.entries(CATEGORIES).map(([k, m]) =>
+        `<button class="tab ${activeCategory===k?'active':''}" data-cat="${k}">${esc(m.badge)} (${counts[k]||0})</button>`
+      ).join("");
+      tabsEl.innerHTML = allBtn + catBtns;
+      tabsEl.querySelectorAll(".tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          resetPages();
+          renderTabs();
+          renderContent();
+        });
+      });
+    }
+
+    function renderPaginationControls(catKey, currentPage, totalPages, startIdx, endIdx, totalItems) {
+      if (totalPages <= 1) return "";
+      const pageButtons = [];
+      for (let p = 1; p <= totalPages; p++) {
+        pageButtons.push(
+          `<button class="page-btn ${p === currentPage ? 'active' : ''}" data-page-cat="${catKey}" data-page="${p}">${p}</button>`
+        );
+      }
+      return `
+        <nav class="pagination" aria-label="Paginação de ${esc(catKey)}">
+          <span class="pagination-info">Página ${currentPage} de ${totalPages} · exibindo #${startIdx + 1}–#${endIdx} de ${totalItems} (mais ranqueados primeiro)</span>
+          <div class="pagination-buttons">
+            <button class="page-btn" data-page-cat="${catKey}" data-page="${currentPage - 1}" ${currentPage <= 1 ? "disabled" : ""}>← Anterior</button>
+            ${pageButtons.join("")}
+            <button class="page-btn" data-page-cat="${catKey}" data-page="${currentPage + 1}" ${currentPage >= totalPages ? "disabled" : ""}>Próxima →</button>
+          </div>
+        </nav>
+      `;
+    }
+
+    function renderContent(scrollToCat = null) {
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = EDITION.items.filter(it => {
+        if (activeCategory !== "all" && it.category !== activeCategory) return false;
+        if (!q) return true;
+        const hay = `${it.title} ${it.summary} ${it.raw_snippet} ${it.source} ${it.publisher} ${it.authors} ${(it.tags||[]).join(" ")}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      const container = document.getElementById("content");
+      if (!filtered.length) {
+        container.innerHTML = `<div class="editorial">Nenhum item encontrado para o filtro atual.</div>`;
+        return;
+      }
+
+      const sections = [];
+      for (const [catKey, meta] of Object.entries(CATEGORIES)) {
+        const list = filtered
+          .filter(i => i.category === catKey)
+          .sort((a, b) => (Number(b.score || 0) - Number(a.score || 0)) || String(b.published_at || "").localeCompare(String(a.published_at || "")));
+        if (!list.length) continue;
+
+        const effectiveSize = pageSize >= 999 ? list.length : Math.max(1, pageSize);
+        const totalPages = Math.max(1, Math.ceil(list.length / effectiveSize));
+        const currentPage = Math.min(Math.max(1, sectionPages[catKey] || 1), totalPages);
+        sectionPages[catKey] = currentPage;
+        const startIdx = (currentPage - 1) * effectiveSize;
+        const endIdx = Math.min(startIdx + effectiveSize, list.length);
+        const pageItems = list.slice(startIdx, endIdx);
+
+        const cards = pageItems.map((it, offset) => {
+          const rank = startIdx + offset + 1;
+          const scoreTitle = typeof it.score === "number" ? `Score de relevância: ${it.score.toFixed(1)}` : "Ordenado por relevância";
+          const rankBadge = `<span class="rank-pill ${rank <= 3 ? 'top' : ''}" title="${esc(scoreTitle)}">#${rank}</span>`;
+          const links = [`<a class="lnk-orig" href="${esc(it.url)}" target="_blank" rel="noopener">Abrir fonte ↗</a>`];
+          if (it.doi) {
+            const href = it.doi.startsWith("http") ? it.doi : `https://doi.org/${it.doi}`;
+            links.push(`<a class="lnk-doi" href="${esc(href)}" target="_blank" rel="noopener">DOI</a>`);
+          }
+          if (it.pdf_url) links.push(`<a class="lnk-pdf" href="${esc(it.pdf_url)}" target="_blank" rel="noopener">PDF</a>`);
+          if (it.code_url) links.push(`<a class="lnk-code" href="${esc(it.code_url)}" target="_blank" rel="noopener">Código</a>`);
+          const tags = (it.tags || []).slice(0, 5).map(t => `<span class="tag">${esc(t)}</span>`).join("");
+          const eventLine = it.event_date ? `<div style="font-size:12px;color:var(--teal);font-weight:700;margin-bottom:6px;">📅 Data / Prazo: ${fmtDate(it.event_date)}</div>` : "";
+          const updateLine = it.update_reason ? `<div style="font-size:11px;color:#fdba74;background:var(--accent-soft);border:1px solid rgba(249,115,22,0.35);border-radius:8px;padding:6px 8px;margin-bottom:8px;">🔄 <strong>Atualização na semana:</strong> ${esc(it.update_reason)}</div>` : "";
+          return `
+            <article class="card">
+              <div>
+                <div class="card-meta">${rankBadge}<span><strong>${esc(it.source)}</strong>${it.publisher && it.publisher !== it.source ? " · " + esc(it.publisher) : ""} · ${fmtDate(it.published_at)}</span></div>
+                <h3 class="card-title"><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a></h3>
+                ${it.authors ? `<div class="card-authors">${esc(it.authors)}</div>` : ""}
+                ${eventLine}
+                ${updateLine}
+                <p class="card-summary">${esc(it.summary || it.raw_snippet)}</p>
+              </div>
+              <div>
+                <div class="card-links">${links.join("")}</div>
+                <div class="tags">${tags}</div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        const paginationHtml = renderPaginationControls(catKey, currentPage, totalPages, startIdx, endIdx, list.length);
+        const countBadge = totalPages > 1
+          ? `Top #${startIdx + 1}–#${endIdx} de ${list.length} · Pág. ${currentPage}/${totalPages}`
+          : `${list.length} ${list.length === 1 ? "publicação" : "publicações"} · por relevância`;
+
+        sections.push(`
+          <section data-section="${catKey}">
+            <div class="section-header">
+              <div>
+                <h2>${esc(meta.title)}</h2>
+                <p>${esc(meta.subtitle)}</p>
+              </div>
+              <span class="section-count">${countBadge}</span>
+            </div>
+            <div class="cards">${cards}</div>
+            ${paginationHtml}
+          </section>
+        `);
+      }
+      container.innerHTML = sections.join("");
+
+      container.querySelectorAll(".page-btn[data-page-cat]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const cat = btn.dataset.pageCat;
+          const nextPage = Number(btn.dataset.page);
+          if (!Number.isFinite(nextPage) || nextPage < 1) return;
+          sectionPages[cat] = nextPage;
+          renderContent(cat);
+        });
+      });
+
+      if (scrollToCat) {
+        const sec = container.querySelector(`section[data-section="${scrollToCat}"]`);
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    const pageSizeSelect = document.getElementById("pageSizeSelect");
+    if ([...pageSizeSelect.options].some(o => Number(o.value) === DEFAULT_PAGE_SIZE)) {
+      pageSizeSelect.value = String(DEFAULT_PAGE_SIZE);
+    }
+    pageSizeSelect.addEventListener("change", e => {
+      pageSize = Number(e.target.value) || DEFAULT_PAGE_SIZE;
+      resetPages();
+      renderContent();
+    });
+
+    document.getElementById("searchBox").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      resetPages();
+      renderContent();
+    });
+
+    renderKpis();
+    renderTabs();
+    renderContent();
+  </script>
+</body>
+</html>
